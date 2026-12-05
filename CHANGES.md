@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.1 (2026-12-05)
+
+-   Add ``UPSTREAM_VERSION = '2.14.4'`` to ``pboot_validator.version``, exported
+    alongside ``VERSION``. The fork's own ``VERSION`` is ``1.0.x`` and says
+    nothing about which upstream API level it implements, so feature gates
+    (does ``Field`` carry ``UnsupportedFieldAttributeWarning``, which is a 2.12
+    addition) have to read ``UPSTREAM_VERSION``. Without it a downstream
+    ``>= (2, 12)`` check silently takes the old branch.
+
+-   ``VERSION`` bumped to ``1.0.1`` to match the distribution.
+
 ## 1.0.0 (2026-12-05)
 
 First release. Fork of Pydantic 2.14.4, import package `pboot_validator`.

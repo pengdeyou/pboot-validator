@@ -6,9 +6,9 @@ import sys
 
 from pydantic_core import __version__ as __pydantic_core_version__
 
-__all__ = 'VERSION', 'version_info'
+__all__ = 'VERSION', 'UPSTREAM_VERSION', 'version_info'
 
-VERSION = '1.0.0'
+VERSION = '1.0.1'
 """The version of Pydantic.
 
 This version specifier is guaranteed to be compliant with the [specification],
@@ -16,6 +16,15 @@ introduced by [PEP 440].
 
 [specification]: https://packaging.python.org/en/latest/specifications/version-specifiers/
 [PEP 440]: https://peps.python.org/pep-0440/
+"""
+
+UPSTREAM_VERSION = '2.14.4'
+"""The upstream Pydantic release this fork was cut from.
+
+`VERSION` above is the fork's own version line; code that needs to know which
+*API level* it is talking to — feature gates such as "does `Field` carry
+`UnsupportedFieldAttributeWarning`", schema `$id` versioning — must read this
+one instead, because `1.0.x` says nothing about the upstream feature set.
 """
 
 # Keep this in sync with the version constraint in the `pyproject.toml` dependencies:
