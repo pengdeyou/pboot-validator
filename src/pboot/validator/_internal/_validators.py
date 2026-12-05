@@ -16,7 +16,7 @@ from ipaddress import IPv4Address, IPv4Interface, IPv4Network, IPv6Address, IPv6
 from typing import Any, TypeAlias, TypeVar, cast
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from pydantic_core import PydanticCustomError, PydanticKnownError, core_schema
+from pboot.validator.core import PydanticCustomError, PydanticKnownError, core_schema
 from pboot.typing import get_args, get_origin  # noqa: UP035
 from pboot.typing.inspection import typing_objects
 

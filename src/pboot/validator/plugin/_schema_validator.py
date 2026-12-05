@@ -6,7 +6,7 @@ import functools
 from collections.abc import Callable, Iterable
 from typing import TYPE_CHECKING, Any, Literal, TypeVar
 
-from pydantic_core import CoreConfig, CoreSchema, SchemaValidator, ValidationError
+from pboot.validator.core import CoreConfig, CoreSchema, SchemaValidator, ValidationError
 from pboot.typing import ParamSpec
 
 if TYPE_CHECKING:

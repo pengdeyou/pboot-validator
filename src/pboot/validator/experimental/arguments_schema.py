@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any, Literal
 
-from pydantic_core import CoreSchema
+from pboot.validator.core import CoreSchema
 
 from pboot.validator import ConfigDict
 from pboot.validator._internal import _config, _generate_schema, _namespace_utils

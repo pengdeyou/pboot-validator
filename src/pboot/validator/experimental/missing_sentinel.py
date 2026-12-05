@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, Any
 from ..warnings import PydanticDeprecatedSince214
 
 if TYPE_CHECKING:
-    from pydantic_core import MISSING
+    from pboot.validator.core import MISSING
 
 __all__ = ('MISSING',)
 
@@ -22,7 +22,7 @@ def __getattr__(name: str) -> Any:
             category=PydanticDeprecatedSince214,
             stacklevel=2,
         )
-        from pydantic_core import MISSING
+        from pboot.validator.core import MISSING
 
         return MISSING
     else:  # pragma: no cover

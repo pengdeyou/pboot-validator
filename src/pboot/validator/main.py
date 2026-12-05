@@ -28,9 +28,9 @@ from typing import (
     overload,
 )
 
-import pydantic_core
+import pboot.validator.core as pydantic_core
 import pboot.typing as typing_extensions
-from pydantic_core import PydanticUndefined, ValidationError
+from pboot.validator.core import PydanticUndefined, ValidationError
 from pboot.typing import Self, Sentinel, TypeAlias, TypeForm, Unpack
 
 from . import PydanticDeprecatedSince20, PydanticDeprecatedSince211
@@ -60,7 +60,7 @@ if TYPE_CHECKING:
     from inspect import Signature
     from pathlib import Path
 
-    from pydantic_core import CoreSchema, SchemaSerializer, SchemaValidator
+    from pboot.validator.core import CoreSchema, SchemaSerializer, SchemaValidator
 
     from ._internal._fields import PydanticExtraInfo
     from ._internal._namespace_utils import MappingNamespace

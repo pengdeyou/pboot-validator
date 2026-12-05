@@ -9,7 +9,7 @@ from collections.abc import Callable
 from functools import partialmethod
 from typing import TYPE_CHECKING, Annotated, Any, Literal, TypeAlias, TypeVar, cast, overload
 
-from pydantic_core import PydanticUndefined, core_schema
+from pboot.validator.core import PydanticUndefined, core_schema
 from pboot.typing import Self, TypeForm
 
 from ._internal import _decorators, _generics

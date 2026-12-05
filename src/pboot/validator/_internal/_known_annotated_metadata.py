@@ -6,8 +6,8 @@ from copy import copy
 from functools import lru_cache, partial
 from typing import TYPE_CHECKING, Any
 
-from pydantic_core import CoreSchema, PydanticCustomError, ValidationError, to_jsonable_python
-from pydantic_core import core_schema as cs
+from pboot.validator.core import CoreSchema, PydanticCustomError, ValidationError, to_jsonable_python
+from pboot.validator.core import core_schema as cs
 
 from ._fields import PydanticMetadata
 from ._import_utils import import_cached_field_info

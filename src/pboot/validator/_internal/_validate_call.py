@@ -6,7 +6,7 @@ from collections.abc import Awaitable, Callable
 from functools import partial
 from typing import Any
 
-import pydantic_core
+import pboot.validator.core as pydantic_core
 
 from ..config import ConfigDict
 from ..plugin._schema_validator import create_schema_validator

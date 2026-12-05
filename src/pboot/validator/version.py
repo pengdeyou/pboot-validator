@@ -4,7 +4,7 @@ from __future__ import annotations as _annotations
 
 import sys
 
-from pydantic_core import __version__ as __pydantic_core_version__
+from pboot.validator.core import __version__ as __pydantic_core_version__
 
 __all__ = 'VERSION', 'UPSTREAM_VERSION', 'version_info'
 
@@ -45,7 +45,7 @@ def version_info() -> str:
     import platform
     from pathlib import Path
 
-    import pydantic_core._pydantic_core as pdc
+    import pboot.validator._core as pdc
 
     from ._internal import _git as git
 

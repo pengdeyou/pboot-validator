@@ -16,7 +16,7 @@ from typing import (
     final,
 )
 
-from pydantic_core import CoreSchema, SchemaSerializer, SchemaValidator, Some
+from pboot.validator.core import CoreSchema, SchemaSerializer, SchemaValidator, Some
 from pboot.typing import ParamSpec, TypeForm, is_typeddict
 
 from pboot.validator.errors import PydanticUserError

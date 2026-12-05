@@ -29,7 +29,7 @@ from uuid import UUID
 
 import pboot.typing.annotated_types as annotated_types
 from pboot.typing.annotated_types import BaseMetadata, MaxLen, MinLen
-from pydantic_core import CoreSchema, PydanticCustomError, SchemaSerializer, core_schema
+from pboot.validator.core import CoreSchema, PydanticCustomError, SchemaSerializer, core_schema
 from pboot.typing import (  # noqa: UP035 (for `get_args` and `get_origin`)
     Protocol,
     TypeAliasType,
@@ -2744,7 +2744,7 @@ you can achieve this by creating a custom annotated type, like follows:
 import base64
 from typing import Annotated, Literal
 
-from pydantic_core import PydanticCustomError
+from pboot.validator.core import PydanticCustomError
 
 from pboot.validator import EncodedBytes, EncoderProtocol
 

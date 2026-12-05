@@ -19,7 +19,7 @@ from itertools import zip_longest
 from types import BuiltinFunctionType, CodeType, FunctionType, GeneratorType, LambdaType, ModuleType, NoneType
 from typing import TYPE_CHECKING, Any, Generic, TypeAlias, TypeGuard, TypeVar, overload
 
-from pydantic_core import MISSING, PydanticUndefined
+from pboot.validator.core import MISSING, PydanticUndefined
 from pboot.typing import deprecated
 
 from pboot.validator import PydanticDeprecatedSince211

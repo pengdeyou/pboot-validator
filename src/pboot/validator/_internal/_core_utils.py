@@ -4,7 +4,7 @@ import inspect
 from collections.abc import Mapping, Sequence
 from typing import TYPE_CHECKING, Any, TypeAlias, TypeGuard
 
-from pydantic_core import CoreSchema, core_schema
+from pboot.validator.core import CoreSchema, core_schema
 
 if TYPE_CHECKING:
     from rich.console import Console

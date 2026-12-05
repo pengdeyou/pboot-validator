@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.3.0 (2026-12-05)
+
+-   ``pydantic-core`` is no longer a dependency. The Rust core is now
+    ``pboot-validator-core`` (fork of pydantic-core 2.50.5), and it is imported
+    as ``pboot.validator.core`` (the compiled module lives at
+    ``pboot.validator._core``). ``pydantic_core`` is no longer installed by
+    this package at all; import sites, the lazy ``__getattr__`` table, the
+    doc links and the version check all moved to the new path. ``__path__`` is
+    extended with ``pkgutil`` so a source checkout and an installed core can
+    live in different directories.
+
 ## 2.2.0 (2026-12-05)
 
 -   ``annotated_types`` is no longer a dependency. It is vendored in

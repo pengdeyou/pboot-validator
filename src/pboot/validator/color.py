@@ -18,7 +18,7 @@ from collections.abc import Callable
 from colorsys import hls_to_rgb, rgb_to_hls
 from typing import Any, TypeAlias, cast
 
-from pydantic_core import CoreSchema, PydanticCustomError, core_schema
+from pboot.validator.core import CoreSchema, PydanticCustomError, core_schema
 from pboot.typing import deprecated
 
 from ._internal import _repr

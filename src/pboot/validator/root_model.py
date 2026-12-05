@@ -6,7 +6,7 @@ from collections.abc import Callable
 from copy import copy, deepcopy
 from typing import TYPE_CHECKING, Any, Generic, Literal, TypeVar
 
-from pydantic_core import PydanticUndefined
+from pboot.validator.core import PydanticUndefined
 from pboot.typing import Self, dataclass_transform
 
 from . import PydanticUserError

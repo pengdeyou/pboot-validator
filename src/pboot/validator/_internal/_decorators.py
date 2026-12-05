@@ -12,7 +12,7 @@ from inspect import Parameter, Signature, isdatadescriptor, ismethoddescriptor
 from itertools import islice
 from typing import TYPE_CHECKING, Any, ClassVar, Generic, Literal, TypeAlias, TypeVar
 
-from pydantic_core import PydanticUndefined, PydanticUndefinedType, core_schema
+from pboot.validator.core import PydanticUndefined, PydanticUndefinedType, core_schema
 from pboot.typing import Self, TypeForm, is_typeddict
 
 from ..errors import PydanticUserError

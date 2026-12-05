@@ -10,7 +10,7 @@ from typing import (
     cast,
 )
 
-from pydantic_core import core_schema
+from pboot.validator.core import core_schema
 from pboot.typing import Self
 
 from ..aliases import AliasGenerator

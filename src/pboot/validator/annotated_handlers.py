@@ -4,7 +4,7 @@ from __future__ import annotations as _annotations
 
 from typing import TYPE_CHECKING, Any, TypeAlias
 
-from pydantic_core import core_schema
+from pboot.validator.core import core_schema
 
 if TYPE_CHECKING:
     from ._internal._namespace_utils import NamespacesTuple

@@ -13,7 +13,7 @@ from functools import cache, partial, wraps
 from types import FunctionType
 from typing import TYPE_CHECKING, Any, Generic, Literal, NoReturn, TypeVar, cast
 
-from pydantic_core import PydanticUndefined, SchemaSerializer
+from pboot.validator.core import PydanticUndefined, SchemaSerializer
 from pboot.typing import (
     TypeAliasType,
     dataclass_transform,

@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from typing import TypedDict
 
-from pydantic_core._pydantic_core import _schema_gather
-from pydantic_core.core_schema import CoreSchema, DefinitionReferenceSchema
+from pboot.validator._core import _schema_gather
+from pboot.validator.core.core_schema import CoreSchema, DefinitionReferenceSchema
 
 __all__ = [
     'GatherResult',

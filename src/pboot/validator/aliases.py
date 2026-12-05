@@ -6,7 +6,7 @@ import dataclasses
 from collections.abc import Callable
 from typing import Any, Literal
 
-from pydantic_core import PydanticUndefined
+from pboot.validator.core import PydanticUndefined
 
 __all__ = ('AliasGenerator', 'AliasPath', 'AliasChoices')
 

@@ -5,7 +5,7 @@ import collections.abc
 import typing
 from typing import Any
 
-from pydantic_core import PydanticOmit, core_schema
+from pboot.validator.core import PydanticOmit, core_schema
 
 from ._typing_extra import is_namedtuple
 

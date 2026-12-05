@@ -7,8 +7,8 @@ from collections.abc import Callable
 from functools import partial, partialmethod
 from typing import TYPE_CHECKING, Annotated, Any, Literal, TypeAlias, TypeVar, overload
 
-from pydantic_core import PydanticUndefined, core_schema
-from pydantic_core.core_schema import SerializationInfo, SerializerFunctionWrapHandler, WhenUsed
+from pboot.validator.core import PydanticUndefined, core_schema
+from pboot.validator.core.core_schema import SerializationInfo, SerializerFunctionWrapHandler, WhenUsed
 from pboot.typing import TypeForm
 
 from . import PydanticUndefinedAnnotation

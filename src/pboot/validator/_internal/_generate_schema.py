@@ -38,7 +38,7 @@ from uuid import UUID
 from zoneinfo import ZoneInfo
 
 import pboot.typing as typing_extensions
-from pydantic_core import (
+from pboot.validator.core import (
     MISSING,
     CoreSchema,
     MultiHostUrl,

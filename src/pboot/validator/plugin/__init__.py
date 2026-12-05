@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any, Literal, NamedTuple, TypeAlias
 
-from pydantic_core import CoreConfig, CoreSchema, ValidationError
+from pboot.validator.core import CoreConfig, CoreSchema, ValidationError
 from pboot.typing import Protocol
 
 from pboot.validator.config import ExtraValues

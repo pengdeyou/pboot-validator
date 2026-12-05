@@ -42,15 +42,15 @@ from importlib.metadata import version
 from ipaddress import IPv4Address, IPv4Interface, IPv4Network, IPv6Address, IPv6Interface, IPv6Network
 from typing import TYPE_CHECKING, Annotated, Any, ClassVar, TypeAlias, overload
 
-from pydantic_core import (
+from pboot.validator.core import (
     MultiHostHost,
     PydanticCustomError,
     PydanticSerializationUnexpectedValue,
     SchemaSerializer,
     core_schema,
 )
-from pydantic_core import MultiHostUrl as _CoreMultiHostUrl
-from pydantic_core import Url as _CoreUrl
+from pboot.validator.core import MultiHostUrl as _CoreMultiHostUrl
+from pboot.validator.core import Url as _CoreUrl
 from pboot.typing import Self
 
 from pboot.validator.errors import PydanticUserError
@@ -435,7 +435,7 @@ class _BaseMultiHostUrl:
         '''The hosts of the `MultiHostUrl` as [`MultiHostHost`][pydantic_core.MultiHostHost] typed dicts.
 
         ```python
-        from pydantic_core import MultiHostUrl
+        from pboot.validator.core import MultiHostUrl
 
         mhu = MultiHostUrl('https://foo.com:123,foo:bar@bar.com/path')
         print(mhu.hosts())
@@ -916,7 +916,7 @@ class MongoDsn(_BaseMultiHostUrl):
         ```python
         from typing import Annotated
 
-        from pydantic_core import MultiHostUrl
+        from pboot.validator.core import MultiHostUrl
 
         from pboot.validator import UrlConstraints
 

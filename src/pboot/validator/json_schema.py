@@ -35,9 +35,9 @@ from typing import (
     overload,
 )
 
-import pydantic_core
-from pydantic_core import MISSING, CoreSchema, PydanticOmit, core_schema, to_jsonable_python
-from pydantic_core.core_schema import ComputedField
+import pboot.validator.core as pydantic_core
+from pboot.validator.core import MISSING, CoreSchema, PydanticOmit, core_schema, to_jsonable_python
+from pboot.validator.core.core_schema import ComputedField
 from pboot.typing import assert_never, deprecated, final
 from pboot.typing.inspection.introspection import get_literal_values
 

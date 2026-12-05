@@ -19,8 +19,8 @@ from pboot.typing import TypeForm
 if TYPE_CHECKING:
     from pboot.validator import GetCoreSchemaHandler
 
-from pydantic_core import PydanticCustomError
-from pydantic_core import core_schema as cs
+from pboot.validator.core import PydanticCustomError
+from pboot.validator.core import core_schema as cs
 
 from pboot.validator import Strict
 

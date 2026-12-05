@@ -16,7 +16,7 @@ from warnings import warn
 
 import pboot.typing.annotated_types as annotated_types
 import pboot.typing as typing_extensions
-from pydantic_core import MISSING, PydanticUndefined
+from pboot.validator.core import MISSING, PydanticUndefined
 from pboot.typing import Self, TypedDict, TypeForm, Unpack, deprecated
 from pboot.typing.inspection import typing_objects
 from pboot.typing.inspection.introspection import UNKNOWN, AnnotationSource, ForbiddenQualifier, Qualifier, inspect_annotation

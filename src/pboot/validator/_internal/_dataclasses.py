@@ -10,7 +10,7 @@ from collections.abc import Generator
 from functools import partial
 from typing import TYPE_CHECKING, Any, ClassVar, Protocol, TypeAlias, cast
 
-from pydantic_core import (
+from pboot.validator.core import (
     ArgsKwargs,
     SchemaSerializer,
     SchemaValidator,

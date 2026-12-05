@@ -2,6 +2,11 @@ from importlib import import_module
 from typing import TYPE_CHECKING
 from warnings import warn
 
+# pboot.validator.core 是独立的发行版（pboot-validator-core），正常安装时和本包落在
+# 同一个 site-packages/pboot/validator 目录里。开发时源码树与已安装的核不在一处，
+# 这里按 pkgutil 风格把 sys.path 上其它 pboot/validator 目录并进来。
+__path__ = __import__("pkgutil").extend_path(__path__, __name__)
+
 from ._migration import getattr_migration
 from .version import VERSION, _ensure_pydantic_core_version
 
@@ -11,8 +16,8 @@ del _ensure_pydantic_core_version
 if TYPE_CHECKING:
     # import of virtually everything is supported via `__getattr__` below,
     # but we need them here for type checking and IDE support
-    import pydantic_core
-    from pydantic_core.core_schema import (
+    import pboot.validator.core as pydantic_core
+    from pboot.validator.core.core_schema import (
         FieldSerializationInfo,
         SerializationInfo,
         SerializerFunctionWrapHandler,
@@ -403,13 +408,13 @@ _dynamic_imports: 'dict[str, tuple[str, str]]' = {
     'GetCoreSchemaHandler': (__spec__.parent, '.annotated_handlers'),
     'GetJsonSchemaHandler': (__spec__.parent, '.annotated_handlers'),
     # pydantic_core stuff
-    'MISSING': ('pydantic_core', '.'),
-    'ValidationError': ('pydantic_core', '.'),
-    'ValidationInfo': ('pydantic_core', '.core_schema'),
-    'SerializationInfo': ('pydantic_core', '.core_schema'),
-    'ValidatorFunctionWrapHandler': ('pydantic_core', '.core_schema'),
-    'FieldSerializationInfo': ('pydantic_core', '.core_schema'),
-    'SerializerFunctionWrapHandler': ('pydantic_core', '.core_schema'),
+    'MISSING': ('pboot.validator.core', '.'),
+    'ValidationError': ('pboot.validator.core', '.'),
+    'ValidationInfo': ('pboot.validator.core', '.core_schema'),
+    'SerializationInfo': ('pboot.validator.core', '.core_schema'),
+    'ValidatorFunctionWrapHandler': ('pboot.validator.core', '.core_schema'),
+    'FieldSerializationInfo': ('pboot.validator.core', '.core_schema'),
+    'SerializerFunctionWrapHandler': ('pboot.validator.core', '.core_schema'),
     # deprecated, mostly not included in __all__
     'root_validator': (__spec__.parent, '.deprecated.class_validators'),
     'validator': (__spec__.parent, '.deprecated.class_validators'),
@@ -419,7 +424,7 @@ _dynamic_imports: 'dict[str, tuple[str, str]]' = {
     'schema_of': (__spec__.parent, '.deprecated.tools'),
     'schema_json_of': (__spec__.parent, '.deprecated.tools'),
     # deprecated dynamic imports
-    'FieldValidationInfo': ('pydantic_core', '.core_schema'),
+    'FieldValidationInfo': ('pboot.validator.core', '.core_schema'),
     'GenerateSchema': (__spec__.parent, '._internal._generate_schema'),
 }
 _deprecated_dynamic_imports = {'FieldValidationInfo', 'GenerateSchema'}

@@ -5,7 +5,7 @@ from __future__ import annotations as _annotations
 from inspect import Parameter, signature
 from typing import Any, TypeAlias, cast
 
-from pydantic_core import core_schema
+from pboot.validator.core import core_schema
 from pboot.typing import Protocol
 
 from ..errors import PydanticUserError

@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any, Literal
 
-from pydantic_core import core_schema
+from pboot.validator.core import core_schema
 
 from ..annotated_handlers import GetCoreSchemaHandler, GetJsonSchemaHandler
 

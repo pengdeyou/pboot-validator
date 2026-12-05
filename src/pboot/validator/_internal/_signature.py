@@ -5,7 +5,7 @@ from collections.abc import Callable
 from inspect import Parameter, Signature
 from typing import TYPE_CHECKING, Any
 
-from pydantic_core import PydanticUndefined
+from pboot.validator.core import PydanticUndefined
 
 from ._typing_extra import signature_no_eval
 from ._utils import is_valid_identifier
