@@ -28,7 +28,7 @@ from ._repr import Representation
 from ._utils import can_be_positional, get_first_not_none, smart_deepcopy
 
 if TYPE_CHECKING:
-    from annotated_types import BaseMetadata
+    from pboot.typing.annotated_types import BaseMetadata
 
     from ..fields import FieldInfo, ModelPrivateAttr
     from ..main import BaseModel
@@ -95,7 +95,7 @@ def pydantic_general_metadata(**metadata: Any) -> BaseMetadata:
 @cache
 def _general_metadata_cls() -> type[BaseMetadata]:
     """Do it this way to avoid importing `annotated_types` at import time."""
-    from annotated_types import BaseMetadata
+    from pboot.typing.annotated_types import BaseMetadata
 
     class _PydanticGeneralMetadata(PydanticMetadata, BaseMetadata):
         """Pydantic general metadata like `max_digits`."""

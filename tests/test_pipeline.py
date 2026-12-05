@@ -11,7 +11,7 @@ from typing import Annotated, Any
 
 import pytest
 import pytz
-from annotated_types import Interval, Len
+from pboot.typing.annotated_types import Interval, Len
 
 from pboot.validator import TypeAdapter, ValidationError
 from pboot.validator.experimental.pipeline import _Pipeline, transform, validate_as  # pyright: ignore[reportPrivateUsage]

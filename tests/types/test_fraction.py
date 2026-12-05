@@ -4,7 +4,7 @@ from decimal import Decimal
 from fractions import Fraction
 from typing import Annotated
 
-import annotated_types
+import pboot.typing.annotated_types as annotated_types
 import pytest
 from pydantic_core import SchemaError
 

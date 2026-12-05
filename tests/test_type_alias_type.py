@@ -5,7 +5,7 @@ from typing import Annotated, Generic, Literal, TypeVar, Union
 
 import pytest
 import pboot.typing as typing_extensions
-from annotated_types import MaxLen
+from pboot.typing.annotated_types import MaxLen
 from pboot.typing import TypeAliasType
 
 from pboot.validator import BaseModel, PlainSerializer, PydanticUserError, TypeAdapter, ValidationError, WithJsonSchema

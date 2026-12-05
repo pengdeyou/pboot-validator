@@ -4,7 +4,7 @@ from enum import Enum
 from numbers import Number
 from typing import Annotated
 
-import annotated_types
+import pboot.typing.annotated_types as annotated_types
 import pytest
 
 from pboot.validator import (

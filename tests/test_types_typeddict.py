@@ -8,7 +8,7 @@ from typing import Annotated, Any, Generic, Optional, TypeVar
 
 import pytest
 import pboot.typing as typing_extensions
-from annotated_types import Lt
+from pboot.typing.annotated_types import Lt
 from pydantic_core import core_schema
 from pboot.typing import Never, NotRequired, ReadOnly, Required, TypedDict
 

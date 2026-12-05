@@ -2,7 +2,7 @@ from collections import deque
 from collections.abc import MutableSequence
 from typing import Annotated
 
-import annotated_types
+import pboot.typing.annotated_types as annotated_types
 import dirty_equals
 import pytest
 from dirty_equals import IsOneOf

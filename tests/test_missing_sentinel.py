@@ -3,7 +3,7 @@ from typing import Annotated, Literal, Union
 
 import pytest
 import pboot.typing as typing_extensions
-from annotated_types import Ge
+from pboot.typing.annotated_types import Ge
 from pydantic_core import PydanticSerializationUnexpectedValue
 
 from pboot.validator import MISSING, BaseModel, Field, PydanticDeprecatedSince214, TypeAdapter, ValidationError

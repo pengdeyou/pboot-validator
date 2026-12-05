@@ -9,7 +9,7 @@ from typing import Annotated, Any
 from uuid import UUID
 
 import pytest
-from annotated_types import Gt
+from pboot.typing.annotated_types import Gt
 
 from pboot.validator import AnyUrl, BaseModel, EmailStr, TypeAdapter
 from pboot.validator.functional_validators import AfterValidator

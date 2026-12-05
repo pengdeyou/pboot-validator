@@ -2,7 +2,7 @@ import copy
 from typing import Annotated, Any, Final, Generic, TypeVar
 
 import pytest
-from annotated_types import Gt
+from pboot.typing.annotated_types import Gt
 from pydantic_core import PydanticUndefined
 from pboot.typing import TypeAliasType
 

@@ -27,8 +27,8 @@ from typing import (
 )
 from uuid import UUID
 
-import annotated_types
-from annotated_types import BaseMetadata, MaxLen, MinLen
+import pboot.typing.annotated_types as annotated_types
+from pboot.typing.annotated_types import BaseMetadata, MaxLen, MinLen
 from pydantic_core import CoreSchema, PydanticCustomError, SchemaSerializer, core_schema
 from pboot.typing import (  # noqa: UP035 (for `get_args` and `get_origin`)
     Protocol,

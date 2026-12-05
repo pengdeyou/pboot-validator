@@ -6,7 +6,7 @@ import typing
 from typing import Annotated, Any, Generic, Optional, TypeVar, Union
 
 import pytest
-from annotated_types import Gt
+from pboot.typing.annotated_types import Gt
 from pboot.typing import get_args, get_origin  # noqa: UP035
 from pboot.typing.inspection import typing_objects
 
@@ -793,7 +793,7 @@ def test_nested_annotation_priority(create_module):
     def module():
         from typing import Annotated
 
-        from annotated_types import Gt
+        from pboot.typing.annotated_types import Gt
 
         from pboot.validator import BaseModel
 

@@ -122,7 +122,7 @@ def expand_grouped_metadata(annotations: Iterable[Any]) -> Iterable[Any]:
 
     Example:
         ```python
-        from annotated_types import Ge, Len
+        from pboot.typing.annotated_types import Ge, Len
 
         from pboot.validator._internal._known_annotated_metadata import expand_grouped_metadata
 
@@ -158,7 +158,7 @@ def _get_at_to_constraint_map() -> dict[type, str]:
     the import time of `pydantic`. We still only want to have this dictionary defined in one place,
     so we use this function to cache the result.
     """
-    import annotated_types as at
+    import pboot.typing.annotated_types as at
 
     return {
         at.Gt: 'gt',
@@ -191,7 +191,7 @@ def apply_known_metadata(annotation: Any, schema: CoreSchema) -> CoreSchema | No
         RuntimeError: If a constraint can't be applied to a specific schema type.
         ValueError: If an unknown constraint is encountered.
     """
-    import annotated_types as at
+    import pboot.typing.annotated_types as at
 
     from ._validators import NUMERIC_VALIDATOR_LOOKUP, forbid_inf_nan_check
 
@@ -359,7 +359,7 @@ def collect_known_metadata(annotations: Iterable[Any]) -> tuple[dict[str, Any], 
 
     Example:
         ```python
-        from annotated_types import Gt, Len
+        from pboot.typing.annotated_types import Gt, Len
 
         from pboot.validator._internal._known_annotated_metadata import collect_known_metadata
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.2.0 (2026-12-05)
+
+-   ``annotated_types`` is no longer a dependency. It is vendored in
+    ``pboot-typing`` as ``pboot.typing.annotated_types`` (0.8.0, copied
+    verbatim) and the twelve names the validator used now come from there.
+    Together with ``pboot.typing`` and ``pboot.typing.inspection``, the
+    validator's only remaining dependency is ``pydantic-core``.
+
 ## 2.1.0 (2026-12-05)
 
 -   ``typing_extensions`` and ``typing_inspection`` are no longer

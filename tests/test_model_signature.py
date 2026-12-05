@@ -4,7 +4,7 @@ from inspect import Parameter, Signature, signature
 from typing import Annotated, Any, Generic, TypeVar
 
 import pytest
-from annotated_types import Gt
+from pboot.typing.annotated_types import Gt
 from pboot.typing import get_origin  # noqa: UP035
 from pboot.typing.inspection import typing_objects
 

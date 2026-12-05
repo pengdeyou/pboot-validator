@@ -27,7 +27,7 @@ from typing import (
 from uuid import UUID
 
 import pytest
-from annotated_types import Interval
+from pboot.typing.annotated_types import Interval
 from dirty_equals import HasRepr
 from pydantic_core import CoreSchema, SchemaSerializer, SchemaValidator, core_schema, to_jsonable_python
 from pydantic_core.core_schema import ValidatorFunctionWrapHandler

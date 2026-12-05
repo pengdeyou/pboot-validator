@@ -13,7 +13,7 @@ from re import Pattern
 from types import EllipsisType
 from typing import TYPE_CHECKING, Annotated, Any, Generic, Protocol, TypeAlias, TypeVar, overload
 
-import annotated_types
+import pboot.typing.annotated_types as annotated_types
 from pboot.typing import TypeForm
 
 if TYPE_CHECKING:

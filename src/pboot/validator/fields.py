@@ -14,7 +14,7 @@ from types import EllipsisType
 from typing import TYPE_CHECKING, Annotated, Any, ClassVar, Literal, TypeAlias, TypeVar, final, overload
 from warnings import warn
 
-import annotated_types
+import pboot.typing.annotated_types as annotated_types
 import pboot.typing as typing_extensions
 from pydantic_core import MISSING, PydanticUndefined
 from pboot.typing import Self, TypedDict, TypeForm, Unpack, deprecated
@@ -506,7 +506,7 @@ class FieldInfo(_repr.Representation):
         ```python
         from typing import Annotated
 
-        import annotated_types
+        import pboot.typing.annotated_types as annotated_types
 
         import pboot.validator as validator
 
@@ -558,7 +558,7 @@ class FieldInfo(_repr.Representation):
         ```python
         from typing import Annotated
 
-        import annotated_types
+        import pboot.typing.annotated_types as annotated_types
 
         import pboot.validator as validator
 

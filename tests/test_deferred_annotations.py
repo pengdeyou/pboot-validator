@@ -5,7 +5,7 @@ from dataclasses import field
 from typing import Annotated
 
 import pytest
-from annotated_types import MaxLen
+from pboot.typing.annotated_types import MaxLen
 
 from pboot.validator import (
     BaseModel,
