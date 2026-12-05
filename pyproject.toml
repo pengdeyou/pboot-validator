@@ -1,6 +1,6 @@
 [project]
 name = "pboot-validator"
-version = "2.3.0"
+version = "2.3.1"
 description = "The validation layer that ships with pboot — a Pydantic 2.14.4 fork."
 readme = "README.md"
 license = "MIT"

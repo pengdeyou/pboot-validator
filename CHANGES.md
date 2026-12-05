@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.3.1 (2026-12-05)
+
+-   ``pboot.validator.VERSION`` still said 2.2.0 after the 2.3.0 release; it is
+    the value ``version_info`` and the version report read, so it now follows
+    the distribution version again.
+
+
 ## 2.3.0 (2026-12-05)
 
 -   ``pydantic-core`` is no longer a dependency. The Rust core is now

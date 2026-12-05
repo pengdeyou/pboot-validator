@@ -8,7 +8,7 @@ from pboot.validator.core import __version__ as __pydantic_core_version__
 
 __all__ = 'VERSION', 'UPSTREAM_VERSION', 'version_info'
 
-VERSION = '2.2.0'
+VERSION = '2.3.1'
 """The version of Pydantic.
 
 This version specifier is guaranteed to be compliant with the [specification],
