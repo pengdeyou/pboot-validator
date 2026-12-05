@@ -18,7 +18,7 @@ if TYPE_CHECKING:
     import numpy as np
     from matplotlib import axes, figure
 
-import validator
+import pboot.validator as validator
 
 PYTHON_VERSION = '.'.join(map(str, sys.version_info))
 PYDANTIC_VERSION = metadata.version('validator')
@@ -308,7 +308,7 @@ def run_benchmark_nodiff(
 ) -> np.ndarray:
     setup = textwrap.dedent(
         """
-        import validator
+        import pboot.validator as validator
 
         Model = validator.create_model(
             "Model",
@@ -354,7 +354,7 @@ def run_benchmark_first_diff(
 ) -> np.ndarray:
     setup = textwrap.dedent(
         """
-        import validator
+        import pboot.validator as validator
 
         Model = validator.create_model(
             "Model",
@@ -400,7 +400,7 @@ def run_benchmark_last_diff(
 ) -> np.ndarray:
     setup = textwrap.dedent(
         """
-        import validator
+        import pboot.validator as validator
 
         Model = validator.create_model(
             "Model",
@@ -450,7 +450,7 @@ def run_benchmark_random_unequal(
 
     setup = textwrap.dedent(
         """
-        import validator
+        import pboot.validator as validator
 
         Model = validator.create_model(
             "Model",

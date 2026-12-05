@@ -23,7 +23,7 @@ from uuid import UUID, uuid4, uuid5
 
 from typing_extensions import TypedDict
 
-from validator import (
+from pboot.validator import (
     UUID1,
     UUID3,
     UUID4,

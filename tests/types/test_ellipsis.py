@@ -3,7 +3,7 @@ from types import EllipsisType
 import pytest
 from pydantic_core import PydanticSerializationError, PydanticSerializationUnexpectedValue
 
-from validator import TypeAdapter
+from pboot.validator import TypeAdapter
 
 
 def test_ellipsis_literal() -> None:

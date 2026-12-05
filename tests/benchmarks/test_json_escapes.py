@@ -7,7 +7,7 @@ from typing import Literal
 import pytest
 from pytest_benchmark.fixture import BenchmarkFixture
 
-from validator import BaseModel
+from pboot.validator import BaseModel
 
 
 class Payload(BaseModel):

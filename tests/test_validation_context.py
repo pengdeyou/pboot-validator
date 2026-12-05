@@ -3,7 +3,7 @@ from typing import Annotated
 import pytest
 from typing_extensions import TypedDict
 
-from validator import TypeAdapter, ValidationError, ValidationInfo, ValidatorFunctionWrapHandler, WrapValidator
+from pboot.validator import TypeAdapter, ValidationError, ValidationInfo, ValidatorFunctionWrapHandler, WrapValidator
 
 
 def test_context():

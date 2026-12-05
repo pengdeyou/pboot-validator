@@ -14,7 +14,7 @@ from dirty_equals import HasRepr, IsPartialDict
 from pydantic_core import SchemaError, SchemaSerializer, SchemaValidator
 from typing_extensions import TypedDict
 
-from validator import (
+from pboot.validator import (
     BaseConfig,
     BaseModel,
     Field,
@@ -27,16 +27,16 @@ from validator import (
     validate_call,
     with_config,
 )
-from validator._internal._config import ConfigWrapper, config_defaults
-from validator._internal._generate_schema import GenerateSchema
-from validator._internal._mock_val_ser import MockValSer
-from validator.config import ConfigDict, JsonValue
-from validator.dataclasses import dataclass as pydantic_dataclass
-from validator.dataclasses import rebuild_dataclass
-from validator.errors import PydanticUserError
-from validator.fields import ComputedFieldInfo, FieldInfo
-from validator.type_adapter import TypeAdapter
-from validator.warnings import PydanticDeprecatedSince210, PydanticDeprecatedSince211, PydanticDeprecationWarning
+from pboot.validator._internal._config import ConfigWrapper, config_defaults
+from pboot.validator._internal._generate_schema import GenerateSchema
+from pboot.validator._internal._mock_val_ser import MockValSer
+from pboot.validator.config import ConfigDict, JsonValue
+from pboot.validator.dataclasses import dataclass as pydantic_dataclass
+from pboot.validator.dataclasses import rebuild_dataclass
+from pboot.validator.errors import PydanticUserError
+from pboot.validator.fields import ComputedFieldInfo, FieldInfo
+from pboot.validator.type_adapter import TypeAdapter
+from pboot.validator.warnings import PydanticDeprecatedSince210, PydanticDeprecatedSince211, PydanticDeprecationWarning
 
 from .conftest import CallCounter
 
@@ -586,7 +586,7 @@ def test_config_defaults_match():
 
 
 def test_config_is_not_inherited_in_model_fields():
-    from validator import BaseModel, ConfigDict
+    from pboot.validator import BaseModel, ConfigDict
 
     class Inner(BaseModel):
         a: str
@@ -694,7 +694,7 @@ def test_json_encoders_model() -> None:
     assert json.loads(Model(value=Decimal('1.1'), x=1).model_dump_json()) == {'value': '2.2', 'x': '3'}
 
 
-@pytest.mark.filterwarnings('ignore::validator.warnings.PydanticDeprecationWarning')
+@pytest.mark.filterwarnings('ignore::pboot.validator.warnings.PydanticDeprecationWarning')
 def test_json_encoders_type_adapter() -> None:
     config = ConfigDict(json_encoders={Decimal: lambda x: str(x * 2), int: lambda x: str(x * 3)})
 

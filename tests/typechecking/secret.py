@@ -1,4 +1,4 @@
-from validator import Secret
+from pboot.validator import Secret
 
 
 def takes_secret(scalar_secret: Secret[str | int | float | bool]) -> None: ...

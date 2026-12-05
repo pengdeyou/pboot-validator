@@ -11,9 +11,9 @@ from uuid import UUID
 import pytest
 from annotated_types import Gt
 
-from validator import AnyUrl, BaseModel, EmailStr, TypeAdapter
-from validator.functional_validators import AfterValidator
-from validator.types import StringConstraints
+from pboot.validator import AnyUrl, BaseModel, EmailStr, TypeAdapter
+from pboot.validator.functional_validators import AfterValidator
+from pboot.validator.types import StringConstraints
 
 try:
     import email_validator

@@ -10,7 +10,7 @@ from annotated_types import BaseMetadata, GroupedMetadata, Gt, Lt, Not, Predicat
 from pydantic_core import CoreSchema, PydanticUndefined, core_schema
 from typing_extensions import Sentinel
 
-from validator import (
+from pboot.validator import (
     BaseModel,
     BeforeValidator,
     Field,
@@ -19,9 +19,9 @@ from validator import (
     TypeAdapter,
     ValidationError,
 )
-from validator.errors import PydanticSchemaGenerationError
-from validator.fields import PrivateAttr
-from validator.functional_validators import AfterValidator
+from pboot.validator.errors import PydanticSchemaGenerationError
+from pboot.validator.fields import PrivateAttr
+from pboot.validator.functional_validators import AfterValidator
 
 NO_DEFAULT = Sentinel('NO_DEFAULT')
 
@@ -425,7 +425,7 @@ def test_not_operation_error_python() -> None:
 
 
 def test_annotated_field_info_not_lost_from_forwardref():
-    from validator import BaseModel
+    from pboot.validator import BaseModel
 
     class ForwardRefAnnotatedFieldModel(BaseModel):
         foo: 'Annotated[Integer, Field(alias="bar", default=1)]' = 2

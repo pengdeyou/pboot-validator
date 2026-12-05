@@ -1,4 +1,4 @@
-from validator import BaseModel, Field
+from pboot.validator import BaseModel, Field
 
 
 class ConfigClassUsed(BaseModel):

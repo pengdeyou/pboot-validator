@@ -2,7 +2,7 @@ from typing import Generic, Literal, Optional, TypeVar, Union
 
 import pytest
 
-from validator import Field
+from pboot.validator import Field
 
 from .shared import DeferredModel, rebuild_model
 

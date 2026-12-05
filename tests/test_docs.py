@@ -13,7 +13,7 @@ from typing import Any
 import pytest
 from pydantic_core import core_schema
 
-from validator.errors import PydanticErrorCodes
+from pboot.validator.errors import PydanticErrorCodes
 
 if sys.platform != 'emscripten' and platform.python_implementation() != 'PyPy':
     import time_machine
@@ -28,7 +28,7 @@ else:
 
 INDEX_MAIN = None
 DOCS_ROOT = Path(__file__).parent.parent / 'docs'
-SOURCES_ROOT = Path(__file__).parent.parent / 'validator'
+SOURCES_ROOT = Path(__file__).parent.parent / 'pboot' / 'validator'
 
 
 def skip_docs_tests():

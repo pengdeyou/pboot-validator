@@ -1,5 +1,26 @@
 # Changelog
 
+## 2.0.0 (2026-12-05)
+
+-   Import package moved from ``validator`` to ``pboot.validator``, so the
+    distribution, the import and the framework it belongs to now share one
+    name space: ``from pboot.validator import BaseModel``. This is a breaking
+    change for application code — ``from validator import BaseModel`` stops
+    working — and it is the reason for the major bump.
+
+-   Names that had to stay as they were: ``__all__`` still exports ``validator``
+    (the deprecated v1 decorator), the lazy ``__getattr__`` map still keys it as
+    ``validator``, the plugin entry-point group is still ``validator``, and
+    ``version.py`` looks up the ``pboot-validator`` distribution. Those are
+    names inside the package, not module paths.
+
+-   The wheel ships ``pboot/validator/**`` only. ``pboot/__init__.py`` belongs
+    to the ``pboot`` distribution, so this package is a component of pboot
+    rather than a standalone library.
+
+-   Upstream's suite still passes unchanged: 10,858 passed, 121 skipped,
+    27 xfailed.
+
 ## 1.0.2 (2026-12-05)
 
 -   Import package renamed ``pboot_validator`` → ``validator``, matching

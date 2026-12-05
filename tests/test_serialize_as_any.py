@@ -3,7 +3,7 @@ import json
 import pytest
 from typing_extensions import TypedDict
 
-from validator import BaseModel, ConfigDict, RootModel, SecretStr, SerializeAsAny, TypeAdapter
+from pboot.validator import BaseModel, ConfigDict, RootModel, SecretStr, SerializeAsAny, TypeAdapter
 
 from .utils import dataclass_decorators
 

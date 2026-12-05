@@ -1,6 +1,6 @@
 import pytest
 
-from validator import BaseModel
+from pboot.validator import BaseModel
 
 from .shared import ComplexModel, OuterModel, SimpleModel
 

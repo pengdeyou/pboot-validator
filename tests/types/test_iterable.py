@@ -5,7 +5,7 @@ from typing import Annotated, Any
 
 import pytest
 
-from validator import (
+from pboot.validator import (
     BaseModel,
     ConfigDict,
     Field,

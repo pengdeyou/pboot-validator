@@ -11,10 +11,10 @@ from zoneinfo import ZoneInfo
 import pytest
 from pydantic_core import SchemaSerializer, SchemaValidator, core_schema
 
-from validator import BaseModel, ConfigDict, Field, Tag, TypeAdapter, ValidationError, field_serializer, field_validator
-from validator._internal._config import ConfigWrapper
-from validator._internal._generate_schema import GenerateSchema, _is_simple_schema_type
-from validator.json_schema import GenerateJsonSchema
+from pboot.validator import BaseModel, ConfigDict, Field, Tag, TypeAdapter, ValidationError, field_serializer, field_validator
+from pboot.validator._internal._config import ConfigWrapper
+from pboot.validator._internal._generate_schema import GenerateSchema, _is_simple_schema_type
+from pboot.validator.json_schema import GenerateJsonSchema
 
 # None is normalized to NoneType by union construction (covered by test_union_spellings).
 SIMPLE_TYPES = tuple(

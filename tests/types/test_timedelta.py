@@ -5,7 +5,7 @@ from typing import Annotated
 import pytest
 from pydantic_core import SchemaError
 
-from validator import Field, TypeAdapter, ValidationError
+from pboot.validator import Field, TypeAdapter, ValidationError
 
 
 @pytest.mark.parametrize(

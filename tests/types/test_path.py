@@ -6,7 +6,7 @@ from typing import Any
 
 import pytest
 
-from validator import (
+from pboot.validator import (
     BaseModel,
     ConfigDict,
     DirectoryPath,

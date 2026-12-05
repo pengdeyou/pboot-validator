@@ -6,7 +6,7 @@ import annotated_types
 import pytest
 from pydantic_core import SchemaError
 
-from validator import (
+from pboot.validator import (
     BaseModel,
     NegativeInt,
     NonNegativeInt,

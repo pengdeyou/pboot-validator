@@ -4,7 +4,7 @@ from typing import Annotated, Any
 
 import pytest
 
-from validator import BaseModel, Field, TypeAdapter, ValidationError
+from pboot.validator import BaseModel, Field, TypeAdapter, ValidationError
 
 if sys.version_info < (3, 15):
     pytest.skip(reason='The `frozendict` builtin type is only available in Python 3.15+', allow_module_level=True)

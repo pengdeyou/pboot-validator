@@ -36,7 +36,7 @@ from pydantic_core import (
     core_schema,
 )
 
-from validator import (
+from pboot.validator import (
     AfterValidator,
     BaseModel,
     ConfigDict,
@@ -56,10 +56,10 @@ from validator import (
     constr,
     field_validator,
 )
-from validator._internal._generate_schema import GenerateSchema
-from validator._internal._mock_val_ser import MockCoreSchema
-from validator.dataclasses import dataclass as pydantic_dataclass
-from validator.v1 import BaseModel as BaseModelV1
+from pboot.validator._internal._generate_schema import GenerateSchema
+from pboot.validator._internal._mock_val_ser import MockCoreSchema
+from pboot.validator.dataclasses import dataclass as pydantic_dataclass
+from pboot.validator.v1 import BaseModel as BaseModelV1
 
 
 def test_success():
@@ -1243,7 +1243,7 @@ def test_dict_with_extra_keys():
 
 
 def test_ignored_types():
-    from validator import BaseModel
+    from pboot.validator import BaseModel
 
     class _ClassPropertyDescriptor:
         def __init__(self, getter):
@@ -3302,7 +3302,7 @@ def test_model_get_core_schema() -> None:
 
 
 def test_nested_types_ignored():
-    from validator import BaseModel
+    from pboot.validator import BaseModel
 
     class NonNestedType:
         pass
@@ -3873,7 +3873,7 @@ def test_help(create_module):
         """
 import pydoc
 
-from validator import BaseModel
+from pboot.validator import BaseModel
 
 class Model(BaseModel):
     x: int
@@ -4029,7 +4029,7 @@ def test_inherited_class_vars(create_module):
     @create_module
     def module():
 
-        from validator import BaseModel
+        from pboot.validator import BaseModel
 
         class Base(BaseModel):
             CONST1: 'typing.ClassVar[str]' = 'a'

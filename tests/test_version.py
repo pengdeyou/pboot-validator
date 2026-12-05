@@ -3,8 +3,8 @@ from unittest .mock import patch
 import pytest 
 from packaging .version import parse as parse_version 
 
-import validator 
-from validator .version import check_pydantic_core_version ,version_info ,version_short 
+import pboot.validator as validator
+from pboot.validator .version import check_pydantic_core_version ,version_info ,version_short 
 
 
 def test_version_info ():
@@ -43,5 +43,5 @@ def test_check_pydantic_core_version ()->None :
 @pytest .mark .thread_unsafe (reason ='Monkeypatching')
 @pytest .mark .parametrize ('version,expected',(('2.1','2.1'),('2.1.0','2.1')))
 def test_version_short (version ,expected ):
-    with patch ('validator.version.VERSION',version ):
+    with patch ('pboot.validator.version.VERSION',version ):
         assert version_short ()==expected 

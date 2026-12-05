@@ -6,8 +6,8 @@ from uuid import UUID
 import pytest
 from typing_extensions import TypedDict
 
-import validator
-from validator import (
+import pboot.validator as validator
+from pboot.validator import (
     BaseModel,
     ConfigDict,
     Field,

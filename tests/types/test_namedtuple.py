@@ -5,8 +5,8 @@ from typing import Annotated, Generic, NamedTuple, Optional, TypeVar
 import pytest
 from typing_extensions import NamedTuple as TypingExtensionsNamedTuple
 
-from validator import BaseModel, ConfigDict, Field, PlainSerializer, PositiveInt, TypeAdapter, ValidationError
-from validator.errors import PydanticSchemaGenerationError
+from pboot.validator import BaseModel, ConfigDict, Field, PlainSerializer, PositiveInt, TypeAdapter, ValidationError
+from pboot.validator.errors import PydanticSchemaGenerationError
 
 
 def test_namedtuple_simple():
@@ -276,7 +276,7 @@ def test_namedtuple_smart_union_preserves_class():
 def test_namedtuple_field_serializers():
     """https://github.com/pydantic/pydantic/issues/8155"""
 
-    from validator import PlainSerializer
+    from pboot.validator import PlainSerializer
 
     HexInt = Annotated[int, PlainSerializer(hex, return_type=str)]
 

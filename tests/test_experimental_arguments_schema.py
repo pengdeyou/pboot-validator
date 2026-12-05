@@ -4,8 +4,8 @@ import pytest
 from pydantic_core import ArgsKwargs, SchemaValidator
 from typing_extensions import TypedDict, Unpack
 
-from validator import AliasGenerator, Field, PydanticUserError, ValidationError
-from validator.experimental.arguments_schema import generate_arguments_schema
+from pboot.validator import AliasGenerator, Field, PydanticUserError, ValidationError
+from pboot.validator.experimental.arguments_schema import generate_arguments_schema
 
 
 def func(p: bool, *args: str, **kwargs: int) -> None: ...

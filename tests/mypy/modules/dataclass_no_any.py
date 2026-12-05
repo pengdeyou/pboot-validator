@@ -1,4 +1,4 @@
-from validator.dataclasses import dataclass
+from pboot.validator.dataclasses import dataclass
 
 
 @dataclass

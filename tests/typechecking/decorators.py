@@ -8,7 +8,7 @@ from typing import Any
 from pydantic_core.core_schema import ValidatorFunctionWrapHandler
 from typing_extensions import Self, assert_type
 
-from validator import (
+from pboot.validator import (
     BaseModel,
     FieldSerializationInfo,
     SerializationInfo,
@@ -19,7 +19,7 @@ from validator import (
     model_serializer,
     model_validator,
 )
-from validator.functional_validators import ModelWrapValidatorHandler
+from pboot.validator.functional_validators import ModelWrapValidatorHandler
 
 
 def validate_before_func(value: Any) -> Any: ...

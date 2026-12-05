@@ -1,4 +1,4 @@
-from validator import BaseModel, create_model
+from pboot.validator import BaseModel, create_model
 
 ModelNoExtra = create_model(
     'ModelNoExtra',

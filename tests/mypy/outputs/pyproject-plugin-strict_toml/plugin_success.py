@@ -3,8 +3,8 @@ from typing import Any, ClassVar, Generic, Optional, TypeVar, Union
 
 from typing_extensions import Self
 
-from validator import BaseModel, ConfigDict, Field, RootModel, create_model, field_validator, model_validator, validator
-from validator.dataclasses import dataclass
+from pboot.validator import BaseModel, ConfigDict, Field, RootModel, create_model, field_validator, model_validator, validator
+from pboot.validator.dataclasses import dataclass
 
 
 class Model(BaseModel):

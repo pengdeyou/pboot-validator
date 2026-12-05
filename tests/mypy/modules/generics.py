@@ -2,7 +2,7 @@ from typing import Any, Generic, Optional, TypeVar
 
 from typing_extensions import assert_type
 
-from validator import BaseModel
+from pboot.validator import BaseModel
 
 Tbody = TypeVar('Tbody')
 

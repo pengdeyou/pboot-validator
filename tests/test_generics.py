@@ -41,7 +41,7 @@ from typing_extensions import (
     TypeVar as TypingExtensionsTypeVar,
 )
 
-from validator import (
+from pboot.validator import (
     BaseModel,
     Field,
     GetCoreSchemaHandler,
@@ -56,7 +56,7 @@ from validator import (
     field_validator,
     model_validator,
 )
-from validator._internal._generics import (
+from pboot.validator._internal._generics import (
     _LIMITED_DICT_SIZE,
     GenericTypesCache,
     LimitedDict,
@@ -65,7 +65,7 @@ from validator._internal._generics import (
     recursively_defined_type_refs,
     replace_types,
 )
-from validator.warnings import GenericBeforeBaseModelWarning
+from pboot.validator.warnings import GenericBeforeBaseModelWarning
 
 IS_PYPY = sys.implementation.name == 'pypy' and sys.version_info >= (3, 11)
 
@@ -355,7 +355,7 @@ def test_arguments_count_validation() -> None:
 
 @pytest.mark.thread_unsafe(reason='testing behaviour of global cache')
 def test_cover_cache(mocker: MockerFixture):
-    cache = mocker.patch('validator._internal._generics._GENERIC_TYPES_CACHE', GenericTypesCache())
+    cache = mocker.patch('pboot.validator._internal._generics._GENERIC_TYPES_CACHE', GenericTypesCache())
     cache_size = len(cache)
     T = TypeVar('T')
 
@@ -372,7 +372,7 @@ def test_cover_cache(mocker: MockerFixture):
 
 
 def test_cache_keys_are_hashable(mocker: MockerFixture):
-    cache = mocker.patch('validator._internal._generics._GENERIC_TYPES_CACHE', GenericTypesCache())
+    cache = mocker.patch('pboot.validator._internal._generics._GENERIC_TYPES_CACHE', GenericTypesCache())
     cache_size = len(cache)
     T = TypeVar('T')
     C = Callable[[str, dict[str, Any]], Iterable[str]]
@@ -406,7 +406,7 @@ def test_cache_keys_are_hashable(mocker: MockerFixture):
 @pytest.mark.thread_unsafe(reason='GC is flaky')
 @pytest.mark.skipif(platform.python_implementation() == 'PyPy', reason='PyPy does not play nice with PyO3 gc')
 def test_caches_get_cleaned_up(mocker: MockerFixture):
-    cache = mocker.patch('validator._internal._generics._GENERIC_TYPES_CACHE', GenericTypesCache())
+    cache = mocker.patch('pboot.validator._internal._generics._GENERIC_TYPES_CACHE', GenericTypesCache())
     initial_types_cache_size = len(cache)
     T = TypeVar('T')
 
@@ -434,7 +434,7 @@ def test_caches_get_cleaned_up(mocker: MockerFixture):
 
 @pytest.mark.skipif(platform.python_implementation() == 'PyPy', reason='PyPy does not play nice with PyO3 gc')
 def test_caches_get_cleaned_up_with_aliased_parametrized_bases(mocker: MockerFixture):
-    cache = mocker.patch('validator._internal._generics._GENERIC_TYPES_CACHE', GenericTypesCache())
+    cache = mocker.patch('pboot.validator._internal._generics._GENERIC_TYPES_CACHE', GenericTypesCache())
     types_cache_size = len(cache)
 
     def run() -> None:  # Run inside nested function to get classes in local vars cleaned also
@@ -463,7 +463,7 @@ def test_caches_get_cleaned_up_with_aliased_parametrized_bases(mocker: MockerFix
 @pytest.mark.thread_unsafe(reason='GC is flaky')
 @pytest.mark.skipif(platform.python_implementation() == 'PyPy', reason='PyPy does not play nice with PyO3 gc')
 def test_circular_generic_refs_get_cleaned_up(mocker: MockerFixture):
-    cache = mocker.patch('validator._internal._generics._GENERIC_TYPES_CACHE', GenericTypesCache())
+    cache = mocker.patch('pboot.validator._internal._generics._GENERIC_TYPES_CACHE', GenericTypesCache())
     initial_cache_size = len(cache)
 
     def fn():
@@ -491,7 +491,7 @@ def test_circular_generic_refs_get_cleaned_up(mocker: MockerFixture):
 
 
 def test_generics_work_with_many_parametrized_base_models(mocker: MockerFixture):
-    cache = mocker.patch('validator._internal._generics._GENERIC_TYPES_CACHE', GenericTypesCache())
+    cache = mocker.patch('pboot.validator._internal._generics._GENERIC_TYPES_CACHE', GenericTypesCache())
     cache_size = len(cache)
     count_create_models = 1000
     T = TypeVar('T')
@@ -994,7 +994,7 @@ def test_generic_model_pickle(create_module):
         import pickle
         from typing import Generic, TypeVar
 
-        from validator import BaseModel
+        from pboot.validator import BaseModel
 
         t = TypeVar('t')
 
@@ -1021,7 +1021,7 @@ def test_generic_model_from_function_pickle_fail(create_module):
 
         import pytest
 
-        from validator import BaseModel
+        from pboot.validator import BaseModel
 
         t = TypeVar('t')
 
@@ -1047,7 +1047,7 @@ def test_generic_model_parametrized_in_other_module_pickle(create_module) -> Non
     def module_1():
         from typing import Generic, TypeVar
 
-        from validator import BaseModel
+        from pboot.validator import BaseModel
 
         T = TypeVar('T')
 
@@ -1059,7 +1059,7 @@ def test_generic_model_parametrized_in_other_module_pickle(create_module) -> Non
 
     module_2 = create_module(
         f"""
-from validator import BaseModel
+from pboot.validator import BaseModel
 
 from {module_1.__name__} import Page, Response
 
@@ -1109,7 +1109,7 @@ def test_generic_model_pickle_different_module(tmp_path) -> None:
             """
             from typing import Generic, TypeVar
 
-            from validator import BaseModel
+            from pboot.validator import BaseModel
 
             T = TypeVar("T")
 
@@ -1169,14 +1169,14 @@ def test_generic_model_pickle_different_module(tmp_path) -> None:
 
 def test_generic_model_redefined_without_cache_fail(create_module, monkeypatch):
     # match identity checker otherwise we never get to the redefinition check
-    monkeypatch.setattr('validator._internal._utils.all_identical', lambda left, right: False)
+    monkeypatch.setattr('pboot.validator._internal._utils.all_identical', lambda left, right: False)
 
     @create_module
     def module():
         from typing import Generic, TypeVar
 
-        from validator import BaseModel
-        from validator._internal._generics import _GENERIC_TYPES_CACHE
+        from pboot.validator import BaseModel
+        from pboot.validator._internal._generics import _GENERIC_TYPES_CACHE
 
         t = TypeVar('t')
 
@@ -1207,7 +1207,7 @@ def test_generic_model_caching_detect_order_of_union_args_basic(create_module):
     def module():
         from typing import Generic, TypeVar, Union
 
-        from validator import BaseModel
+        from pboot.validator import BaseModel
 
         t = TypeVar('t')
 
@@ -1233,7 +1233,7 @@ def test_generic_model_caching_detect_order_of_union_args_nested(create_module):
     def module():
         from typing import Generic, TypeVar
 
-        from validator import BaseModel
+        from pboot.validator import BaseModel
 
         t = TypeVar('t')
 
@@ -1250,7 +1250,7 @@ def test_generic_model_caching_detect_order_of_union_args_nested(create_module):
 def test_get_caller_frame_info(create_module):
     @create_module
     def module():
-        from validator._internal._generics import _get_caller_frame_info
+        from pboot.validator._internal._generics import _get_caller_frame_info
 
         def function():
             assert _get_caller_frame_info() == (__name__, True)
@@ -1274,7 +1274,7 @@ def test_get_caller_frame_info_called_from_module(create_module):
 
         import pytest
 
-        from validator._internal._generics import _get_caller_frame_info
+        from pboot.validator._internal._generics import _get_caller_frame_info
 
         with pytest.raises(RuntimeError, match='This function must be used inside another function'):
             with patch('sys._getframe', side_effect=ValueError('getframe_exc')):
@@ -1283,7 +1283,7 @@ def test_get_caller_frame_info_called_from_module(create_module):
 
 @pytest.mark.thread_unsafe(reason='Deleting built-in functions')
 def test_get_caller_frame_info_when_sys_getframe_undefined():
-    from validator._internal._generics import _get_caller_frame_info
+    from pboot.validator._internal._generics import _get_caller_frame_info
 
     getframe = sys._getframe
     del sys._getframe
@@ -1768,7 +1768,7 @@ def test_generic_recursive_models(create_module):
     def module():
         from typing import Generic, TypeVar
 
-        from validator import BaseModel
+        from pboot.validator import BaseModel
 
         T = TypeVar('T')
 
@@ -1901,7 +1901,7 @@ def test_generic_recursive_models_separate_parameters(create_module):
     def module():
         from typing import Generic, TypeVar
 
-        from validator import BaseModel
+        from pboot.validator import BaseModel
 
         T = TypeVar('T')
 
@@ -1963,7 +1963,7 @@ def test_generic_recursive_models_repeated_separate_parameters(create_module):
     def module():
         from typing import Generic, TypeVar, Union
 
-        from validator import BaseModel
+        from pboot.validator import BaseModel
 
         T = TypeVar('T')
 
@@ -2019,7 +2019,7 @@ def test_generic_recursive_models_triple(create_module):
     def module():
         from typing import Generic, TypeVar, Union
 
-        from validator import BaseModel
+        from pboot.validator import BaseModel
 
         T1 = TypeVar('T1')
         T2 = TypeVar('T2')
@@ -2060,7 +2060,7 @@ def test_generic_recursive_models_with_a_concrete_parameter(create_module):
     def module():
         from typing import Generic, TypeVar
 
-        from validator import BaseModel
+        from pboot.validator import BaseModel
 
         V1 = TypeVar('V1')
         V2 = TypeVar('V2')
@@ -2095,7 +2095,7 @@ def test_generic_recursive_models_complicated(create_module):
         # annotation comes from the module:
         from typing import Generic, Optional, TypeVar, Union  # noqa: F401
 
-        from validator import BaseModel
+        from pboot.validator import BaseModel
 
         T1 = TypeVar('T1')
         T2 = TypeVar('T2')
@@ -2147,7 +2147,7 @@ def test_generic_recursive_models_in_container(create_module):
     def module():
         from typing import Generic, TypeVar
 
-        from validator import BaseModel
+        from pboot.validator import BaseModel
 
         T = TypeVar('T')
 

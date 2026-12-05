@@ -1,6 +1,6 @@
 import dataclasses
 
-import validator
+import pboot.validator as validator
 
 
 def dataclass_decorators(include_identity: bool = False, include_combined: bool = True):

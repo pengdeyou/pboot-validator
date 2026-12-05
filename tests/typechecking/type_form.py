@@ -1,6 +1,6 @@
 from typing import Annotated
 
-from validator import ValidateAs, create_model, field_serializer
+from pboot.validator import ValidateAs, create_model, field_serializer
 
 Model = create_model(
     'Model',

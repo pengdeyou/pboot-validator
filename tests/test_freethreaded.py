@@ -7,8 +7,9 @@ from typing import Any
 import pytest
 from typing_extensions import TypedDict
 
-import validator.dataclasses
-from validator import BaseModel, TypeAdapter, field_validator
+import pboot.validator.dataclasses
+from pboot import validator
+from pboot.validator import BaseModel, TypeAdapter, field_validator
 
 from .conftest import is_free_threaded
 

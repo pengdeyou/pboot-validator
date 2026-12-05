@@ -1,6 +1,6 @@
 from typing_extensions import assert_type
 
-from validator import validate_call
+from pboot.validator import validate_call
 
 
 @validate_call

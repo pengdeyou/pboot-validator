@@ -12,7 +12,7 @@ from annotated_types import Lt
 from pydantic_core import core_schema
 from typing_extensions import Never, NotRequired, ReadOnly, Required, TypedDict
 
-from validator import (
+from pboot.validator import (
     BaseModel,
     ConfigDict,
     Field,
@@ -22,12 +22,12 @@ from validator import (
     ValidationError,
     with_config,
 )
-from validator._internal._decorators import get_attribute_from_bases
-from validator.functional_serializers import field_serializer, model_serializer
-from validator.functional_validators import field_validator, model_validator
-from validator.json_schema import GenerateJsonSchema
-from validator.type_adapter import TypeAdapter
-from validator.warnings import TypedDictExtraConfigWarning
+from pboot.validator._internal._decorators import get_attribute_from_bases
+from pboot.validator.functional_serializers import field_serializer, model_serializer
+from pboot.validator.functional_validators import field_validator, model_validator
+from pboot.validator.json_schema import GenerateJsonSchema
+from pboot.validator.type_adapter import TypeAdapter
+from pboot.validator.warnings import TypedDictExtraConfigWarning
 
 from .conftest import Err
 
@@ -577,7 +577,7 @@ def test_recursive_generic_typeddict_in_module(create_module):
 
         from typing_extensions import TypedDict
 
-        from validator import BaseModel
+        from pboot.validator import BaseModel
 
         T = TypeVar('T')
 

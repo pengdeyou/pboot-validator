@@ -9,7 +9,7 @@ from typing import Any, Literal
 import pytest
 from pydantic_core import CoreSchema, core_schema
 
-from validator import (
+from pboot.validator import (
     BaseModel,
     ConfigDict,
     Field,
@@ -23,14 +23,14 @@ from validator import (
     conlist,
     root_validator,
 )
-from validator.config import Extra
-from validator.deprecated.decorator import validate_arguments
-from validator.deprecated.json import custom_pydantic_encoder, pydantic_encoder, timedelta_isoformat
-from validator.deprecated.parse import load_file, load_str_bytes
-from validator.deprecated.tools import parse_obj_as, schema_json_of, schema_of
-from validator.functional_serializers import model_serializer
-from validator.json_schema import JsonSchemaValue
-from validator.type_adapter import TypeAdapter
+from pboot.validator.config import Extra
+from pboot.validator.deprecated.decorator import validate_arguments
+from pboot.validator.deprecated.json import custom_pydantic_encoder, pydantic_encoder, timedelta_isoformat
+from pboot.validator.deprecated.parse import load_file, load_str_bytes
+from pboot.validator.deprecated.tools import parse_obj_as, schema_json_of, schema_of
+from pboot.validator.functional_serializers import model_serializer
+from pboot.validator.json_schema import JsonSchemaValue
+from pboot.validator.type_adapter import TypeAdapter
 
 # `pytest.warns/raises()` is thread unsafe. As these tests are meant to be
 # removed in V3, we just mark all tests as thread unsafe
@@ -820,7 +820,7 @@ def test_deprecated_module(tmp_path: Path) -> None:
 
 
 def test_deprecated_color():
-    from validator.color import Color
+    from pboot.validator.color import Color
 
     with pytest.warns(
         PydanticDeprecatedSince20, match='The `Color` class is deprecated, use `pydantic_extra_types` instead.'
@@ -829,7 +829,7 @@ def test_deprecated_color():
 
 
 def test_deprecated_payment():
-    from validator import PaymentCardNumber
+    from pboot.validator import PaymentCardNumber
 
     with pytest.warns(
         PydanticDeprecatedSince20,

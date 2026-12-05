@@ -2,7 +2,7 @@ from typing import Any
 
 from typing_extensions import Self
 
-from validator import BaseModel, create_model
+from pboot.validator import BaseModel, create_model
 
 
 class Model(BaseModel):

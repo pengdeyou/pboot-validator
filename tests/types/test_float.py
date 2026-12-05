@@ -8,7 +8,7 @@ import pytest
 from dirty_equals import HasRepr, IsFloatNan
 from pydantic_core import SchemaError
 
-from validator import (
+from pboot.validator import (
     AllowInfNan,
     BaseModel,
     ConfigDict,

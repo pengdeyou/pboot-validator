@@ -1,9 +1,9 @@
 import pytest
 from pydantic_core import CoreSchema
 
-from validator import BaseModel, GetJsonSchemaHandler, PydanticUserError, ValidationError, model_validator, parse_obj_as
-from validator.functional_serializers import model_serializer
-from validator.json_schema import JsonSchemaValue
+from pboot.validator import BaseModel, GetJsonSchemaHandler, PydanticUserError, ValidationError, model_validator, parse_obj_as
+from pboot.validator.functional_serializers import model_serializer
+from pboot.validator.json_schema import JsonSchemaValue
 
 
 class Model(BaseModel):

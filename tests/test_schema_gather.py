@@ -8,7 +8,7 @@ from typing import Any
 import pytest
 from pydantic_core import core_schema as cs
 
-from validator._internal._schema_gather import MissingDefinitionError, gather_schemas_for_cleaning
+from pboot.validator._internal._schema_gather import MissingDefinitionError, gather_schemas_for_cleaning
 
 
 def disc(schema: Any) -> Any:

@@ -1,7 +1,7 @@
 # To be changed in V3 (see https://github.com/pydantic/pydantic/issues/11119)
 from typing import Final
 
-from validator import BaseModel
+from pboot.validator import BaseModel
 
 
 class Model(BaseModel):

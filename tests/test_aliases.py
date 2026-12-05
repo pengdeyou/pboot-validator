@@ -7,7 +7,7 @@ import pytest
 from dirty_equals import IsStr
 from pydantic_core import PydanticUndefined
 
-from validator import (
+from pboot.validator import (
     AliasChoices,
     AliasGenerator,
     AliasPath,

@@ -8,7 +8,7 @@ import typing_extensions
 from annotated_types import MaxLen
 from typing_extensions import TypeAliasType
 
-from validator import BaseModel, PlainSerializer, PydanticUserError, TypeAdapter, ValidationError, WithJsonSchema
+from pboot.validator import BaseModel, PlainSerializer, PydanticUserError, TypeAdapter, ValidationError, WithJsonSchema
 
 T = TypeVar('T')
 

@@ -8,7 +8,7 @@ import annotated_types
 import pytest
 from pydantic_core import SchemaError
 
-from validator import Field, TypeAdapter, ValidationError
+from pboot.validator import Field, TypeAdapter, ValidationError
 
 
 class FractionSubclass(Fraction):

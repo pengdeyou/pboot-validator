@@ -14,11 +14,11 @@ from typing import (
 import pytest
 import typing_extensions
 
-from validator import (
+from pboot.validator import (
     BaseModel,
     RootModel,
 )
-from validator.dataclasses import dataclass
+from pboot.validator.dataclasses import dataclass
 
 DEPRECATED_MODEL_MEMBERS = {
     'construct',
@@ -62,9 +62,9 @@ def get_type_checking_only_ns():
 
     from pydantic_core import CoreSchema, SchemaSerializer, SchemaValidator
 
-    from validator.deprecated.parse import Protocol as DeprecatedParseProtocol
-    from validator.fields import ComputedFieldInfo, FieldInfo, ModelPrivateAttr
-    from validator.fields import PrivateAttr as _PrivateAttr
+    from pboot.validator.deprecated.parse import Protocol as DeprecatedParseProtocol
+    from pboot.validator.fields import ComputedFieldInfo, FieldInfo, ModelPrivateAttr
+    from pboot.validator.fields import PrivateAttr as _PrivateAttr
 
     return {
         'Signature': Signature,

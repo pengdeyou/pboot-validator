@@ -3,7 +3,7 @@
 This test can most likely be removed when we drop support for the old V1 `Config` class.
 """
 
-from validator import BaseModel, ConfigDict
+from pboot.validator import BaseModel, ConfigDict
 
 
 def condition() -> bool:

@@ -3,12 +3,12 @@
 The validation layer that ships with [pboot](https://gitee.com/pboot-org/pboot).
 
 It is a fork of **Pydantic 2.14.4** (MIT, Pydantic Services Inc.) with the import
-package renamed to `validator`. Models, fields, validators, serialisers,
+package moved under the `pboot` namespace, as `pboot.validator`. Models, fields, validators, serialisers,
 JSON Schema generation, generics, discriminated unions, dataclasses, the v1
 compatibility shim — all of it is upstream code, unchanged apart from the rename.
 
 ```python
-from validator import BaseModel, Field
+from pboot.validator import BaseModel, Field
 
 class Item(BaseModel):
     name: str = Field(min_length=2)
@@ -39,12 +39,12 @@ compiled validators stay upstream's Rust, while everything Python above it —
 model construction, schema generation, serialisation plumbing, the public API —
 is ours to change.
 
-- The import package is `validator`, everywhere: internal imports,
+- The import package is `pboot.validator`, everywhere: internal imports,
   `__module__` values, lazy `__getattr__` map, the mypy plugin path, the plugin
   entry-point group (`validator` instead of `pydantic`), the migration
   shim's target names.
-- `VERSION` is `1.0.0` — the fork's own version, not a continuation of
-  upstream's 2.x line. `_COMPATIBLE_PYDANTIC_CORE_VERSION` still pins the
+- `VERSION` is `2.0.0` — the fork's own version, not a continuation of
+  upstream's 2.x line. The jump from 1.0 to 2.0 is the import path moving. `_COMPATIBLE_PYDANTIC_CORE_VERSION` still pins the
   upstream core this fork was cut against.
 - Upstream's test suite came along
 

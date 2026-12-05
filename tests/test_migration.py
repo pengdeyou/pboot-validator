@@ -2,10 +2,10 @@ import importlib
 
 import pytest
 
-from validator._migration import DEPRECATED_MOVED_IN_V2, MOVED_IN_V2, REDIRECT_TO_V1, REMOVED_IN_V2, getattr_migration
-from validator.errors import PydanticImportError
-from validator.version import version_short
-from validator.warnings import PydanticDeprecatedSince20
+from pboot.validator._migration import DEPRECATED_MOVED_IN_V2, MOVED_IN_V2, REDIRECT_TO_V1, REMOVED_IN_V2, getattr_migration
+from pboot.validator.errors import PydanticImportError
+from pboot.validator.version import version_short
+from pboot.validator.warnings import PydanticDeprecatedSince20
 
 
 def import_from(dotted_path: str):
@@ -17,7 +17,7 @@ def import_from(dotted_path: str):
         return importlib.import_module(dotted_path)
 
 
-@pytest.mark.filterwarnings('ignore::validator.warnings.PydanticDeprecatedSince20')
+@pytest.mark.filterwarnings('ignore::pboot.validator.warnings.PydanticDeprecatedSince20')
 @pytest.mark.parametrize('module', MOVED_IN_V2.keys())
 def test_moved_on_v2(module: str):
     import_from(module)
@@ -28,7 +28,7 @@ def test_moved_but_not_warn_on_v2(module: str):
     import_from(module)
 
 
-@pytest.mark.filterwarnings('ignore::validator.warnings.PydanticDeprecatedSince20')
+@pytest.mark.filterwarnings('ignore::pboot.validator.warnings.PydanticDeprecatedSince20')
 @pytest.mark.parametrize('module', REDIRECT_TO_V1.keys())
 def test_redirect_to_v1(module: str):
     import_from(module)
@@ -36,7 +36,7 @@ def test_redirect_to_v1(module: str):
 
 def test_redirect_to_v1_warning_uses_versioned_docs_link():
     with pytest.warns(PydanticDeprecatedSince20) as warning_info:
-        import_from('validator.utils:deep_update')
+        import_from('pboot.validator.utils:deep_update')
 
     assert f'https://pydantic.dev/docs/validation/{version_short()}/migration/' in str(warning_info[0].message)
 
@@ -50,8 +50,8 @@ def test_removed_on_v2(module: str):
 
 def test_base_settings_removed():
     with pytest.raises(PydanticImportError, match='`BaseSettings` has been moved to the `pydantic-settings` package. '):
-        import_from('validator:BaseSettings')
-        assert False, 'validator:BaseSettings should not be importable'
+        import_from('pboot.validator:BaseSettings')
+        assert False, 'pboot.validator:BaseSettings should not be importable'
 
 
 def test_getattr_migration():

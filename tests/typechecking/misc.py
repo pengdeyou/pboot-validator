@@ -1,4 +1,4 @@
-from validator import BaseModel
+from pboot.validator import BaseModel
 
 
 class Sub(BaseModel):

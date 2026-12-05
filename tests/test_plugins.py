@@ -8,17 +8,17 @@ from typing import Any
 import pytest
 from pydantic_core import ValidationError
 
-from validator import BaseModel, TypeAdapter, create_model, dataclasses, field_validator, validate_call
-from validator.config import ExtraValues
-from validator.plugin import (
+from pboot.validator import BaseModel, TypeAdapter, create_model, dataclasses, field_validator, validate_call
+from pboot.validator.config import ExtraValues
+from pboot.validator.plugin import (
     PydanticPluginProtocol,
     SchemaTypePath,
     ValidateJsonHandlerProtocol,
     ValidatePythonHandlerProtocol,
     ValidateStringsHandlerProtocol,
 )
-from validator.plugin._loader import _plugins
-from validator.plugin._schema_validator import PluggableSchemaValidator
+from pboot.validator.plugin._loader import _plugins
+from pboot.validator.plugin._schema_validator import PluggableSchemaValidator
 
 pytestmark = pytest.mark.thread_unsafe(reason='`install_plugin()` is thread unsafe')
 
@@ -402,7 +402,7 @@ def test_plugin_path_type_adapter_without_name_in_globals() -> None:
     plugin = Plugin()
     with install_plugin(plugin):
         code = """
-import validator
+import pboot.validator as validator
 validator.TypeAdapter(list[str])
 """
         exec(code, {'bar': 'baz'})

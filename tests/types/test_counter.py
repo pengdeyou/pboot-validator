@@ -6,7 +6,7 @@ from typing import Annotated, Any
 import pytest
 import typing_extensions
 
-from validator import BaseModel, Field, TypeAdapter, ValidationError
+from pboot.validator import BaseModel, Field, TypeAdapter, ValidationError
 
 
 @pytest.mark.parametrize(

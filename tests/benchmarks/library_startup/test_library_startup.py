@@ -12,7 +12,7 @@ import importlib
 import pkgutil
 from types import ModuleType
 
-from validator import BaseModel
+from pboot.validator import BaseModel
 
 modules: list[ModuleType] = []
 

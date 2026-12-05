@@ -1,6 +1,6 @@
 from functools import cached_property
 
-from validator import BaseModel, computed_field
+from pboot.validator import BaseModel, computed_field
 
 
 class Square(BaseModel):

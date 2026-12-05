@@ -2,7 +2,7 @@ from typing import TypedDict
 
 from typing_extensions import assert_type
 
-from validator import ConfigDict, with_config
+from pboot.validator import ConfigDict, with_config
 
 
 @with_config(ConfigDict(str_to_lower=True))

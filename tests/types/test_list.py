@@ -7,7 +7,7 @@ import dirty_equals
 import pytest
 from dirty_equals import IsOneOf
 
-from validator import BaseModel, Field, TypeAdapter, ValidationError
+from pboot.validator import BaseModel, Field, TypeAdapter, ValidationError
 
 
 @pytest.mark.parametrize(

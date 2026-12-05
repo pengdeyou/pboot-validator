@@ -3,7 +3,7 @@ from typing import Annotated, Union
 from pydantic_core import MISSING
 from typing_extensions import assert_type
 
-from validator import TypeAdapter
+from pboot.validator import TypeAdapter
 
 ta1 = TypeAdapter(int)
 assert_type(ta1, TypeAdapter[int])

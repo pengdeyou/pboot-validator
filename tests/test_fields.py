@@ -6,8 +6,9 @@ from annotated_types import Gt
 from pydantic_core import PydanticUndefined
 from typing_extensions import TypeAliasType
 
-import validator.dataclasses
-from validator import (
+import pboot.validator.dataclasses
+from pboot import validator
+from pboot.validator import (
     AfterValidator,
     BaseModel,
     ConfigDict,
@@ -21,8 +22,8 @@ from validator import (
     create_model,
     validate_call,
 )
-from validator.fields import FieldInfo, ModelPrivateAttr
-from validator.warnings import UnsupportedFieldAttributeWarning
+from pboot.validator.fields import FieldInfo, ModelPrivateAttr
+from pboot.validator.warnings import UnsupportedFieldAttributeWarning
 
 
 def test_field_info_annotation_keyword_argument():

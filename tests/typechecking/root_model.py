@@ -1,6 +1,6 @@
 from typing_extensions import assert_type
 
-from validator import RootModel
+from pboot.validator import RootModel
 
 IntRootModel = RootModel[int]
 

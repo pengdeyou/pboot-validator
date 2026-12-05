@@ -6,10 +6,10 @@ import pytest
 import typing_extensions
 from _pytest.mark.structures import ParameterSet
 
-import validator
-from validator import BaseModel, ConfigDict, Field, TypeAdapter, computed_field
-from validator.fields import FieldInfo
-from validator.json_schema import model_json_schema
+import pboot.validator as validator
+from pboot.validator import BaseModel, ConfigDict, Field, TypeAdapter, computed_field
+from pboot.validator.fields import FieldInfo
+from pboot.validator.json_schema import model_json_schema
 
 from .test_types_typeddict import fixture_typed_dict, fixture_typed_dict_all  # noqa
 

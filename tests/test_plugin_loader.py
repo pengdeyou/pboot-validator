@@ -3,7 +3,7 @@ from unittest.mock import patch
 
 import pytest
 
-import validator.plugin._loader as loader
+import pboot.validator.plugin._loader as loader
 
 
 class EntryPoint:

@@ -31,7 +31,7 @@ from pydantic_core import (
 )
 from typing_extensions import NotRequired, TypedDict, get_args  # noqa: UP035 (for `get_args`)
 
-from validator import (
+from pboot.validator import (
     UUID1,
     UUID3,
     UUID4,

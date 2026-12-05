@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from validator import BaseModel, ConfigDict, ValidationError
+from pboot.validator import BaseModel, ConfigDict, ValidationError
 
 pytestmark = [
     pytest.mark.benchmark(group='model_extra_validation'),
