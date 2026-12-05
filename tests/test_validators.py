@@ -21,7 +21,7 @@ from dirty_equals import HasRepr, IsInstance
 from pydantic_core import core_schema
 from typing_extensions import TypeAliasType, TypedDict
 
-from pboot_validator import (
+from validator import (
     BaseModel,
     ConfigDict,
     Field,
@@ -40,9 +40,9 @@ from pboot_validator import (
     validate_call,
     validator,
 )
-from pboot_validator.dataclasses import dataclass as pydantic_dataclass
-from pboot_validator.functional_validators import AfterValidator, BeforeValidator, PlainValidator, WrapValidator
-from pboot_validator.version import version_short
+from validator.dataclasses import dataclass as pydantic_dataclass
+from validator.functional_validators import AfterValidator, BeforeValidator, PlainValidator, WrapValidator
+from validator.version import version_short
 
 V1_VALIDATOR_DEPRECATION_MATCH = r'Pydantic V1 style `@validator` validators are deprecated'
 
@@ -2585,7 +2585,7 @@ def test_validator_allow_reuse_different_field_4():
 
 
 @pytest.mark.filterwarnings(
-    'ignore:Pydantic V1 style `@root_validator` validators are deprecated.*:pboot_validator.warnings.PydanticDeprecatedSince20'
+    'ignore:Pydantic V1 style `@root_validator` validators are deprecated.*:validator.warnings.PydanticDeprecatedSince20'
 )
 def test_root_validator_allow_reuse_same_field():
     with pytest.warns(UserWarning, match='`root_val` overrides an existing Pydantic `@root_validator` decorator'):

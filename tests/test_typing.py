@@ -3,8 +3,8 @@ from typing import Annotated, ClassVar, ForwardRef, NamedTuple
 
 import pytest
 
-from pboot_validator import BaseModel, Field  # noqa: F401
-from pboot_validator._internal._typing_extra import (
+from validator import BaseModel, Field  # noqa: F401
+from validator._internal._typing_extra import (
     NoneType,
     get_function_type_hints,
     is_classvar_annotation,
@@ -85,7 +85,7 @@ def test_parent_frame_namespace(create_module) -> None:
 
     @create_module
     def mod1() -> None:
-        from pboot_validator._internal._typing_extra import parent_frame_namespace
+        from validator._internal._typing_extra import parent_frame_namespace
 
         module_foo = 'global_foo'  # noqa: F841
         module_ns = parent_frame_namespace(parent_depth=1)  # noqa: F841

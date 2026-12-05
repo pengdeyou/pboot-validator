@@ -2,7 +2,7 @@ from typing import Generic, TypeVar
 
 from typing_extensions import assert_type
 
-from pboot_validator import BaseModel, RootModel
+from validator import BaseModel, RootModel
 
 
 class Pets1(RootModel[list[str]]):

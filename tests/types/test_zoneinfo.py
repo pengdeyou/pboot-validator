@@ -3,7 +3,7 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from pboot_validator import ConfigDict, TypeAdapter, ValidationError
+from validator import ConfigDict, TypeAdapter, ValidationError
 
 
 @pytest.mark.parametrize(

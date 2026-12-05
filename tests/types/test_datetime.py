@@ -4,7 +4,7 @@ from typing import Annotated
 
 import pytest
 
-from pboot_validator import Field, TypeAdapter, ValidationError
+from validator import Field, TypeAdapter, ValidationError
 
 
 @pytest.mark.parametrize(

@@ -3,7 +3,7 @@ from unittest.mock import patch
 
 import pytest
 
-import pboot_validator.plugin._loader as loader
+import validator.plugin._loader as loader
 
 
 class EntryPoint:
@@ -47,9 +47,9 @@ def reset_plugins():
 
 @pytest.fixture(autouse=True)
 def mock():
-    mock_entry_1 = EntryPoint(name='test_plugin1', value='test_plugin:plugin1', group='pboot_validator')
-    mock_entry_2 = EntryPoint(name='test_plugin2', value='test_plugin:plugin2', group='pboot_validator')
-    mock_entry_3 = EntryPoint(name='test_plugin3', value='test_plugin:plugin3', group='pboot_validator')
+    mock_entry_1 = EntryPoint(name='test_plugin1', value='test_plugin:plugin1', group='validator')
+    mock_entry_2 = EntryPoint(name='test_plugin2', value='test_plugin:plugin2', group='validator')
+    mock_entry_3 = EntryPoint(name='test_plugin3', value='test_plugin:plugin3', group='validator')
     mock_entry_4 = EntryPoint(name='test_plugin4', value='test_plugin:plugin4', group='non_pydantic')
 
     with mock_entry_points(mock_entry_1, mock_entry_2, mock_entry_3, mock_entry_4):
@@ -103,7 +103,7 @@ def test_caching_of_loaded_plugins(reset_plugins, monkeypatch):
 
 
 def test_load_same_plugin_multiple_times(reset_plugins, monkeypatch):
-    mock_entry_1 = EntryPoint(name='test_plugin1', value='test_plugin:plugin1', group='pboot_validator')
+    mock_entry_1 = EntryPoint(name='test_plugin1', value='test_plugin:plugin1', group='validator')
 
     monkeypatch.delenv('PYDANTIC_DISABLE_PLUGINS', raising=False)
 
@@ -116,9 +116,9 @@ def test_loader_with_failing_plugin(reset_plugins, monkeypatch):
     """
     Test that one failing plugin doesn't prevent others from loading.
     """
-    mock_entry_1 = EntryPoint(name='test_plugin1', value='test_plugin:plugin1', group='pboot_validator')
-    mock_entry_error = EntryPointWithError(name='test_plugin_error', value='test_plugin:error', group='pboot_validator')
-    mock_entry_2 = EntryPoint(name='test_plugin2', value='test_plugin:plugin2', group='pboot_validator')
+    mock_entry_1 = EntryPoint(name='test_plugin1', value='test_plugin:plugin1', group='validator')
+    mock_entry_error = EntryPointWithError(name='test_plugin_error', value='test_plugin:error', group='validator')
+    mock_entry_2 = EntryPoint(name='test_plugin2', value='test_plugin:plugin2', group='validator')
 
     monkeypatch.delenv('PYDANTIC_DISABLE_PLUGINS', raising=False)
 

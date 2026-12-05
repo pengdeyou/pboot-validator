@@ -13,7 +13,7 @@ from dirty_equals import HasRepr, IsStr
 from pydantic_core import SchemaValidator, core_schema
 from typing_extensions import TypeAliasType, TypedDict
 
-from pboot_validator import (
+from validator import (
     AfterValidator,
     BaseModel,
     ConfigDict,
@@ -27,15 +27,15 @@ from pboot_validator import (
     field_serializer,
     field_validator,
 )
-from pboot_validator._internal._config import ConfigWrapper
-from pboot_validator._internal._discriminated_union import apply_discriminator
-from pboot_validator._internal._generate_schema import GenerateSchema
-from pboot_validator.dataclasses import dataclass as pydantic_dataclass
-from pboot_validator.errors import PydanticUserError
-from pboot_validator.fields import FieldInfo
-from pboot_validator.functional_validators import model_validator
-from pboot_validator.json_schema import GenerateJsonSchema
-from pboot_validator.types import Tag
+from validator._internal._config import ConfigWrapper
+from validator._internal._discriminated_union import apply_discriminator
+from validator._internal._generate_schema import GenerateSchema
+from validator.dataclasses import dataclass as pydantic_dataclass
+from validator.errors import PydanticUserError
+from validator.fields import FieldInfo
+from validator.functional_validators import model_validator
+from validator.json_schema import GenerateJsonSchema
+from validator.types import Tag
 
 
 def test_discriminated_union_type_invalid_single_variant():

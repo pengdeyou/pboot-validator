@@ -4,7 +4,7 @@ import dirty_equals
 import pytest
 from dirty_equals import IsOneOf
 
-from pboot_validator import TypeAdapter, ValidationError
+from validator import TypeAdapter, ValidationError
 
 
 @pytest.mark.parametrize(

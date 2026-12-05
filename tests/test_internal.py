@@ -13,16 +13,16 @@ from dirty_equals import Contains, IsPartialDict
 from pydantic_core import CoreSchema, PydanticUndefined
 from pydantic_core import core_schema as cs
 
-from pboot_validator import BaseModel, TypeAdapter
-from pboot_validator._internal._config import ConfigWrapper
-from pboot_validator._internal._core_metadata import update_core_metadata
-from pboot_validator._internal._core_utils import as_ser_schema
-from pboot_validator._internal._fields import resolve_default_value
-from pboot_validator._internal._generate_schema import GenerateSchema
-from pboot_validator._internal._repr import Representation
-from pboot_validator._internal._validators import _extract_decimal_digits_info
-from pboot_validator.config import JsonDict
-from pboot_validator.json_schema import GetJsonSchemaHandler, JsonSchemaValue, PydanticJsonSchemaWarning
+from validator import BaseModel, TypeAdapter
+from validator._internal._config import ConfigWrapper
+from validator._internal._core_metadata import update_core_metadata
+from validator._internal._core_utils import as_ser_schema
+from validator._internal._fields import resolve_default_value
+from validator._internal._generate_schema import GenerateSchema
+from validator._internal._repr import Representation
+from validator._internal._validators import _extract_decimal_digits_info
+from validator.config import JsonDict
+from validator.json_schema import GetJsonSchemaHandler, JsonSchemaValue, PydanticJsonSchemaWarning
 
 
 def init_schema_and_cleaned_schema(type_: Any) -> tuple[CoreSchema, CoreSchema]:

@@ -5,7 +5,7 @@ from typing import Annotated, Any
 
 import pytest
 
-from pboot_validator import Field, TypeAdapter, ValidationError
+from validator import Field, TypeAdapter, ValidationError
 
 
 def test_dict():

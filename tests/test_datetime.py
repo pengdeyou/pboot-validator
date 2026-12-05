@@ -7,7 +7,7 @@ import pytest
 from dirty_equals import HasRepr
 from pydantic_core import to_jsonable_python
 
-from pboot_validator import (
+from validator import (
     AwareDatetime,
     BaseModel,
     FutureDate,

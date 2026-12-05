@@ -31,7 +31,7 @@ from pydantic_core import (
 )
 from typing_extensions import NotRequired, TypedDict, get_args  # noqa: UP035 (for `get_args`)
 
-from pboot_validator import (
+from validator import (
     UUID1,
     UUID3,
     UUID4,
@@ -1805,7 +1805,7 @@ def test_transform_schema_for_third_party_class():
             return core_schema.no_info_after_validator_function(IntWrapper, schema)
 
     # Giving a name to Annotated[IntWrapper, _IntWrapperAnnotation] makes it easier to use in code
-    # where I want a field of type `IntWrapper` that works as desired with pboot_validator.
+    # where I want a field of type `IntWrapper` that works as desired with validator.
     PydanticDatetimeWrapper = Annotated[IntWrapper, _IntWrapperAnnotation]
 
     class Model(BaseModel):
@@ -2454,7 +2454,7 @@ def test_annotated_metadata_any_order() -> None:
         assert '365 days' in str(ex)
 
     # in this case, the Le constraint comes after the BeforeValidator, so we use functional validators
-    # from pboot_validator._internal._validators.py (in this case, less_than_or_equal_validator)
+    # from validator._internal._validators.py (in this case, less_than_or_equal_validator)
     # which doesn't have access to fancy pydantic-core formatting for timedelta, so we get
     # the raw timedelta repr in the error `datetime.timedelta(days=365`` vs the above `365 days`
     try:

@@ -7,8 +7,8 @@ from typing import Any
 import pytest
 from typing_extensions import TypedDict
 
-import pboot_validator.dataclasses
-from pboot_validator import BaseModel, TypeAdapter, field_validator
+import validator.dataclasses
+from validator import BaseModel, TypeAdapter, field_validator
 
 from .conftest import is_free_threaded
 
@@ -102,7 +102,7 @@ def test_dataclass_concurrent_creation_with_shared_base() -> None:
         return Base
 
     def target(Base, _):
-        @pboot_validator.dataclasses.dataclass
+        @validator.dataclasses.dataclass
         class Sub(Base):
             b: int
 

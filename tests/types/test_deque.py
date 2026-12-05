@@ -3,7 +3,7 @@ from typing import Annotated, Any
 
 import pytest
 
-from pboot_validator import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
+from validator import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
 
 
 def test_deque_success() -> None:

@@ -10,10 +10,10 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-import pboot_validator
-from pboot_validator import BaseModel, PositiveFloat, ValidationError
-from pboot_validator._internal._model_construction import _PydanticWeakRef
-from pboot_validator.config import ConfigDict
+import validator
+from validator import BaseModel, PositiveFloat, ValidationError
+from validator._internal._model_construction import _PydanticWeakRef
+from validator.config import ConfigDict
 
 IS_PYPY = sys.implementation.name == 'pypy' and sys.version_info >= (3, 11)
 
@@ -186,14 +186,14 @@ def test_pickle_nested_model(model_type: type, use_cloudpickle: bool):
     assert m.inner.val == 1.0
 
 
-@pboot_validator.dataclasses.dataclass
+@validator.dataclasses.dataclass
 class ImportableDataclass:
     a: int
     b: float
 
 
 def dataclass_factory() -> type:
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class NonImportableDataclass:
         a: int
         b: float
@@ -239,9 +239,9 @@ def child_dataclass_factory() -> type:
         pytest.param(dataclass_factory(), True, marks=cloudpickle_pypy_xfail),
         (child_dataclass_factory(), True),
         # Pydantic dataclass generated from builtin can only be pickled with cloudpickle.
-        pytest.param(pboot_validator.dataclasses.dataclass(ImportableBuiltinDataclass), True, marks=cloudpickle_pypy_xfail),
+        pytest.param(validator.dataclasses.dataclass(ImportableBuiltinDataclass), True, marks=cloudpickle_pypy_xfail),
         # Pydantic dataclass generated from locally-defined builtin can only be pickled with cloudpickle.
-        pytest.param(pboot_validator.dataclasses.dataclass(builtin_dataclass_factory()), True, marks=cloudpickle_pypy_xfail),
+        pytest.param(validator.dataclasses.dataclass(builtin_dataclass_factory()), True, marks=cloudpickle_pypy_xfail),
     ],
 )
 def test_pickle_dataclass(dataclass_type: type, use_cloudpickle: bool):
@@ -360,7 +360,7 @@ def test_cloudpickle_model_with_defs(tmp_path) -> None:
 
         import cloudpickle
 
-        from pboot_validator import BaseModel
+        from validator import BaseModel
 
 
         class Foo(BaseModel):

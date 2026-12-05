@@ -21,9 +21,9 @@ from _pytest.assertion.rewrite import AssertionRewritingHook
 from _pytest.nodes import Item
 from typing_extensions import TypedDict
 
-from pboot_validator import BaseModel, TypeAdapter
-from pboot_validator._internal._generate_schema import GenerateSchema
-from pboot_validator.json_schema import GenerateJsonSchema
+from validator import BaseModel, TypeAdapter
+from validator._internal._generate_schema import GenerateSchema
+from validator.json_schema import GenerateJsonSchema
 
 try:
     is_free_threaded = not sys._is_gil_enabled()

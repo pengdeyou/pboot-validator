@@ -21,7 +21,7 @@ from pydantic_core import (
 )
 from typing_extensions import TypedDict
 
-from pboot_validator import (
+from validator import (
     BaseModel,
     Field,
     FieldSerializationInfo,
@@ -34,8 +34,8 @@ from pboot_validator import (
     field_serializer,
     model_serializer,
 )
-from pboot_validator.config import ConfigDict
-from pboot_validator.functional_serializers import PlainSerializer, WrapSerializer
+from validator.config import ConfigDict
+from validator.functional_serializers import PlainSerializer, WrapSerializer
 
 
 def test_serialize_extra_allow() -> None:

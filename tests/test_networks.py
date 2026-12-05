@@ -5,7 +5,7 @@ from typing import Annotated, Any
 import pytest
 from pydantic_core import MultiHostHost, PydanticCustomError, PydanticSerializationError, Url
 
-from pboot_validator import (
+from validator import (
     AfterValidator,
     AmqpDsn,
     AnyHttpUrl,
@@ -33,7 +33,7 @@ from pboot_validator import (
     ValidationError,
     WebsocketUrl,
 )
-from pboot_validator.networks import import_email_validator, validate_email
+from validator.networks import import_email_validator, validate_email
 
 try:
     import email_validator
@@ -981,8 +981,8 @@ def test_address_invalid(value: str, reason: str | None):
 
 
 def test_email_validator_not_installed(mocker):
-    mocker.patch('pboot_validator.networks.email_validator', None)
-    m = mocker.patch('pboot_validator.networks.import_email_validator', side_effect=ImportError)
+    mocker.patch('validator.networks.email_validator', None)
+    m = mocker.patch('validator.networks.import_email_validator', side_effect=ImportError)
     with pytest.raises(ImportError):
         validate_email('s@muelcolvin.com')
     m.assert_called_once()
@@ -996,7 +996,7 @@ def test_import_email_validator_not_installed(mocker):
 
 @pytest.mark.skipif(not email_validator, reason='email_validator not installed')
 def test_import_email_validator_invalid_version(mocker):
-    mocker.patch('pboot_validator.networks.version', return_value='1.0.0')
+    mocker.patch('validator.networks.version', return_value='1.0.0')
     with pytest.raises(
         ImportError, match=r'email-validator version >= 2.0 required, run pip install -U email-validator'
     ):
@@ -1281,7 +1281,7 @@ def test_unexpected_ser() -> None:
     ta = TypeAdapter(HttpUrl)
     with pytest.raises(
         PydanticSerializationError,
-        match="Expected `<class 'pboot_validator.networks.HttpUrl'>` but got `<class 'str'>` with value `'http://example.com'`",
+        match="Expected `<class 'validator.networks.HttpUrl'>` but got `<class 'str'>` with value `'http://example.com'`",
     ):
         ta.dump_python('http://example.com', warnings='error')
 

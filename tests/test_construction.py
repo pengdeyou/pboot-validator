@@ -5,7 +5,7 @@ from typing import Annotated, Any
 import pytest
 from pydantic_core import PydanticUndefined, ValidationError
 
-from pboot_validator import AliasChoices, AliasPath, BaseModel, ConfigDict, Field, PrivateAttr, PydanticDeprecatedSince20
+from validator import AliasChoices, AliasPath, BaseModel, ConfigDict, Field, PrivateAttr, PydanticDeprecatedSince20
 
 
 class Model(BaseModel):
@@ -450,7 +450,7 @@ def test_simple_pickle():
 def test_recursive_pickle(create_module):
     @create_module
     def module():
-        from pboot_validator import BaseModel, PrivateAttr
+        from validator import BaseModel, PrivateAttr
 
         class PickleModel(BaseModel):
             a: float
@@ -476,7 +476,7 @@ def test_recursive_pickle(create_module):
 def test_pickle_undefined(create_module):
     @create_module
     def module():
-        from pboot_validator import BaseModel, PrivateAttr
+        from validator import BaseModel, PrivateAttr
 
         class PickleModel(BaseModel):
             a: float

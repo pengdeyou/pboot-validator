@@ -8,7 +8,7 @@ import pytest
 import typing_extensions
 from typing_extensions import NamedTuple, TypedDict, TypeForm
 
-from pboot_validator import BaseModel, Field, PydanticUserError, TypeAdapter, ValidationError, computed_field, validate_call
+from validator import BaseModel, Field, PydanticUserError, TypeAdapter, ValidationError, computed_field, validate_call
 
 from .utils import dataclass_decorators
 

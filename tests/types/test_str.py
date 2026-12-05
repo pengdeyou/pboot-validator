@@ -7,7 +7,7 @@ from typing import Annotated
 import annotated_types
 import pytest
 
-from pboot_validator import (
+from validator import (
     AfterValidator,
     BaseModel,
     ConfigDict,
@@ -17,7 +17,7 @@ from pboot_validator import (
     TypeAdapter,
     ValidationError,
 )
-from pboot_validator.dataclasses import dataclass as pydantic_dataclass
+from validator.dataclasses import dataclass as pydantic_dataclass
 
 
 @pytest.mark.parametrize(

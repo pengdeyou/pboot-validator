@@ -6,10 +6,10 @@ from typing import Annotated
 import pytest
 from dirty_equals import IsInstance
 
-from pboot_validator import BaseModel, Field, PydanticDeprecatedSince20, ValidationError
-from pboot_validator.deprecated.decorator import ValidatedFunction
-from pboot_validator.deprecated.decorator import validate_arguments as validate_arguments_deprecated
-from pboot_validator.errors import PydanticUserError
+from validator import BaseModel, Field, PydanticDeprecatedSince20, ValidationError
+from validator.deprecated.decorator import ValidatedFunction
+from validator.deprecated.decorator import validate_arguments as validate_arguments_deprecated
+from validator.errors import PydanticUserError
 
 # `pytest.warns/raises()` is thread unsafe. As these tests are meant to be
 # removed in V3, we just mark all tests as thread unsafe
@@ -151,7 +151,7 @@ def test_positional_only(create_module):
         module = create_module(
             # language=Python
             """
-from pboot_validator.deprecated.decorator import validate_arguments
+from validator.deprecated.decorator import validate_arguments
 
 @validate_arguments
 def foo(a, b, /, c=None):

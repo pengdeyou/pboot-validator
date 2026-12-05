@@ -3,7 +3,7 @@ from typing import Annotated, Generic, TypeVar
 
 import pytest
 
-from pboot_validator import (
+from validator import (
     BaseModel,
     ConfigDict,
     Field,
@@ -81,7 +81,7 @@ def test_create_model_pickle(create_module):
     def module():
         import pickle
 
-        from pboot_validator import create_model
+        from validator import create_model
 
         FooModel = create_model('FooModel', foo=(str, ...), bar=(int, 123), __module__=__name__)
 
@@ -385,7 +385,7 @@ def test_resolving_forward_refs_across_modules(create_module):
         """\
 from __future__ import annotations
 from dataclasses import dataclass
-from pboot_validator import BaseModel
+from validator import BaseModel
 
 class X(BaseModel):
     pass

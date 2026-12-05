@@ -4,7 +4,7 @@ from typing import Any, cast
 
 import pytest
 
-from pboot_validator import (
+from validator import (
     BaseModel,
     PydanticDeprecatedSince212,
     ValidationInfo,

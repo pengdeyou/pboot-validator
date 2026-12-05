@@ -2,7 +2,7 @@ from functools import cached_property
 
 import pytest
 
-from pboot_validator import BaseModel, ConfigDict, ValidationError
+from validator import BaseModel, ConfigDict, ValidationError
 
 
 class InnerValidateAssignment(BaseModel):

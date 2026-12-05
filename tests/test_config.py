@@ -14,7 +14,7 @@ from dirty_equals import HasRepr, IsPartialDict
 from pydantic_core import SchemaError, SchemaSerializer, SchemaValidator
 from typing_extensions import TypedDict
 
-from pboot_validator import (
+from validator import (
     BaseConfig,
     BaseModel,
     Field,
@@ -27,16 +27,16 @@ from pboot_validator import (
     validate_call,
     with_config,
 )
-from pboot_validator._internal._config import ConfigWrapper, config_defaults
-from pboot_validator._internal._generate_schema import GenerateSchema
-from pboot_validator._internal._mock_val_ser import MockValSer
-from pboot_validator.config import ConfigDict, JsonValue
-from pboot_validator.dataclasses import dataclass as pydantic_dataclass
-from pboot_validator.dataclasses import rebuild_dataclass
-from pboot_validator.errors import PydanticUserError
-from pboot_validator.fields import ComputedFieldInfo, FieldInfo
-from pboot_validator.type_adapter import TypeAdapter
-from pboot_validator.warnings import PydanticDeprecatedSince210, PydanticDeprecatedSince211, PydanticDeprecationWarning
+from validator._internal._config import ConfigWrapper, config_defaults
+from validator._internal._generate_schema import GenerateSchema
+from validator._internal._mock_val_ser import MockValSer
+from validator.config import ConfigDict, JsonValue
+from validator.dataclasses import dataclass as pydantic_dataclass
+from validator.dataclasses import rebuild_dataclass
+from validator.errors import PydanticUserError
+from validator.fields import ComputedFieldInfo, FieldInfo
+from validator.type_adapter import TypeAdapter
+from validator.warnings import PydanticDeprecatedSince210, PydanticDeprecatedSince211, PydanticDeprecationWarning
 
 from .conftest import CallCounter
 
@@ -363,7 +363,7 @@ class TestsBaseConfig:
             'Support for class-based `config` is deprecated, use ConfigDict instead',
         ]
         if len(all_warnings) == 2:
-            expected_warnings.insert(0, 'BaseConfig is deprecated. Use the `pboot_validator.ConfigDict` instead')
+            expected_warnings.insert(0, 'BaseConfig is deprecated. Use the `validator.ConfigDict` instead')
         assert [w.message.message for w in all_warnings] == expected_warnings
 
     def test_config_class_attributes_are_deprecated(self):
@@ -379,7 +379,7 @@ class TestsBaseConfig:
         assert len(all_warnings) == 7
         expected_warnings = {
             'Support for class-based `config` is deprecated, use ConfigDict instead',
-            'BaseConfig is deprecated. Use the `pboot_validator.ConfigDict` instead',
+            'BaseConfig is deprecated. Use the `validator.ConfigDict` instead',
         }
         assert set(w.message.message for w in all_warnings) <= expected_warnings
 
@@ -586,7 +586,7 @@ def test_config_defaults_match():
 
 
 def test_config_is_not_inherited_in_model_fields():
-    from pboot_validator import BaseModel, ConfigDict
+    from validator import BaseModel, ConfigDict
 
     class Inner(BaseModel):
         a: str
@@ -694,7 +694,7 @@ def test_json_encoders_model() -> None:
     assert json.loads(Model(value=Decimal('1.1'), x=1).model_dump_json()) == {'value': '2.2', 'x': '3'}
 
 
-@pytest.mark.filterwarnings('ignore::pboot_validator.warnings.PydanticDeprecationWarning')
+@pytest.mark.filterwarnings('ignore::validator.warnings.PydanticDeprecationWarning')
 def test_json_encoders_type_adapter() -> None:
     config = ConfigDict(json_encoders={Decimal: lambda x: str(x * 2), int: lambda x: str(x * 3)})
 

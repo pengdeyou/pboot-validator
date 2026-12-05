@@ -7,8 +7,8 @@ import pytest
 from pydantic_core import PydanticCustomError
 from typing_extensions import NotRequired, Required
 
-from pboot_validator import BaseModel, PydanticForbiddenQualifier, PydanticUserError, ValidationError, field_validator
-from pboot_validator.version import version_short
+from validator import BaseModel, PydanticForbiddenQualifier, PydanticUserError, ValidationError, field_validator
+from validator.version import version_short
 
 
 def test_user_error_url():

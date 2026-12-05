@@ -1,4 +1,4 @@
-from pboot_validator import BaseModel
+from validator import BaseModel
 
 
 class Person(BaseModel):

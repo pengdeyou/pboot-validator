@@ -4,7 +4,7 @@ from uuid import UUID
 
 import pytest
 
-from pboot_validator import UUID1, UUID3, UUID4, UUID5, BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
+from validator import UUID1, UUID3, UUID4, UUID5, BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
 
 
 @pytest.mark.parametrize(

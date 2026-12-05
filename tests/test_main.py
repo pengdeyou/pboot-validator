@@ -36,7 +36,7 @@ from pydantic_core import (
     core_schema,
 )
 
-from pboot_validator import (
+from validator import (
     AfterValidator,
     BaseModel,
     ConfigDict,
@@ -56,10 +56,10 @@ from pboot_validator import (
     constr,
     field_validator,
 )
-from pboot_validator._internal._generate_schema import GenerateSchema
-from pboot_validator._internal._mock_val_ser import MockCoreSchema
-from pboot_validator.dataclasses import dataclass as pydantic_dataclass
-from pboot_validator.v1 import BaseModel as BaseModelV1
+from validator._internal._generate_schema import GenerateSchema
+from validator._internal._mock_val_ser import MockCoreSchema
+from validator.dataclasses import dataclass as pydantic_dataclass
+from validator.v1 import BaseModel as BaseModelV1
 
 
 def test_success():
@@ -1243,7 +1243,7 @@ def test_dict_with_extra_keys():
 
 
 def test_ignored_types():
-    from pboot_validator import BaseModel
+    from validator import BaseModel
 
     class _ClassPropertyDescriptor:
         def __init__(self, getter):
@@ -1727,7 +1727,7 @@ def test_custom_init_subclass_params():
             cls.something = something
 
     # if this raises a TypeError, then there is a regression of issue 867:
-    # pboot_validator.main.MetaModel.__new__ should include **kwargs at the end of the
+    # validator.main.MetaModel.__new__ should include **kwargs at the end of the
     # method definition and pass them on to the super call at the end in order
     # to allow the special method __init_subclass__ to be defined with custom
     # parameters on extended BaseModel classes.
@@ -3302,7 +3302,7 @@ def test_model_get_core_schema() -> None:
 
 
 def test_nested_types_ignored():
-    from pboot_validator import BaseModel
+    from validator import BaseModel
 
     class NonNestedType:
         pass
@@ -3873,7 +3873,7 @@ def test_help(create_module):
         """
 import pydoc
 
-from pboot_validator import BaseModel
+from validator import BaseModel
 
 class Model(BaseModel):
     x: int
@@ -4029,7 +4029,7 @@ def test_inherited_class_vars(create_module):
     @create_module
     def module():
 
-        from pboot_validator import BaseModel
+        from validator import BaseModel
 
         class Base(BaseModel):
             CONST1: 'typing.ClassVar[str]' = 'a'

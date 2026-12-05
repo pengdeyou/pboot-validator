@@ -13,7 +13,7 @@ Use [`assert_type`](https://docs.python.org/3/library/typing.html#typing.assert_
 ```python
 from typing_extensions import assert_type
 
-from pboot_validator import TypeAdapter
+from validator import TypeAdapter
 
 ta1 = TypeAdapter(int)
 assert_type(ta1, TypeAdapter[int])
@@ -22,7 +22,7 @@ assert_type(ta1, TypeAdapter[int])
 To assert on invalid cases, add a `type: ignore` (for Mypy, must go first) and/or a  `pyright: ignore` (for Pyright) comment:
 
 ```python
-from pboot_validator import BaseModel
+from validator import BaseModel
 
 
 class Model(BaseModel):

@@ -1,9 +1,9 @@
 import pytest
 from pydantic_core import CoreSchema
 
-from pboot_validator import BaseModel, GetJsonSchemaHandler, PydanticUserError, ValidationError, model_validator, parse_obj_as
-from pboot_validator.functional_serializers import model_serializer
-from pboot_validator.json_schema import JsonSchemaValue
+from validator import BaseModel, GetJsonSchemaHandler, PydanticUserError, ValidationError, model_validator, parse_obj_as
+from validator.functional_serializers import model_serializer
+from validator.json_schema import JsonSchemaValue
 
 
 class Model(BaseModel):
@@ -60,7 +60,7 @@ def test_model_validate_wrong_model():
 
 def test_root_model_error():
     with pytest.raises(
-        PydanticUserError, match="To define root models, use `pboot_validator.RootModel` rather than a field called '__root__'"
+        PydanticUserError, match="To define root models, use `validator.RootModel` rather than a field called '__root__'"
     ):
 
         class MyModel(BaseModel):

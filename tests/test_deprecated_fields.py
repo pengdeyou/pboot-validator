@@ -3,7 +3,7 @@ from typing import Annotated
 import pytest
 from typing_extensions import Self, deprecated
 
-from pboot_validator import BaseModel, Field, computed_field, field_validator, model_validator
+from validator import BaseModel, Field, computed_field, field_validator, model_validator
 
 
 def test_deprecated_fields():

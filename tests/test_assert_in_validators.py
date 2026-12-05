@@ -8,7 +8,7 @@ import pprint
 import pytest
 from dirty_equals import HasRepr
 
-from pboot_validator import BaseModel, ValidationError, field_validator
+from validator import BaseModel, ValidationError, field_validator
 
 
 def _pformat_lines(obj):

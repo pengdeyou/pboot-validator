@@ -4,7 +4,7 @@ from typing import Literal
 import pytest
 import typing_extensions
 
-from pboot_validator import TypeAdapter, ValidationError
+from validator import TypeAdapter, ValidationError
 
 
 def test_literal_single():

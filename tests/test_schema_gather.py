@@ -1,4 +1,4 @@
-"""Tests for the core schema traversal used for schema cleaning (`pboot_validator._internal._schema_gather`)."""
+"""Tests for the core schema traversal used for schema cleaning (`validator._internal._schema_gather`)."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from typing import Any
 import pytest
 from pydantic_core import core_schema as cs
 
-from pboot_validator._internal._schema_gather import MissingDefinitionError, gather_schemas_for_cleaning
+from validator._internal._schema_gather import MissingDefinitionError, gather_schemas_for_cleaning
 
 
 def disc(schema: Any) -> Any:

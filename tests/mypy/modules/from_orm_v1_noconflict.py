@@ -5,8 +5,8 @@ Test from_orm check does not raise pydantic-orm error on v1.BaseModel subclass
 from dataclasses import dataclass
 from typing import Optional
 
-from pboot_validator import BaseModel, ConfigDict
-from pboot_validator.v1 import BaseModel as BaseModelV1
+from validator import BaseModel, ConfigDict
+from validator.v1 import BaseModel as BaseModelV1
 
 
 @dataclass

@@ -7,7 +7,7 @@ possibly after `Sub` (a subclass of `Base`) has already been processed.
 
 from typing import TYPE_CHECKING
 
-from pboot_validator import BaseModel, ConfigDict
+from validator import BaseModel, ConfigDict
 
 if TYPE_CHECKING:
     from .import_cycle import Sub

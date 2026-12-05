@@ -1,6 +1,6 @@
 from typing import Generic, TypeVar
 
-from pboot_validator import BaseModel
+from validator import BaseModel
 
 T = TypeVar("T", covariant=True)
 

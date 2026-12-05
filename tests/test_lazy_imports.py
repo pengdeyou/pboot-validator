@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from pboot_validator import PydanticUndefinedAnnotation, PydanticUserError
+from validator import PydanticUndefinedAnnotation, PydanticUserError
 
 pytestmark = pytest.mark.skipif(sys.version_info < (3, 15), reason='Requires lazy imports introduced in Python 3.15')
 
@@ -35,7 +35,7 @@ def test_lazy_import_in_annotation(create_module) -> None:
         textwrap.dedent("""
         lazy from datetime import date
 
-        from pboot_validator import BaseModel
+        from validator import BaseModel
 
         class Model(BaseModel):
             d: date
@@ -51,7 +51,7 @@ def test_lazy_import_circular_models(import_lazy_modules) -> None:
         lazy_cycle_a="""
         lazy from lazy_cycle_b import B
 
-        from pboot_validator import BaseModel
+        from validator import BaseModel
 
         class A(BaseModel):
             b: B | None
@@ -59,7 +59,7 @@ def test_lazy_import_circular_models(import_lazy_modules) -> None:
         lazy_cycle_b="""
         lazy from lazy_cycle_a import A
 
-        from pboot_validator import BaseModel
+        from validator import BaseModel
 
         class B(BaseModel):
             a: A | None
@@ -88,7 +88,7 @@ def test_lazy_import_circular_dataclasses(import_lazy_modules) -> None:
         lazy_dc_cycle_a="""
         lazy from lazy_dc_cycle_b import B
 
-        from pboot_validator.dataclasses import dataclass
+        from validator.dataclasses import dataclass
 
         @dataclass
         class A:
@@ -97,7 +97,7 @@ def test_lazy_import_circular_dataclasses(import_lazy_modules) -> None:
         lazy_dc_cycle_b="""
         lazy from lazy_dc_cycle_a import A
 
-        from pboot_validator.dataclasses import dataclass
+        from validator.dataclasses import dataclass
 
         @dataclass
         class B:
@@ -119,7 +119,7 @@ def test_lazy_import_missing_module(create_module) -> None:
         textwrap.dedent("""
         lazy from does_not_exist import Missing
 
-        from pboot_validator import BaseModel
+        from validator import BaseModel
 
         class Model(BaseModel):
             x: Missing
@@ -148,7 +148,7 @@ def test_lazy_import_missing_name(create_module) -> None:
         textwrap.dedent("""
         lazy from math import does_not_exist
 
-        from pboot_validator import BaseModel
+        from validator import BaseModel
 
         class Model(BaseModel):
             x: does_not_exist

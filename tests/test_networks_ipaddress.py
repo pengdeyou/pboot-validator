@@ -4,8 +4,8 @@ from typing import Any
 
 import pytest
 
-from pboot_validator import BaseModel, IPvAnyAddress, IPvAnyInterface, IPvAnyNetwork, ValidationError
-from pboot_validator.config import ConfigDict
+from validator import BaseModel, IPvAnyAddress, IPvAnyInterface, IPvAnyNetwork, ValidationError
+from validator.config import ConfigDict
 
 
 @pytest.mark.parametrize(

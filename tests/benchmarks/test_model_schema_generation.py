@@ -13,7 +13,7 @@ from typing import (
 import pytest
 from typing_extensions import Self, TypedDict, type_repr
 
-from pboot_validator import (
+from validator import (
     AfterValidator,
     BaseModel,
     BeforeValidator,
@@ -29,7 +29,7 @@ from pboot_validator import (
     model_serializer,
     model_validator,
 )
-from pboot_validator.dataclasses import dataclass, rebuild_dataclass
+from validator.dataclasses import dataclass, rebuild_dataclass
 
 from .shared import DeferredModel, PydanticTypes, StdLibTypes, rebuild_model
 

@@ -8,7 +8,7 @@ from annotated_types import Gt
 from typing_extensions import get_origin  # noqa: UP035
 from typing_inspection import typing_objects
 
-from pboot_validator import BaseModel, ConfigDict, Field, create_model
+from validator import BaseModel, ConfigDict, Field, create_model
 
 
 def _equals(a: str | Iterable[str], b: str | Iterable[str]) -> bool:

@@ -1,5 +1,5 @@
-from pboot_validator import PydanticDeprecatedSince20, PydanticDeprecationWarning
-from pboot_validator.version import version_short
+from validator import PydanticDeprecatedSince20, PydanticDeprecationWarning
+from validator.version import version_short
 
 
 def test_pydantic_deprecation_warning():

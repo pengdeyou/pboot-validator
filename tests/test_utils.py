@@ -9,10 +9,10 @@ from typing import Annotated, Generic, TypeVar, Union
 import pytest
 from pydantic_core import PydanticCustomError, PydanticUndefined
 
-from pboot_validator import BaseModel
-from pboot_validator._internal import _repr
-from pboot_validator._internal._typing_extra import get_origin
-from pboot_validator._internal._utils import (
+from validator import BaseModel
+from validator._internal import _repr
+from validator._internal._typing_extra import get_origin
+from validator._internal._utils import (
     BUILTIN_COLLECTIONS,
     LazyClassAttribute,
     ValueItems,
@@ -22,9 +22,9 @@ from pboot_validator._internal._utils import (
     smart_deepcopy,
     unique_list,
 )
-from pboot_validator._internal._validators import import_string
-from pboot_validator.alias_generators import to_camel, to_pascal, to_snake
-from pboot_validator.color import Color
+from validator._internal._validators import import_string
+from validator.alias_generators import to_camel, to_pascal, to_snake
+from validator.color import Color
 
 try:
     import devtools
@@ -367,13 +367,13 @@ def test_class_attribute():
 def test_smart_deepcopy_immutable_non_sequence(obj, mocker):
     # make sure deepcopy is not used
     # (other option will be to use obj.copy(), but this will produce error as none of given objects have this method)
-    mocker.patch('pboot_validator._internal._utils.deepcopy', side_effect=RuntimeError)
+    mocker.patch('validator._internal._utils.deepcopy', side_effect=RuntimeError)
     assert smart_deepcopy(obj) is deepcopy(obj) is obj
 
 
 @pytest.mark.parametrize('empty_collection', [collection() for collection in BUILTIN_COLLECTIONS])
 def test_smart_deepcopy_empty_collection(empty_collection, mocker):
-    mocker.patch('pboot_validator._internal._utils.deepcopy', side_effect=RuntimeError)  # make sure deepcopy is not used
+    mocker.patch('validator._internal._utils.deepcopy', side_effect=RuntimeError)  # make sure deepcopy is not used
     if not isinstance(empty_collection, (tuple, frozenset)):  # empty tuple or frozenset are always the same object
         assert smart_deepcopy(empty_collection) is not empty_collection
 
@@ -384,7 +384,7 @@ def test_smart_deepcopy_empty_collection(empty_collection, mocker):
 )
 def test_smart_deepcopy_collection(collection, mocker):
     expected_value = object()
-    mocker.patch('pboot_validator._internal._utils.deepcopy', return_value=expected_value)
+    mocker.patch('validator._internal._utils.deepcopy', return_value=expected_value)
     assert smart_deepcopy(collection) is expected_value
 
 

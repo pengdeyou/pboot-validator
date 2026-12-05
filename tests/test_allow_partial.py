@@ -4,7 +4,7 @@ import pytest
 from annotated_types import Ge
 from typing_extensions import TypedDict
 
-from pboot_validator import TypeAdapter, ValidationError
+from validator import TypeAdapter, ValidationError
 
 from .conftest import Err
 

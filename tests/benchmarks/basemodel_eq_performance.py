@@ -18,18 +18,18 @@ if TYPE_CHECKING:
     import numpy as np
     from matplotlib import axes, figure
 
-import pboot_validator
+import validator
 
 PYTHON_VERSION = '.'.join(map(str, sys.version_info))
-PYDANTIC_VERSION = metadata.version('pboot_validator')
+PYDANTIC_VERSION = metadata.version('validator')
 
 
-# New implementation of pboot_validator.BaseModel.__eq__ to test
+# New implementation of validator.BaseModel.__eq__ to test
 
 
-class OldImplementationModel(pboot_validator.BaseModel, frozen=True):
+class OldImplementationModel(validator.BaseModel, frozen=True):
     def __eq__(self, other: Any) -> bool:
-        if isinstance(other, pboot_validator.BaseModel):
+        if isinstance(other, validator.BaseModel):
             # When comparing instances of generic types for equality, as long as all field values are equal,
             # only require their generic origin types to be equal, rather than exact type equality.
             # This prevents headaches like MyGeneric(x=1) != MyGeneric[Any](x=1).
@@ -46,9 +46,9 @@ class OldImplementationModel(pboot_validator.BaseModel, frozen=True):
             return NotImplemented  # delegate to the other item in the comparison
 
 
-class DictComprehensionEqModel(pboot_validator.BaseModel, frozen=True):
+class DictComprehensionEqModel(validator.BaseModel, frozen=True):
     def __eq__(self, other: Any) -> bool:
-        if isinstance(other, pboot_validator.BaseModel):
+        if isinstance(other, validator.BaseModel):
             # When comparing instances of generic types for equality, as long as all field values are equal,
             # only require their generic origin types to be equal, rather than exact type equality.
             # This prevents headaches like MyGeneric(x=1) != MyGeneric[Any](x=1).
@@ -67,9 +67,9 @@ class DictComprehensionEqModel(pboot_validator.BaseModel, frozen=True):
             return NotImplemented  # delegate to the other item in the comparison
 
 
-class ItemGetterEqModel(pboot_validator.BaseModel, frozen=True):
+class ItemGetterEqModel(validator.BaseModel, frozen=True):
     def __eq__(self, other: Any) -> bool:
-        if isinstance(other, pboot_validator.BaseModel):
+        if isinstance(other, validator.BaseModel):
             # When comparing instances of generic types for equality, as long as all field values are equal,
             # only require their generic origin types to be equal, rather than exact type equality.
             # This prevents headaches like MyGeneric(x=1) != MyGeneric[Any](x=1).
@@ -89,9 +89,9 @@ class ItemGetterEqModel(pboot_validator.BaseModel, frozen=True):
             return NotImplemented  # delegate to the other item in the comparison
 
 
-class ItemGetterEqModelFastPath(pboot_validator.BaseModel, frozen=True):
+class ItemGetterEqModelFastPath(validator.BaseModel, frozen=True):
     def __eq__(self, other: Any) -> bool:
-        if isinstance(other, pboot_validator.BaseModel):
+        if isinstance(other, validator.BaseModel):
             # When comparing instances of generic types for equality, as long as all field values are equal,
             # only require their generic origin types to be equal, rather than exact type equality.
             # This prevents headaches like MyGeneric(x=1) != MyGeneric[Any](x=1).
@@ -152,9 +152,9 @@ class _SafeGetItemProxy(Generic[K, V]):
         return self.wrapped.__contains__(key)
 
 
-class SafeItemGetterEqModelFastPath(pboot_validator.BaseModel, frozen=True):
+class SafeItemGetterEqModelFastPath(validator.BaseModel, frozen=True):
     def __eq__(self, other: Any) -> bool:
-        if isinstance(other, pboot_validator.BaseModel):
+        if isinstance(other, validator.BaseModel):
             # When comparing instances of generic types for equality, as long as all field values are equal,
             # only require their generic origin types to be equal, rather than exact type equality.
             # This prevents headaches like MyGeneric(x=1) != MyGeneric[Any](x=1).
@@ -184,9 +184,9 @@ class SafeItemGetterEqModelFastPath(pboot_validator.BaseModel, frozen=True):
             return NotImplemented  # delegate to the other item in the comparison
 
 
-class ItemGetterEqModelFastPathFallback(pboot_validator.BaseModel, frozen=True):
+class ItemGetterEqModelFastPathFallback(validator.BaseModel, frozen=True):
     def __eq__(self, other: Any) -> bool:
-        if isinstance(other, pboot_validator.BaseModel):
+        if isinstance(other, validator.BaseModel):
             # When comparing instances of generic types for equality, as long as all field values are equal,
             # only require their generic origin types to be equal, rather than exact type equality.
             # This prevents headaches like MyGeneric(x=1) != MyGeneric[Any](x=1).
@@ -233,7 +233,7 @@ IMPLEMENTATIONS = {
 
 
 def plot_all_benchmark(
-    bases: dict[str, type[pboot_validator.BaseModel]],
+    bases: dict[str, type[validator.BaseModel]],
     sizes: list[int],
 ) -> figure.Figure:
     import matplotlib.pyplot as plt
@@ -260,7 +260,7 @@ def plot_all_benchmark(
 def plot_benchmark(
     title: str,
     benchmark: Callable,
-    bases: dict[str, type[pboot_validator.BaseModel]],
+    bases: dict[str, type[validator.BaseModel]],
     sizes: list[int],
     mimic_cached_property: bool,
     ax: axes.Axes | None = None,
@@ -300,7 +300,7 @@ class SizedIterable(Sized, Iterable):
 
 def run_benchmark_nodiff(
     title: str,
-    base: type[pboot_validator.BaseModel],
+    base: type[validator.BaseModel],
     sizes: SizedIterable,
     mimic_cached_property: bool,
     n_execution: int = 10_000,
@@ -308,9 +308,9 @@ def run_benchmark_nodiff(
 ) -> np.ndarray:
     setup = textwrap.dedent(
         """
-        import pboot_validator
+        import validator
 
-        Model = pboot_validator.create_model(
+        Model = validator.create_model(
             "Model",
             __base__=Base,
             **{f'x{i}': (int, i) for i in range(%(size)d)}
@@ -346,7 +346,7 @@ def run_benchmark_nodiff(
 
 def run_benchmark_first_diff(
     title: str,
-    base: type[pboot_validator.BaseModel],
+    base: type[validator.BaseModel],
     sizes: SizedIterable,
     mimic_cached_property: bool,
     n_execution: int = 10_000,
@@ -354,9 +354,9 @@ def run_benchmark_first_diff(
 ) -> np.ndarray:
     setup = textwrap.dedent(
         """
-        import pboot_validator
+        import validator
 
-        Model = pboot_validator.create_model(
+        Model = validator.create_model(
             "Model",
             __base__=Base,
             **{f'x{i}': (int, i) for i in range(%(size)d)}
@@ -392,7 +392,7 @@ def run_benchmark_first_diff(
 
 def run_benchmark_last_diff(
     title: str,
-    base: type[pboot_validator.BaseModel],
+    base: type[validator.BaseModel],
     sizes: SizedIterable,
     mimic_cached_property: bool,
     n_execution: int = 10_000,
@@ -400,9 +400,9 @@ def run_benchmark_last_diff(
 ) -> np.ndarray:
     setup = textwrap.dedent(
         """
-        import pboot_validator
+        import validator
 
-        Model = pboot_validator.create_model(
+        Model = validator.create_model(
             "Model",
             __base__=Base,
             # shift the range() so that there is a field named size
@@ -439,7 +439,7 @@ def run_benchmark_last_diff(
 
 def run_benchmark_random_unequal(
     title: str,
-    base: type[pboot_validator.BaseModel],
+    base: type[validator.BaseModel],
     sizes: SizedIterable,
     mimic_cached_property: bool,
     n_samples: int = 100,
@@ -450,9 +450,9 @@ def run_benchmark_random_unequal(
 
     setup = textwrap.dedent(
         """
-        import pboot_validator
+        import validator
 
-        Model = pboot_validator.create_model(
+        Model = validator.create_model(
             "Model",
             __base__=Base,
             **{f'x{i}': (int, i) for i in range(%(size)d)}

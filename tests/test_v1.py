@@ -3,11 +3,11 @@ import warnings
 
 import pytest
 
-from pboot_validator import VERSION
-from pboot_validator import BaseModel as V2BaseModel
-from pboot_validator.v1 import VERSION as V1_VERSION
-from pboot_validator.v1 import BaseModel as V1BaseModel
-from pboot_validator.v1 import root_validator as v1_root_validator
+from validator import VERSION
+from validator import BaseModel as V2BaseModel
+from validator.v1 import VERSION as V1_VERSION
+from validator.v1 import BaseModel as V1BaseModel
+from validator.v1 import root_validator as v1_root_validator
 
 
 def test_version():

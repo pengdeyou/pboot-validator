@@ -14,11 +14,11 @@ from typing import (
 import pytest
 import typing_extensions
 
-from pboot_validator import (
+from validator import (
     BaseModel,
     RootModel,
 )
-from pboot_validator.dataclasses import dataclass
+from validator.dataclasses import dataclass
 
 DEPRECATED_MODEL_MEMBERS = {
     'construct',
@@ -32,7 +32,7 @@ DEPRECATED_MODEL_MEMBERS = {
 }
 
 # Disable deprecation warnings, as we enumerate members that may be
-# i.e. pboot_validator.warnings.PydanticDeprecatedSince20: The `__fields__` attribute is deprecated,
+# i.e. validator.warnings.PydanticDeprecatedSince20: The `__fields__` attribute is deprecated,
 #      use `model_fields` instead.
 pytestmark = [
     pytest.mark.filterwarnings('ignore::DeprecationWarning'),
@@ -55,16 +55,16 @@ def parent_sub_model_fixture():
 @lru_cache
 def get_type_checking_only_ns():
     """
-    When creating `BaseModel` in `pboot_validator.main`, some globals are imported only when `TYPE_CHECKING` is `True`, so we have to manually include them when calling `typing.get_type_hints`.
+    When creating `BaseModel` in `validator.main`, some globals are imported only when `TYPE_CHECKING` is `True`, so we have to manually include them when calling `typing.get_type_hints`.
     """
 
     from inspect import Signature
 
     from pydantic_core import CoreSchema, SchemaSerializer, SchemaValidator
 
-    from pboot_validator.deprecated.parse import Protocol as DeprecatedParseProtocol
-    from pboot_validator.fields import ComputedFieldInfo, FieldInfo, ModelPrivateAttr
-    from pboot_validator.fields import PrivateAttr as _PrivateAttr
+    from validator.deprecated.parse import Protocol as DeprecatedParseProtocol
+    from validator.fields import ComputedFieldInfo, FieldInfo, ModelPrivateAttr
+    from validator.fields import PrivateAttr as _PrivateAttr
 
     return {
         'Signature': Signature,

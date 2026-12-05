@@ -6,8 +6,8 @@ from uuid import UUID
 import pytest
 from typing_extensions import TypedDict
 
-import pboot_validator
-from pboot_validator import (
+import validator
+from validator import (
     BaseModel,
     ConfigDict,
     Field,
@@ -20,13 +20,13 @@ from pboot_validator import (
 
 
 def test_field_serializer_in_nested_union_called_only_twice():
-    class MyModel(pboot_validator.BaseModel):
+    class MyModel(validator.BaseModel):
         a: int
         b: int
 
         field_a_serializer_calls: ClassVar[int] = 0
 
-        @pboot_validator.field_serializer('a')
+        @validator.field_serializer('a')
         def serialize_my_field(self, value: int) -> str:
             self.__class__.field_a_serializer_calls += 1
             return str(value)
@@ -41,7 +41,7 @@ def test_field_serializer_in_nested_union_called_only_twice():
     value = MyModel.model_construct(a=1, b=False)
     assert value.b is False
 
-    ta = pboot_validator.TypeAdapter(Container2 | int)
+    ta = validator.TypeAdapter(Container2 | int)
     ta.dump_json(Container2(u=Container(u=value)), warnings=False)
 
     # Historical implementations of pydantic would call the field serializer many times
@@ -54,14 +54,14 @@ def test_field_serializer_in_nested_union_called_only_twice():
 
 
 def test_exclude_unset_in_nested_union():
-    class Cat(pboot_validator.BaseModel):
+    class Cat(validator.BaseModel):
         type: Literal['cat']
         color: str | None = None  # field with default
 
-    class Dog(pboot_validator.BaseModel):
+    class Dog(validator.BaseModel):
         type: Literal['dog']
 
-    class Zoo(pboot_validator.BaseModel):
+    class Zoo(validator.BaseModel):
         animals: list[Cat | Dog]
 
     cat = Cat(type='cat')
@@ -73,14 +73,14 @@ def test_exclude_unset_in_nested_union():
 
 
 def test_list_union_omit():
-    OmitList = list[pboot_validator.OnErrorOmit[int] | pboot_validator.OnErrorOmit[bool]]
-    ta = pboot_validator.TypeAdapter(OmitList)
+    OmitList = list[validator.OnErrorOmit[int] | validator.OnErrorOmit[bool]]
+    ta = validator.TypeAdapter(OmitList)
     assert ta.validate_python([1, 'True', 'foo', '2', False, 'bar']) == [1, True, 2, False]
 
 
 def test_list_union_omit_one_member():
-    OmitList = list[pboot_validator.OnErrorOmit[int] | bool]
-    ta = pboot_validator.TypeAdapter(OmitList)
+    OmitList = list[validator.OnErrorOmit[int] | bool]
+    ta = validator.TypeAdapter(OmitList)
     assert ta.validate_python([1, 'True', 'foo', '2', False, 'bar']) == [1, True, 2, False]
 
 
@@ -89,9 +89,9 @@ def test_typed_dict_union_omit():
         # arguably this should fail on schema build since `x` is a
         # required field, and setting the type to `OnErrorOmit`
         # effectively makes it optional.
-        x: pboot_validator.OnErrorOmit[int] | pboot_validator.OnErrorOmit[bool]
+        x: validator.OnErrorOmit[int] | validator.OnErrorOmit[bool]
 
-    ta = pboot_validator.TypeAdapter(TD)
+    ta = validator.TypeAdapter(TD)
     assert ta.validate_python({'x': 1}) == {'x': 1}
     assert ta.validate_python({'x': 'True'}) == {'x': True}
 

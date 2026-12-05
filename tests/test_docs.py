@@ -13,7 +13,7 @@ from typing import Any
 import pytest
 from pydantic_core import core_schema
 
-from pboot_validator.errors import PydanticErrorCodes
+from validator.errors import PydanticErrorCodes
 
 if sys.platform != 'emscripten' and platform.python_implementation() != 'PyPy':
     import time_machine
@@ -28,7 +28,7 @@ else:
 
 INDEX_MAIN = None
 DOCS_ROOT = Path(__file__).parent.parent / 'docs'
-SOURCES_ROOT = Path(__file__).parent.parent / 'pboot_validator'
+SOURCES_ROOT = Path(__file__).parent.parent / 'validator'
 
 
 def skip_docs_tests():
@@ -263,7 +263,7 @@ def test_validation_error_codes():
     error_text = (DOCS_ROOT / 'errors/validation_errors.md').read_text()
 
     expected_validation_error_codes = set(core_schema.ErrorType.__args__)
-    # Remove codes that are not currently accessible from pboot_validator:
+    # Remove codes that are not currently accessible from validator:
     expected_validation_error_codes.remove('timezone_offset')  # not currently exposed for configuration in pydantic
 
     test_failures = []

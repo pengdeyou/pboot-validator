@@ -9,7 +9,7 @@ from typing import Any, Literal
 import pytest
 from pydantic_core import CoreSchema, core_schema
 
-from pboot_validator import (
+from validator import (
     BaseModel,
     ConfigDict,
     Field,
@@ -23,14 +23,14 @@ from pboot_validator import (
     conlist,
     root_validator,
 )
-from pboot_validator.config import Extra
-from pboot_validator.deprecated.decorator import validate_arguments
-from pboot_validator.deprecated.json import custom_pydantic_encoder, pydantic_encoder, timedelta_isoformat
-from pboot_validator.deprecated.parse import load_file, load_str_bytes
-from pboot_validator.deprecated.tools import parse_obj_as, schema_json_of, schema_of
-from pboot_validator.functional_serializers import model_serializer
-from pboot_validator.json_schema import JsonSchemaValue
-from pboot_validator.type_adapter import TypeAdapter
+from validator.config import Extra
+from validator.deprecated.decorator import validate_arguments
+from validator.deprecated.json import custom_pydantic_encoder, pydantic_encoder, timedelta_isoformat
+from validator.deprecated.parse import load_file, load_str_bytes
+from validator.deprecated.tools import parse_obj_as, schema_json_of, schema_of
+from validator.functional_serializers import model_serializer
+from validator.json_schema import JsonSchemaValue
+from validator.type_adapter import TypeAdapter
 
 # `pytest.warns/raises()` is thread unsafe. As these tests are meant to be
 # removed in V3, we just mark all tests as thread unsafe
@@ -370,7 +370,7 @@ def test_extra_used_as_enum(
 ) -> None:
     with pytest.warns(
         PydanticDeprecatedSince20,
-        match=re.escape("`pboot_validator.config.Extra` is deprecated, use literal values instead (e.g. `extra='allow'`)"),
+        match=re.escape("`validator.config.Extra` is deprecated, use literal values instead (e.g. `extra='allow'`)"),
     ):
         assert getattr(Extra, attribute) == value
 
@@ -803,10 +803,10 @@ def test_deprecated_module(tmp_path: Path) -> None:
         validate_arguments()(test)
     assert len(all_warnings) == 12
     expected_warnings = [
-        '`parse_obj_as` is deprecated. Use `pboot_validator.TypeAdapter.validate_python` instead',
-        '`schema_json_of` is deprecated. Use `pboot_validator.TypeAdapter.json_schema` instead',
-        '`schema_of` is deprecated. Use `pboot_validator.TypeAdapter.json_schema` instead',
-        '`schema_of` is deprecated. Use `pboot_validator.TypeAdapter.json_schema` instead',
+        '`parse_obj_as` is deprecated. Use `validator.TypeAdapter.validate_python` instead',
+        '`schema_json_of` is deprecated. Use `validator.TypeAdapter.json_schema` instead',
+        '`schema_of` is deprecated. Use `validator.TypeAdapter.json_schema` instead',
+        '`schema_of` is deprecated. Use `validator.TypeAdapter.json_schema` instead',
         '`load_str_bytes` is deprecated',
         '`load_file` is deprecated',
         '`load_str_bytes` is deprecated',
@@ -820,7 +820,7 @@ def test_deprecated_module(tmp_path: Path) -> None:
 
 
 def test_deprecated_color():
-    from pboot_validator.color import Color
+    from validator.color import Color
 
     with pytest.warns(
         PydanticDeprecatedSince20, match='The `Color` class is deprecated, use `pydantic_extra_types` instead.'
@@ -829,7 +829,7 @@ def test_deprecated_color():
 
 
 def test_deprecated_payment():
-    from pboot_validator import PaymentCardNumber
+    from validator import PaymentCardNumber
 
     with pytest.warns(
         PydanticDeprecatedSince20,

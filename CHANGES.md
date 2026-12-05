@@ -1,8 +1,22 @@
 # Changelog
 
+## 1.0.2 (2026-12-05)
+
+-   Import package renamed ``pboot_validator`` → ``validator``, matching
+    ``pboot-kernel``'s ``kernel``. Distribution name stays ``pboot-validator``.
+    Every internal import, ``__module__`` value, the lazy ``__getattr__`` map,
+    the mypy plugin path, the plugin entry-point group and the migration shim's
+    module names moved with it.
+
+-   Two test-local variables had to be renamed: ``validator = pydantic.TypeAdapter(...)``
+    became ``ta = validator.TypeAdapter(...)``, because after the rename the
+    module and the variable share a name and the assignment shadows itself.
+
+-   Upstream suite still green: 10858 passed, 121 skipped, 27 xfailed.
+
 ## 1.0.1 (2026-12-05)
 
--   Add ``UPSTREAM_VERSION = '2.14.4'`` to ``pboot_validator.version``, exported
+-   Add ``UPSTREAM_VERSION = '2.14.4'`` to ``validator.version``, exported
     alongside ``VERSION``. The fork's own ``VERSION`` is ``1.0.x`` and says
     nothing about which upstream API level it implements, so feature gates
     (does ``Field`` carry ``UnsupportedFieldAttributeWarning``, which is a 2.12
@@ -13,12 +27,12 @@
 
 ## 1.0.0 (2026-12-05)
 
-First release. Fork of Pydantic 2.14.4, import package `pboot_validator`.
+First release. Fork of Pydantic 2.14.4, import package `validator`.
 
 -   Import package renamed end to end: internal imports, `__module__` values,
     the lazy `__getattr__` map, the mypy plugin path, the migration shim's
     source and target module names, and the plugin entry-point group
-    (`pboot_validator` instead of `pydantic`, so pydantic plugins are not
+    (`validator` instead of `pydantic`, so pydantic plugins are not
     silently loaded into this engine).
 -   `VERSION` set to `1.0.0` — this is the fork's own version line, not a
     continuation of upstream 2.x. `_COMPATIBLE_PYDANTIC_CORE_VERSION` stays

@@ -4,8 +4,8 @@ This file is used to test pyright's ability to check Pydantic's `BaseModel` rela
 
 from typing_extensions import assert_type
 
-from pboot_validator import BaseModel, Field
-from pboot_validator.fields import ComputedFieldInfo, FieldInfo
+from validator import BaseModel, Field
+from validator.fields import ComputedFieldInfo, FieldInfo
 
 
 class MyModel(BaseModel):

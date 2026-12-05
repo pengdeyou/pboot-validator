@@ -6,8 +6,8 @@ from typing import Annotated, Generic, TypeVar
 import pytest
 from typing_extensions import TypedDict
 
-from pboot_validator import BaseModel, ConfigDict, Field, TypeAdapter, create_model, with_config
-from pboot_validator.dataclasses import dataclass as pydantic_dataclass
+from validator import BaseModel, ConfigDict, Field, TypeAdapter, create_model, with_config
+from validator.dataclasses import dataclass as pydantic_dataclass
 
 T = TypeVar('T')
 

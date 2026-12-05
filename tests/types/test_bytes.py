@@ -3,7 +3,7 @@ from typing import Annotated
 import annotated_types
 import pytest
 
-from pboot_validator import BaseModel, Field, Strict, StrictBytes, TypeAdapter, ValidationError
+from validator import BaseModel, Field, Strict, StrictBytes, TypeAdapter, ValidationError
 
 
 @pytest.mark.parametrize(

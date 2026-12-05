@@ -6,7 +6,7 @@ from typing import Annotated, Any
 import pytest
 import typing_extensions
 
-from pboot_validator import BaseModel, Field, TypeAdapter, ValidationError
+from validator import BaseModel, Field, TypeAdapter, ValidationError
 
 
 def test_ordered_dict() -> None:

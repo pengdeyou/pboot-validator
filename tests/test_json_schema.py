@@ -33,8 +33,8 @@ from pydantic_core import CoreSchema, SchemaSerializer, SchemaValidator, core_sc
 from pydantic_core.core_schema import ValidatorFunctionWrapHandler
 from typing_extensions import TypeAliasType, TypedDict, deprecated
 
-import pboot_validator
-from pboot_validator import (
+import validator
+from validator import (
     AfterValidator,
     AllowInfNan,
     BaseModel,
@@ -58,11 +58,11 @@ from pboot_validator import (
     field_validator,
     with_config,
 )
-from pboot_validator.color import Color
-from pboot_validator.config import ConfigDict, ExtraValues
-from pboot_validator.dataclasses import dataclass
-from pboot_validator.errors import PydanticInvalidForJsonSchema
-from pboot_validator.json_schema import (
+from validator.color import Color
+from validator.config import ConfigDict, ExtraValues
+from validator.dataclasses import dataclass
+from validator.errors import PydanticInvalidForJsonSchema
+from validator.json_schema import (
     DEFAULT_REF_TEMPLATE,
     Examples,
     GenerateJsonSchema,
@@ -74,7 +74,7 @@ from pboot_validator.json_schema import (
     model_json_schema,
     models_json_schema,
 )
-from pboot_validator.networks import (
+from validator.networks import (
     AnyUrl,
     EmailStr,
     IPvAnyAddress,
@@ -83,8 +83,8 @@ from pboot_validator.networks import (
     NameEmail,
     _CoreMultiHostUrl,
 )
-from pboot_validator.type_adapter import TypeAdapter
-from pboot_validator.types import (
+from validator.type_adapter import TypeAdapter
+from validator.types import (
     UUID1,
     UUID3,
     UUID4,
@@ -152,7 +152,7 @@ def test_validate_by_alias_false_uses_the_field_name():
     # Serialization is governed by `serialize_by_alias`, which this leaves alone:
     assert list(Model.model_json_schema(mode='serialization')['properties']) == ['myAlias']
 
-    @pboot_validator.dataclasses.dataclass(config=ConfigDict(validate_by_alias=False, validate_by_name=True))
+    @validator.dataclasses.dataclass(config=ConfigDict(validate_by_alias=False, validate_by_name=True))
     class Dataclass:
         my_field: str = Field(alias='myAlias')
 
@@ -2262,7 +2262,7 @@ def test_stdlib_dataclass_extra_config_propagation(extra: ExtraValues, additiona
     class DCWithExtraConfig:
         a: int
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class PydanticDC:
         a: int
 
@@ -2983,7 +2983,7 @@ def test_model_with_extra_ignore():
 
 
 def test_dataclass_with_extra_allow():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class Model:
         __pydantic_config__ = ConfigDict(extra='allow')
         a: str
@@ -2998,7 +2998,7 @@ def test_dataclass_with_extra_allow():
 
 
 def test_dataclass_with_extra_ignore():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class Model:
         __pydantic_config__ = ConfigDict(extra='ignore')
         a: str
@@ -3012,7 +3012,7 @@ def test_dataclass_with_extra_ignore():
 
 
 def test_dataclass_with_extra_forbid():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class Model:
         __pydantic_config__ = ConfigDict(extra='forbid')
         a: str
@@ -3054,7 +3054,7 @@ def test_typeddict_with_extra_ignore():
 
 
 def test_typeddict_with_extra_forbid():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class Model:
         __pydantic_config__ = ConfigDict(extra='forbid')
         a: str
@@ -3396,7 +3396,7 @@ def test_multiple_models_with_same_input_output(create_module):
     module = create_module(
         # language=Python
         """
-from pboot_validator import BaseModel
+from validator import BaseModel
 
 
 class ModelOne(BaseModel):
@@ -3460,7 +3460,7 @@ def test_multiple_models_with_same_name_different_input_output(create_module):
         """
 from decimal import Decimal
 
-from pboot_validator import BaseModel
+from validator import BaseModel
 
 
 class ModelOne(BaseModel):
@@ -3529,7 +3529,7 @@ def test_multiple_enums_with_same_name(create_module):
         """
 from enum import Enum
 
-from pboot_validator import BaseModel
+from validator import BaseModel
 
 
 class MyEnum(str, Enum):
@@ -3548,7 +3548,7 @@ class MyModel(BaseModel):
         """
 from enum import Enum
 
-from pboot_validator import BaseModel
+from validator import BaseModel
 
 
 class MyEnum(str, Enum):
@@ -6337,7 +6337,7 @@ def test_field_json_schema_metadata(annotation: type[Any], expected: JsonSchemaV
 
 
 def test_multiple_models_with_same_qualname():
-    from pboot_validator import create_model
+    from validator import create_model
 
     model_a1 = create_model(
         'A',
@@ -6512,7 +6512,7 @@ def test_callable_json_schema_extra_dataclass():
     def pop_default(s):
         s.pop('default')
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class MyDataclass:
         # Note that a and b here have to come first since dataclasses requires annotation-only fields to come before
         # fields with defaults (for similar reasons to why function arguments with defaults must come later)
@@ -6545,7 +6545,7 @@ def test_model_rebuild_happens_even_with_parent_classes(create_module):
         # language=Python
         """
 from __future__ import annotations
-from pboot_validator import BaseModel
+from validator import BaseModel
 
 class MyBaseModel(BaseModel):
     pass
@@ -6699,7 +6699,7 @@ def test_module_with_colon_in_name(create_module):
     module = create_module(
         # language=Python
         """
-from pboot_validator import BaseModel
+from validator import BaseModel
 
 class Foo(BaseModel):
     x: int
@@ -6759,7 +6759,7 @@ def test_recursive_json_schema_build() -> None:
 def test_json_schema_annotated_with_field() -> None:
     """Ensure field specified with Annotated in create_model call is still marked as required."""
 
-    from pboot_validator import create_model
+    from validator import create_model
 
     Model = create_model(
         'test_model',
@@ -6779,7 +6779,7 @@ def test_json_schema_annotated_with_field() -> None:
 def test_required_fields_in_annotated_with_create_model() -> None:
     """Ensure multiple field specified with Annotated in create_model call is still marked as required."""
 
-    from pboot_validator import create_model
+    from validator import create_model
 
     Model = create_model(
         'test_model',
@@ -6856,7 +6856,7 @@ def _generate_deprecated_classes():
         pass
 
     @deprecated('MyPydanticDataclass is deprecated')
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class MyPydanticDataclass:
         pass
 
@@ -6939,7 +6939,7 @@ class BuiltinDataclassParent:
     name: str
 
 
-@pboot_validator.dataclasses.dataclass
+@validator.dataclasses.dataclass
 class PydanticDataclassParent:
     name: str
 

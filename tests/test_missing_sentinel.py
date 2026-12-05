@@ -6,7 +6,7 @@ import typing_extensions
 from annotated_types import Ge
 from pydantic_core import PydanticSerializationUnexpectedValue
 
-from pboot_validator import MISSING, BaseModel, Field, PydanticDeprecatedSince214, TypeAdapter, ValidationError
+from validator import MISSING, BaseModel, Field, PydanticDeprecatedSince214, TypeAdapter, ValidationError
 
 
 def test_missing_sentinel_model() -> None:
@@ -283,7 +283,7 @@ def test_missing_sentinel_nested_type() -> None:
 
 
 def test_missing_sentinel_experimental_import_deprecated() -> None:
-    import pboot_validator.experimental.missing_sentinel as experimental_module
+    import validator.experimental.missing_sentinel as experimental_module
 
     with pytest.warns(PydanticDeprecatedSince214, match='The `MISSING` sentinel is no longer experimental'):
         assert experimental_module.MISSING is MISSING

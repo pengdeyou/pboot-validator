@@ -18,13 +18,13 @@ if TYPE_CHECKING:
     from mypy import api as mypy_api
     from mypy.version import __version__ as mypy_version
 
-    from pboot_validator.version import parse_mypy_version
+    from validator.version import parse_mypy_version
 else:
     try:
         from mypy import api as mypy_api
         from mypy.version import __version__ as mypy_version
 
-        from pboot_validator.version import parse_mypy_version
+        from validator.version import parse_mypy_version
 
     except ImportError:
         mypy_api = None

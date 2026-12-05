@@ -1,6 +1,6 @@
 """Test that the mypy plugin implicitly transforms the right decorators into class methods."""
 
-from pboot_validator import BaseModel, field_validator, model_serializer, model_validator
+from validator import BaseModel, field_validator, model_serializer, model_validator
 
 
 class Model(BaseModel):

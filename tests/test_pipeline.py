@@ -13,8 +13,8 @@ import pytest
 import pytz
 from annotated_types import Interval, Len
 
-from pboot_validator import TypeAdapter, ValidationError
-from pboot_validator.experimental.pipeline import _Pipeline, transform, validate_as  # pyright: ignore[reportPrivateUsage]
+from validator import TypeAdapter, ValidationError
+from validator.experimental.pipeline import _Pipeline, transform, validate_as  # pyright: ignore[reportPrivateUsage]
 
 
 @pytest.mark.parametrize('potato_variation', ['potato', ' potato ', ' potato', 'potato ', ' POTATO ', ' PoTatO '])

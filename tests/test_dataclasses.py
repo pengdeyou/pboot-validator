@@ -25,8 +25,8 @@ from annotated_types import Gt
 from dirty_equals import HasRepr
 from pydantic_core import ArgsKwargs, SchemaValidator
 
-import pboot_validator
-from pboot_validator import (
+import validator
+from validator import (
     BaseModel,
     BeforeValidator,
     ConfigDict,
@@ -46,9 +46,9 @@ from pboot_validator import (
     model_validator,
     with_config,
 )
-from pboot_validator._internal._mock_val_ser import MockValSer
-from pboot_validator.dataclasses import is_pydantic_dataclass, rebuild_dataclass
-from pboot_validator.json_schema import model_json_schema
+from validator._internal._mock_val_ser import MockValSer
+from validator.dataclasses import is_pydantic_dataclass, rebuild_dataclass
+from validator.json_schema import model_json_schema
 
 from .utils import dataclass_decorators
 
@@ -58,13 +58,13 @@ def test_cannot_create_dataclass_from_basemodel_subclass():
 
     with pytest.raises(PydanticUserError, match=msg):
 
-        @pboot_validator.dataclasses.dataclass
+        @validator.dataclasses.dataclass
         class SubModel(BaseModel):
             pass
 
 
 def test_simple():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class MyDataclass:
         a: int
         b: float
@@ -78,7 +78,7 @@ def test_simple():
 
 
 def test_model_name():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class MyDataClass:
         model_name: str
 
@@ -89,7 +89,7 @@ def test_model_name():
 
 
 def test_value_error():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class MyDataclass:
         a: int
         b: int
@@ -109,7 +109,7 @@ def test_value_error():
 
 
 def test_frozen():
-    @pboot_validator.dataclasses.dataclass(frozen=True)
+    @validator.dataclasses.dataclass(frozen=True)
     class MyDataclass:
         a: int
 
@@ -121,7 +121,7 @@ def test_frozen():
 
 
 def test_validate_assignment():
-    @pboot_validator.dataclasses.dataclass(config=ConfigDict(validate_assignment=True))
+    @validator.dataclasses.dataclass(config=ConfigDict(validate_assignment=True))
     class MyDataclass:
         a: int
 
@@ -133,7 +133,7 @@ def test_validate_assignment():
 
 
 def test_validate_assignment_error():
-    @pboot_validator.dataclasses.dataclass(config=ConfigDict(validate_assignment=True))
+    @validator.dataclasses.dataclass(config=ConfigDict(validate_assignment=True))
     class MyDataclass:
         a: int
 
@@ -152,7 +152,7 @@ def test_validate_assignment_error():
 
 
 def test_not_validate_assignment():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class MyDataclass:
         a: int
 
@@ -164,7 +164,7 @@ def test_not_validate_assignment():
 
 
 def test_validate_assignment_value_change():
-    @pboot_validator.dataclasses.dataclass(config=ConfigDict(validate_assignment=True), frozen=False)
+    @validator.dataclasses.dataclass(config=ConfigDict(validate_assignment=True), frozen=False)
     class MyDataclass:
         a: int
 
@@ -183,7 +183,7 @@ def test_validate_assignment_value_change():
 def test_validate_assignment_properties() -> None:
     """https://github.com/pydantic/pydantic/issues/12112"""
 
-    @pboot_validator.dataclasses.dataclass(config=ConfigDict(validate_assignment=True))
+    @validator.dataclasses.dataclass(config=ConfigDict(validate_assignment=True))
     class MyDataclass:
         @property
         def prop1(self) -> int:
@@ -228,7 +228,7 @@ def test_validate_assignment_properties() -> None:
     ],
 )
 def test_validate_assignment_extra_unknown_field_assigned_allowed(config: ConfigDict):
-    @pboot_validator.dataclasses.dataclass(config=config)
+    @validator.dataclasses.dataclass(config=config)
     class MyDataclass:
         a: int
 
@@ -249,7 +249,7 @@ def test_validate_assignment_extra_unknown_field_assigned_allowed(config: Config
     ],
 )
 def test_validate_assignment_extra_unknown_field_assigned_errors(config: ConfigDict):
-    @pboot_validator.dataclasses.dataclass(config=config)
+    @validator.dataclasses.dataclass(config=config)
     class MyDataclass:
         a: int
 
@@ -273,7 +273,7 @@ def test_validate_assignment_extra_unknown_field_assigned_errors(config: ConfigD
 def test_post_init():
     post_init_called = False
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class MyDataclass:
         a: int
 
@@ -295,7 +295,7 @@ def test_post_init_validation():
             self.a *= 2
 
     assert DC(a='2').a == '22'
-    PydanticDC = pboot_validator.dataclasses.dataclass(DC)
+    PydanticDC = validator.dataclasses.dataclass(DC)
     assert DC(a='2').a == '22'
     assert PydanticDC(a='2').a == 4
 
@@ -313,7 +313,7 @@ def test_convert_vanilla_dc():
     dc1 = DC(a='2')
     assert dc1.a == '22'
     assert dc1.b == 'hello'
-    PydanticDC = pboot_validator.dataclasses.dataclass(DC)
+    PydanticDC = validator.dataclasses.dataclass(DC)
     dc2 = DC(a='2')
     assert dc2.a == '22'
     assert dc2.b == 'hello'
@@ -336,7 +336,7 @@ def test_std_dataclass_with_parent():
             self.a *= 2
 
     assert dataclasses.asdict(DC(a='2', b='1')) == {'a': '22', 'b': '1'}
-    PydanticDC = pboot_validator.dataclasses.dataclass(DC)
+    PydanticDC = validator.dataclasses.dataclass(DC)
     assert dataclasses.asdict(DC(a='2', b='1')) == {'a': '22', 'b': '1'}
     assert dataclasses.asdict(PydanticDC(a='2', b='1')) == {'a': 4, 'b': 1}
 
@@ -345,7 +345,7 @@ def test_post_init_inheritance_chain():
     parent_post_init_called = False
     post_init_called = False
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class ParentDataclass:
         a: int
 
@@ -353,7 +353,7 @@ def test_post_init_inheritance_chain():
             nonlocal parent_post_init_called
             parent_post_init_called = True
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class MyDataclass(ParentDataclass):
         b: int
 
@@ -372,7 +372,7 @@ def test_post_init_inheritance_chain():
 def test_post_init_post_parse():
     with pytest.warns(PydanticDeprecatedSince20, match='Support for `__post_init_post_parse__` has been dropped'):
 
-        @pboot_validator.dataclasses.dataclass
+        @validator.dataclasses.dataclass
         class MyDataclass:
             a: int
 
@@ -384,7 +384,7 @@ def test_post_init_assignment():
     from dataclasses import field
 
     # Based on: https://docs.python.org/3/library/dataclasses.html#post-init-processing
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class C:
         a: float
         b: float
@@ -400,14 +400,14 @@ def test_post_init_assignment():
 
 
 def test_inheritance():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class A:
         a: str = None
 
     a_ = A(a=b'a')
     assert a_.a == 'a'
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class B(A):
         b: int = None
 
@@ -423,7 +423,7 @@ def test_inheritance():
 
 
 def test_validate_long_string_error():
-    @pboot_validator.dataclasses.dataclass(config=dict(str_max_length=3))
+    @validator.dataclasses.dataclass(config=dict(str_max_length=3))
     class MyDataclass:
         a: str
 
@@ -443,7 +443,7 @@ def test_validate_long_string_error():
 
 
 def test_validate_assignment_long_string_error():
-    @pboot_validator.dataclasses.dataclass(config=ConfigDict(str_max_length=3, validate_assignment=True))
+    @validator.dataclasses.dataclass(config=ConfigDict(str_max_length=3, validate_assignment=True))
     class MyDataclass:
         a: str
 
@@ -463,7 +463,7 @@ def test_validate_assignment_long_string_error():
 
 
 def test_no_validate_assignment_long_string_error():
-    @pboot_validator.dataclasses.dataclass(config=ConfigDict(str_max_length=3, validate_assignment=False))
+    @validator.dataclasses.dataclass(config=ConfigDict(str_max_length=3, validate_assignment=False))
     class MyDataclass:
         a: str
 
@@ -474,11 +474,11 @@ def test_no_validate_assignment_long_string_error():
 
 
 def test_nested_dataclass():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class Nested:
         number: int
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class Outer:
         n: Nested
 
@@ -520,7 +520,7 @@ def test_arbitrary_types_allowed():
         def __init__(self, href: str):
             self.href = href
 
-    @pboot_validator.dataclasses.dataclass(config=dict(arbitrary_types_allowed=True))
+    @validator.dataclasses.dataclass(config=dict(arbitrary_types_allowed=True))
     class Navbar:
         button: Button
 
@@ -543,7 +543,7 @@ def test_arbitrary_types_allowed():
 
 
 def test_nested_dataclass_model():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class Nested:
         number: int
 
@@ -555,7 +555,7 @@ def test_nested_dataclass_model():
 
 
 def test_fields():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class User:
         id: int
         name: str = 'John Doe'
@@ -573,9 +573,9 @@ def test_fields():
     assert fields['signup_ts'].default is None
 
 
-@pytest.mark.parametrize('field_constructor', [dataclasses.field, pboot_validator.dataclasses.Field])
+@pytest.mark.parametrize('field_constructor', [dataclasses.field, validator.dataclasses.Field])
 def test_default_factory_field(field_constructor: Callable):
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class User:
         id: int
         other: dict[str, str] = field_constructor(default_factory=lambda: {'John': 'Joey'})
@@ -599,7 +599,7 @@ def test_default_factory_singleton_field():
 
     MY_SINGLETON = MySingleton()
 
-    @pboot_validator.dataclasses.dataclass(config=dict(arbitrary_types_allowed=True))
+    @validator.dataclasses.dataclass(config=dict(arbitrary_types_allowed=True))
     class Foo:
         singleton: MySingleton = dataclasses.field(default_factory=lambda: MY_SINGLETON)
 
@@ -608,7 +608,7 @@ def test_default_factory_singleton_field():
 
 
 def test_schema():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class User:
         id: int
         name: str = 'John Doe'
@@ -617,7 +617,7 @@ def test_schema():
         age: int | None = dataclasses.field(
             default=None, metadata=dict(title='The age of the user', description='do not lie!')
         )
-        height: int | None = pboot_validator.Field(None, title='The height in cm', ge=50, le=300)
+        height: int | None = validator.Field(None, title='The height in cm', ge=50, le=300)
 
     User(id=123)
     assert model_json_schema(User) == {
@@ -649,11 +649,11 @@ def test_schema():
 
 
 def test_nested_schema():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class Nested:
         number: int
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class Outer:
         n: Nested
 
@@ -674,7 +674,7 @@ def test_nested_schema():
 
 
 def test_initvar():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class TestInitVar:
         x: int
         y: dataclasses.InitVar
@@ -690,7 +690,7 @@ def test_initvar():
 
 
 def test_initvar_pydantic_field() -> None:
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class TestInitVar:
         x: InitVar[int] = Field(title='X')
 
@@ -704,7 +704,7 @@ def test_initvar_pydantic_field() -> None:
 
 @pytest.mark.xfail(reason='Ideally we should raise an attribute error, like stdlib dataclasses')
 def test_initvar_pydantic_field_attribute_access() -> None:
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class TestInitVar:
         x: InitVar[int] = Field(title='X')
 
@@ -716,7 +716,7 @@ def test_initvar_pydantic_field_attribute_access() -> None:
 
 
 def test_derived_field_from_initvar():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class DerivedWithInitVar:
         plusone: int = dataclasses.field(init=False)
         number: dataclasses.InitVar[int]
@@ -731,7 +731,7 @@ def test_derived_field_from_initvar():
 
 
 def test_initvars_post_init():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class PathDataPostInit:
         path: Path
         base_path: dataclasses.InitVar[Path | None] = None
@@ -750,7 +750,7 @@ def test_initvars_post_init():
 
 
 def test_classvar():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class TestClassVar:
         klassvar: ClassVar = "I'm a Class variable"
         x: int
@@ -760,7 +760,7 @@ def test_classvar():
 
 
 def test_frozenset_field():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class TestFrozenSet:
         set: frozenset[int]
 
@@ -773,7 +773,7 @@ def test_frozenset_field():
 def test_inheritance_post_init():
     post_init_called = False
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class Base:
         a: int
 
@@ -781,7 +781,7 @@ def test_inheritance_post_init():
             nonlocal post_init_called
             post_init_called = True
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class Child(Base):
         b: int
 
@@ -790,7 +790,7 @@ def test_inheritance_post_init():
 
 
 def test_hashable_required():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class MyDataclass:
         v: Hashable
 
@@ -811,7 +811,7 @@ def test_hashable_required():
 
 @pytest.mark.parametrize('default', [1, None])
 def test_default_value(default):
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class MyDataclass:
         v: int = default
 
@@ -824,7 +824,7 @@ def test_default_value_ellipsis():
     https://github.com/pydantic/pydantic/issues/5488
     """
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class MyDataclass:
         v: int = ...
 
@@ -841,7 +841,7 @@ def test_override_builtin_dataclass():
         size: int
         content: bytes | None = None
 
-    ValidFile = pboot_validator.dataclasses.dataclass(File)
+    ValidFile = validator.dataclasses.dataclass(File)
 
     file = File(hash='xxx', name=b'whatever.txt', size='456')
     valid_file = ValidFile(hash='xxx', name=b'whatever.txt', size='456')
@@ -876,7 +876,7 @@ def test_override_builtin_dataclass_2():
 
     Meta(modified_date='not-validated', seen_count=0)
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     @dataclasses.dataclass
     class File(Meta):
         filename: str
@@ -902,7 +902,7 @@ def test_override_builtin_dataclass_nested():
         filename: str
         meta: Meta
 
-    FileChecked = pboot_validator.dataclasses.dataclass(File)
+    FileChecked = validator.dataclasses.dataclass(File)
     f = FileChecked(filename=b'thefilename', meta=Meta(modified_date='2020-01-01T00:00', seen_count='7'))
     assert f.filename == 'thefilename'
     assert f.meta.modified_date == datetime(2020, 1, 1, 0, 0)
@@ -944,7 +944,7 @@ def test_override_builtin_dataclass_nested_schema():
         filename: str
         meta: Meta
 
-    FileChecked = pboot_validator.dataclasses.dataclass(File)
+    FileChecked = validator.dataclasses.dataclass(File)
     assert model_json_schema(FileChecked) == {
         '$defs': {
             'Meta': {
@@ -976,7 +976,7 @@ def test_inherit_builtin_dataclass():
     class Y(Z):
         y: int
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class X(Y):
         x: int
 
@@ -1019,7 +1019,7 @@ def test_pydantic_callable_field():
         default_callable: Callable = foo
         default_callable_2: Callable[[int, float, str], bool] = bar
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class PydanticDataclass:
         required_callable: Callable
         required_callable_2: Callable[[int, float, str], bool]
@@ -1062,10 +1062,10 @@ def test_pickle_overridden_builtin_dataclass(create_module: Any):
         # language=Python
         """\
 import dataclasses
-import pboot_validator
+import validator
 
 
-@pboot_validator.dataclasses.dataclass(config=pboot_validator.config.ConfigDict(validate_assignment=True))
+@validator.dataclasses.dataclass(config=validator.config.ConfigDict(validate_assignment=True))
 class BuiltInDataclassForPickle:
     value: int
         """
@@ -1100,7 +1100,7 @@ def lazy_cases_for_dataclass_equality_checks():
             a: str
             b: int
 
-        @pboot_validator.dataclasses.dataclass(frozen=True)
+        @validator.dataclasses.dataclass(frozen=True)
         class PydanticFoo:
             a: str
             b: int
@@ -1109,7 +1109,7 @@ def lazy_cases_for_dataclass_equality_checks():
         class StdLibBar:
             c: StdLibFoo
 
-        @pboot_validator.dataclasses.dataclass(frozen=True)
+        @validator.dataclasses.dataclass(frozen=True)
         class PydanticBar:
             c: PydanticFoo
 
@@ -1117,7 +1117,7 @@ def lazy_cases_for_dataclass_equality_checks():
         class StdLibBaz:
             c: PydanticFoo
 
-        @pboot_validator.dataclasses.dataclass(frozen=True)
+        @validator.dataclasses.dataclass(frozen=True)
         class PydanticBaz:
             c: StdLibFoo
 
@@ -1166,7 +1166,7 @@ def test_hash_method_preserved() -> None:
         def __hash__(self):
             return 123
 
-    class B(pboot_validator.BaseModel):
+    class B(validator.BaseModel):
         a: A
 
     a = A('')
@@ -1183,7 +1183,7 @@ def test_order_preserved() -> None:
     class DC:
         num: int = 42
 
-    class Model(pboot_validator.BaseModel):
+    class Model(validator.BaseModel):
         dc: DC
 
     real_dc = DC()
@@ -1208,7 +1208,7 @@ def test_default_factory_works_on_subclasses() -> None:
 
     assert Thing(x='hi').y == ''
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class ValidatedThing(Base):
         y: str = dataclasses.field(default_factory=str)
 
@@ -1223,7 +1223,7 @@ def test_override_default_stdlib_dataclass() -> None:
     class Test:
         value: int = 1
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class Sub(Test):
         value: int = 2
 
@@ -1272,7 +1272,7 @@ def test_complex_nested_vanilla_dataclass():
     class Sentence:
         relations: BinaryRelation
 
-    class M(pboot_validator.BaseModel):
+    class M(validator.BaseModel):
         s: Sentence
 
     assert M.model_json_schema() == {
@@ -1364,7 +1364,7 @@ def test_supports_stdlib_dataclass_without_annotations() -> None:
     class Empty:
         pass
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class M:
         e: Empty
 
@@ -1372,13 +1372,13 @@ def test_supports_stdlib_dataclass_without_annotations() -> None:
 
 
 def test_schema_description_unset():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class A:
         x: int
 
     assert 'description' not in model_json_schema(A)
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     @dataclasses.dataclass
     class B:
         x: int
@@ -1387,7 +1387,7 @@ def test_schema_description_unset():
 
 
 def test_schema_description_set():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class A:
         """my description"""
 
@@ -1395,7 +1395,7 @@ def test_schema_description_set():
 
     assert model_json_schema(A)['description'] == 'my description'
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     @dataclasses.dataclass
     class B:
         """my description"""
@@ -1415,7 +1415,7 @@ def test_subclass_of_a_dataclass_supported() -> None:
     class B(A):
         thing_b: str
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class C:
         thing: A
 
@@ -1453,15 +1453,15 @@ def test_dataclass_referenced_twice() -> None:
 
 
 def test_discriminated_union_basemodel_instance_value():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class A:
         l: Literal['a']  # noqa: E741
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class B:
         l: Literal['b']  # noqa: E741
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class Top:
         sub: A | B = dataclasses.field(metadata=dict(discriminator='l'))
 
@@ -1506,7 +1506,7 @@ def test_post_init_after_validation():
                 f"self.set should be a set but it's {self.set!r} of type {type(self.set).__name__}"
             )
 
-    class Model(pboot_validator.BaseModel):
+    class Model(validator.BaseModel):
         set_wrapper: SetWrapper
 
     model = Model(set_wrapper=SetWrapper({1, 2, 3}))
@@ -1532,7 +1532,7 @@ def test_new_not_called():
             return instance
 
     StandardLibDataclass = dataclasses.dataclass(StandardClass)
-    PydanticDataclass = pboot_validator.dataclasses.dataclass(StandardClass)
+    PydanticDataclass = validator.dataclasses.dataclass(StandardClass)
 
     test_string = 'string'
 
@@ -1546,7 +1546,7 @@ def test_new_not_called():
 
 
 def test_extra_allow_field_override_ignored(py_and_json) -> None:
-    @pboot_validator.dataclasses.dataclass(config=ConfigDict(extra='allow'))
+    @validator.dataclasses.dataclass(config=ConfigDict(extra='allow'))
     class Foo:
         a: int = Field(0, alias='b')
 
@@ -1556,7 +1556,7 @@ def test_extra_allow_field_override_ignored(py_and_json) -> None:
 
 
 def test_runtime_extra_allow_field_override_ignored() -> None:
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class Foo:
         a: int = Field(0, alias='b')
 
@@ -1566,7 +1566,7 @@ def test_runtime_extra_allow_field_override_ignored() -> None:
 
 
 def test_ignore_extra():
-    @pboot_validator.dataclasses.dataclass(config=ConfigDict(extra='ignore'))
+    @validator.dataclasses.dataclass(config=ConfigDict(extra='ignore'))
     class Foo:
         x: int
 
@@ -1575,11 +1575,11 @@ def test_ignore_extra():
 
 
 def test_ignore_extra_subclass():
-    @pboot_validator.dataclasses.dataclass(config=ConfigDict(extra='ignore'))
+    @validator.dataclasses.dataclass(config=ConfigDict(extra='ignore'))
     class Foo:
         x: int
 
-    @pboot_validator.dataclasses.dataclass(config=ConfigDict(extra='ignore'))
+    @validator.dataclasses.dataclass(config=ConfigDict(extra='ignore'))
     class Bar(Foo):
         y: int
 
@@ -1588,7 +1588,7 @@ def test_ignore_extra_subclass():
 
 
 def test_allow_extra():
-    @pboot_validator.dataclasses.dataclass(config=ConfigDict(extra='allow'))
+    @validator.dataclasses.dataclass(config=ConfigDict(extra='allow'))
     class Foo:
         x: int
 
@@ -1597,11 +1597,11 @@ def test_allow_extra():
 
 
 def test_allow_extra_subclass():
-    @pboot_validator.dataclasses.dataclass(config=ConfigDict(extra='allow'))
+    @validator.dataclasses.dataclass(config=ConfigDict(extra='allow'))
     class Foo:
         x: int
 
-    @pboot_validator.dataclasses.dataclass(config=ConfigDict(extra='allow'))
+    @validator.dataclasses.dataclass(config=ConfigDict(extra='allow'))
     class Bar(Foo):
         y: int
 
@@ -1610,7 +1610,7 @@ def test_allow_extra_subclass():
 
 
 def test_forbid_extra():
-    @pboot_validator.dataclasses.dataclass(config=ConfigDict(extra='forbid'))
+    @validator.dataclasses.dataclass(config=ConfigDict(extra='forbid'))
     class Foo:
         x: int
 
@@ -1621,7 +1621,7 @@ def test_forbid_extra():
 
 
 def test_self_reference_dataclass():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class MyDataclass:
         self_reference: 'MyDataclass | None' = None
 
@@ -1648,7 +1648,7 @@ def test_self_reference_dataclass():
 
 
 def test_cyclic_reference_dataclass(create_module):
-    @pboot_validator.dataclasses.dataclass(config=ConfigDict(extra='forbid'))
+    @validator.dataclasses.dataclass(config=ConfigDict(extra='forbid'))
     class D1:
         d2: Optional['D2'] = None
 
@@ -1656,9 +1656,9 @@ def test_cyclic_reference_dataclass(create_module):
     def module():
         from typing import Optional
 
-        import pboot_validator
+        import validator
 
-        @pboot_validator.dataclasses.dataclass(config=pboot_validator.ConfigDict(extra='forbid'))
+        @validator.dataclasses.dataclass(config=validator.ConfigDict(extra='forbid'))
         class D2:
             d1: Optional['D1'] = None
 
@@ -1705,7 +1705,7 @@ def test_cyclic_reference_dataclass(create_module):
 
 
 def test_cross_module_cyclic_reference_dataclass(create_module):
-    @pboot_validator.dataclasses.dataclass(config=ConfigDict(extra='forbid'))
+    @validator.dataclasses.dataclass(config=ConfigDict(extra='forbid'))
     class D1:
         d2: Optional['D2'] = None  # noqa F821
 
@@ -1713,9 +1713,9 @@ def test_cross_module_cyclic_reference_dataclass(create_module):
     def module():
         from typing import Optional
 
-        import pboot_validator
+        import validator
 
-        @pboot_validator.dataclasses.dataclass(config=pboot_validator.ConfigDict(extra='forbid'))
+        @validator.dataclasses.dataclass(config=validator.ConfigDict(extra='forbid'))
         class D2:
             d1: Optional['D1'] = None
 
@@ -1723,7 +1723,7 @@ def test_cross_module_cyclic_reference_dataclass(create_module):
     with pytest.raises(
         PydanticUserError,
         match=re.escape(
-            '`D1` is not fully defined; you should define `D2`, then call `pboot_validator.dataclasses.rebuild_dataclass(D1)`.'
+            '`D1` is not fully defined; you should define `D2`, then call `validator.dataclasses.rebuild_dataclass(D1)`.'
         ),
     ):
         D1()
@@ -1769,10 +1769,10 @@ def test_cross_module_cyclic_reference_dataclass(create_module):
 @pytest.mark.parametrize(
     'dataclass_decorator',
     [
-        pboot_validator.dataclasses.dataclass,
+        validator.dataclasses.dataclass,
         dataclasses.dataclass,
     ],
-    ids=['pboot_validator', 'stdlib'],
+    ids=['validator', 'stdlib'],
 )
 def test_base_dataclasses_annotations_resolving(create_module, dataclass_decorator: Callable):
     @create_module
@@ -1799,10 +1799,10 @@ def test_base_dataclasses_annotations_resolving(create_module, dataclass_decorat
 @pytest.mark.parametrize(
     'dataclass_decorator',
     [
-        pboot_validator.dataclasses.dataclass,
+        validator.dataclasses.dataclass,
         dataclasses.dataclass,
     ],
-    ids=['pboot_validator', 'stdlib'],
+    ids=['validator', 'stdlib'],
 )
 def test_base_dataclasses_annotations_resolving_with_override(create_module, dataclass_decorator: Callable):
     @create_module
@@ -1839,7 +1839,7 @@ def test_base_dataclasses_annotations_resolving_with_override(create_module, dat
 
 
 def test_kw_only():
-    @pboot_validator.dataclasses.dataclass(kw_only=True)
+    @validator.dataclasses.dataclass(kw_only=True)
     class A:
         a: int | None = None
         b: str
@@ -1851,12 +1851,12 @@ def test_kw_only():
 
 
 def test_kw_only_subclass():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class A:
         x: int
-        y: int = pboot_validator.Field(default=0, kw_only=True)
+        y: int = validator.Field(default=0, kw_only=True)
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class B(A):
         z: int
 
@@ -1864,9 +1864,9 @@ def test_kw_only_subclass():
     assert B(1, y=2, z=3) == B(x=1, y=2, z=3)
 
 
-@pytest.mark.parametrize('field_constructor', [pboot_validator.dataclasses.Field, dataclasses.field])
+@pytest.mark.parametrize('field_constructor', [validator.dataclasses.Field, dataclasses.field])
 def test_repr_false(field_constructor: Callable):
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class A:
         visible_field: str
         hidden_field: str = field_constructor(repr=False)
@@ -1898,7 +1898,7 @@ def test_kw_only_inheritance_on_field() -> None:
     class A:
         x: int = Field(kw_only=True)
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class B(A):
         pass
 
@@ -1911,7 +1911,7 @@ def test_kw_only_false_inheritance_on_field() -> None:
     class A:
         a: int = Field(kw_only=False)
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class B(A):
         b: int = 1
 
@@ -1928,7 +1928,7 @@ def test_repr_inheritance() -> None:
     class A:
         a: int = Field(repr=False)
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class B(A):
         pass
 
@@ -1937,7 +1937,7 @@ def test_repr_inheritance() -> None:
 
 @pytest.mark.skipif(sys.version_info < (3, 14), reason='`doc` added in 3.14')
 def test_description_as_doc_in_slots() -> None:
-    @pboot_validator.dataclasses.dataclass(slots=True)
+    @validator.dataclasses.dataclass(slots=True)
     class A:
         a: int = Field(description='a doc')
 
@@ -1945,10 +1945,10 @@ def test_description_as_doc_in_slots() -> None:
 
 
 def test_extra_forbid_list_no_error():
-    @pboot_validator.dataclasses.dataclass(config=dict(extra='forbid'))
+    @validator.dataclasses.dataclass(config=dict(extra='forbid'))
     class Bar: ...
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class Foo:
         a: list[Bar]
 
@@ -1956,7 +1956,7 @@ def test_extra_forbid_list_no_error():
 
 
 def test_extra_forbid_list_error():
-    @pboot_validator.dataclasses.dataclass(config=ConfigDict(extra='forbid'))
+    @validator.dataclasses.dataclass(config=ConfigDict(extra='forbid'))
     class Bar: ...
 
     with pytest.raises(ValidationError, match=r'a\s+Unexpected keyword argument'):
@@ -1964,7 +1964,7 @@ def test_extra_forbid_list_error():
 
 
 def test_field_validator():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class MyDataclass:
         a: int
         b: float
@@ -1980,7 +1980,7 @@ def test_field_validator():
 
 
 def test_model_validator_before():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class MyDataclass:
         a: int
         b: float
@@ -1997,7 +1997,7 @@ def test_model_validator_before():
 
 
 def test_model_validator_after():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class MyDataclass:
         a: int
         b: float
@@ -2029,7 +2029,7 @@ def test_parent_post_init():
 
     assert A(a=1.2).a == 2.4
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class B(A):
         @field_validator('a')
         @classmethod
@@ -2045,7 +2045,7 @@ def test_subclass_post_init_order():
     class A:
         a: float
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class B(A):
         def __post_init__(self):
             self.a *= 2
@@ -2064,7 +2064,7 @@ def test_subclass_post_init_inheritance():
     class A:
         a: int
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class B(A):
         def __post_init__(self):
             self.a *= 2
@@ -2075,7 +2075,7 @@ def test_subclass_post_init_inheritance():
             value += 3
             return value
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class C(B):
         def __post_init__(self):
             self.a *= 3
@@ -2091,7 +2091,7 @@ def test_config_as_type_deprecated():
         PydanticDeprecatedSince20, match='Support for class-based `config` is deprecated, use ConfigDict instead.'
     ):
 
-        @pboot_validator.dataclasses.dataclass(config=Config)
+        @validator.dataclasses.dataclass(config=Config)
         class MyDataclass:
             a: int
 
@@ -2105,7 +2105,7 @@ def test_validator_info_field_name_data_before():
     all share the same implementation.
     """
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class Model:
         a: str
         b: str
@@ -2125,13 +2125,13 @@ def test_validator_info_field_name_data_before():
     'decorator1, expected_parent, expected_child',
     [
         (
-            pboot_validator.dataclasses.dataclass,
+            validator.dataclasses.dataclass,
             ['parent before', 'parent', 'parent after'],
             ['parent before', 'child', 'parent after', 'child before', 'child after'],
         ),
         (dataclasses.dataclass, [], ['parent before', 'child', 'parent after', 'child before', 'child after']),
     ],
-    ids=['pboot_validator', 'stdlib'],
+    ids=['validator', 'stdlib'],
 )
 def test_inheritance_replace(decorator1: Callable[[Any], Any], expected_parent: list[str], expected_child: list[str]):
     """We promise that if you add a validator
@@ -2161,7 +2161,7 @@ def test_inheritance_replace(decorator1: Callable[[Any], Any], expected_parent: 
             v.append('parent after')
             return v
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class Child(Parent):
         @field_validator('a')
         @classmethod
@@ -2188,15 +2188,15 @@ def test_inheritance_replace(decorator1: Callable[[Any], Any], expected_parent: 
 @pytest.mark.parametrize(
     'decorator1',
     [
-        pboot_validator.dataclasses.dataclass,
+        validator.dataclasses.dataclass,
         dataclasses.dataclass,
     ],
-    ids=['pboot_validator', 'stdlib'],
+    ids=['validator', 'stdlib'],
 )
 @pytest.mark.parametrize(
     'default',
     [1, dataclasses.field(default=1), Field(default=1)],
-    ids=['1', 'dataclasses.field(default=1)', 'pboot_validator.Field(default=1)'],
+    ids=['1', 'dataclasses.field(default=1)', 'validator.Field(default=1)'],
 )
 def test_dataclasses_inheritance_default_value_is_not_deleted(
     decorator1: Callable[[Any], Any], default: Literal[1]
@@ -2206,11 +2206,11 @@ def test_dataclasses_inheritance_default_value_is_not_deleted(
         a: int = default
 
     # stdlib dataclasses don't support Pydantic's `Field()`:
-    if decorator1 is pboot_validator.dataclasses.dataclass:
+    if decorator1 is validator.dataclasses.dataclass:
         assert Parent.a == 1
         assert Parent().a == 1
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class Child(Parent):
         pass
 
@@ -2224,7 +2224,7 @@ def test_dataclasses_inheritance_bare_class_not_used() -> None:
     class BareClass:
         a: int = Field(kw_only=True)
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class DC(BareClass):
         pass
 
@@ -2235,14 +2235,14 @@ def test_dataclasses_inheritance_bare_class_not_used() -> None:
 def test_dataclasses_type_override_pydantic_field() -> None:
     """https://github.com/pydantic/pydantic/issues/12045.
 
-    `B.a` used to be typed as `str`, only if `pboot_validator.Field()` was being used on `A.a`.
+    `B.a` used to be typed as `str`, only if `validator.Field()` was being used on `A.a`.
     """
 
     @dataclasses.dataclass
     class A:
         a: int = Field()
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class B(A):
         a: str = dataclasses.field()
 
@@ -2250,7 +2250,7 @@ def test_dataclasses_type_override_pydantic_field() -> None:
 
 
 def test_dataclass_config_validate_default():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class Model:
         x: int = -1
 
@@ -2262,7 +2262,7 @@ def test_dataclass_config_validate_default():
 
     assert Model().x == -1
 
-    @pboot_validator.dataclasses.dataclass(config=ConfigDict(validate_default=True))
+    @validator.dataclasses.dataclass(config=ConfigDict(validate_default=True))
     class ValidatingModel(Model):
         pass
 
@@ -2289,13 +2289,13 @@ def test_unparametrized_generic_dataclass(dataclass_decorator):
 
     # In principle we could call GenericDataclass(...) below, but this won't do validation
     # for standard dataclasses, so we just use TypeAdapter to get validation for each.
-    validator = pboot_validator.TypeAdapter(GenericDataclass)
+    ta = validator.TypeAdapter(GenericDataclass)
 
-    assert validator.validate_python({'x': None}).x is None
-    assert validator.validate_python({'x': 1}).x == 1
+    assert ta.validate_python({'x': None}).x is None
+    assert ta.validate_python({'x': 1}).x == 1
 
     with pytest.raises(ValidationError) as exc_info:
-        validator.validate_python({'y': None})
+        ta.validate_python({'y': None})
     assert exc_info.value.errors(include_url=False) == [
         {'input': {'y': None}, 'loc': ('x',), 'msg': 'Field required', 'type': 'missing'}
     ]
@@ -2331,25 +2331,25 @@ def test_parametrized_generic_dataclass(dataclass_decorator, annotation, input_v
 
     # Need to use TypeAdapter here because GenericDataclass[annotation] will be a GenericAlias, which delegates
     # method calls to the (non-parametrized) origin class. This is essentially a limitation of typing._GenericAlias.
-    validator = pboot_validator.TypeAdapter(GenericDataclass[annotation])
+    ta = validator.TypeAdapter(GenericDataclass[annotation])
 
     if not error:
-        assert validator.validate_python({'x': input_value}).x == output_value
+        assert ta.validate_python({'x': input_value}).x == output_value
     else:
         with pytest.raises(ValidationError) as exc_info:
-            validator.validate_python({'x': input_value})
+            ta.validate_python({'x': input_value})
         assert exc_info.value.errors(include_url=False) == output_value
 
 
 def test_multiple_parametrized_generic_dataclasses():
     T = TypeVar('T')
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class GenericDataclass(Generic[T]):
         x: T
 
-    validator1 = pboot_validator.TypeAdapter(GenericDataclass[int])
-    validator2 = pboot_validator.TypeAdapter(GenericDataclass[str])
+    validator1 = validator.TypeAdapter(GenericDataclass[int])
+    validator2 = validator.TypeAdapter(GenericDataclass[str])
 
     # verify that generic parameters are showing up in the type ref for generic dataclasses
     # this can probably be removed if the schema changes in some way that makes this part of the test fail
@@ -2382,7 +2382,7 @@ def test_pydantic_dataclass_preserves_metadata(dataclass_decorator: Callable[[An
     class FooStd:
         """Docstring"""
 
-    FooPydantic = pboot_validator.dataclasses.dataclass(FooStd)
+    FooPydantic = validator.dataclasses.dataclass(FooStd)
 
     assert FooPydantic.__module__ == FooStd.__module__
     assert FooPydantic.__name__ == FooStd.__name__
@@ -2394,7 +2394,7 @@ def test_recursive_dataclasses_gh_4509(create_module) -> None:
     def module():
         import dataclasses
 
-        import pboot_validator
+        import validator
 
         @dataclasses.dataclass
         class Recipe:
@@ -2404,7 +2404,7 @@ def test_recursive_dataclasses_gh_4509(create_module) -> None:
         class Cook:
             recipes: list[Recipe]
 
-        @pboot_validator.dataclasses.dataclass
+        @validator.dataclasses.dataclass
         class Foo(Cook):
             pass
 
@@ -2421,7 +2421,7 @@ def test_dataclass_alias_generator():
     def alias_generator(name: str) -> str:
         return 'alias_' + name
 
-    @pboot_validator.dataclasses.dataclass(config=ConfigDict(alias_generator=alias_generator))
+    @validator.dataclasses.dataclass(config=ConfigDict(alias_generator=alias_generator))
     class User:
         name: str
         score: int = Field(alias='my_score')
@@ -2451,11 +2451,11 @@ def test_dataclass_alias_generator():
 def test_init_vars_inheritance():
     init_vars = []
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class Foo:
         init: 'InitVar[int]'
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class Bar(Foo):
         arg: int
 
@@ -2478,7 +2478,7 @@ def test_init_vars_inheritance():
     ]
 
 
-@pytest.mark.skipif(not hasattr(pboot_validator.dataclasses, '_call_initvar'), reason='InitVar was not modified')
+@pytest.mark.skipif(not hasattr(validator.dataclasses, '_call_initvar'), reason='InitVar was not modified')
 @pytest.mark.parametrize('remove_monkeypatch', [True, False])
 def test_init_vars_call_monkeypatch(remove_monkeypatch, monkeypatch):
     # Parametrizing like this allows us to test that the behavior is the same with or without the monkeypatch
@@ -2572,10 +2572,10 @@ def test_vanilla_dataclass_decorators_in_type_adapter(decorator1, decorator2):
 @pytest.mark.parametrize(
     'dataclass_decorator',
     [
-        pboot_validator.dataclasses.dataclass,
+        validator.dataclasses.dataclass,
         dataclasses.dataclass,
     ],
-    ids=['pboot_validator', 'stdlib'],
+    ids=['validator', 'stdlib'],
 )
 def test_dataclass_slots(dataclass_decorator):
     @dataclass_decorator(slots=True)
@@ -2589,7 +2589,7 @@ def test_dataclass_slots(dataclass_decorator):
 
 
 # Must be defined at the module level to be picklable:
-@pboot_validator.dataclasses.dataclass(slots=True, config={'validate_assignment': True})
+@validator.dataclasses.dataclass(slots=True, config={'validate_assignment': True})
 class DataclassSlotsValidateAssignment:
     a: int
 
@@ -2607,10 +2607,10 @@ def test_dataclass_slots_validate_assignment():
 @pytest.mark.parametrize(
     'dataclass_decorator',
     [
-        pboot_validator.dataclasses.dataclass,
+        validator.dataclasses.dataclass,
         dataclasses.dataclass,
     ],
-    ids=['pboot_validator', 'stdlib'],
+    ids=['validator', 'stdlib'],
 )
 def test_dataclass_slots_mixed(dataclass_decorator):
     @dataclass_decorator(slots=True)
@@ -2633,20 +2633,20 @@ def test_dataclass_slots_mixed(dataclass_decorator):
 
 
 def test_rebuild_dataclass():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class MyDataClass:
         x: str
 
     assert rebuild_dataclass(MyDataClass) is None
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class MyDataClass1:
         d2: Optional['Foo'] = None  # noqa F821
 
     with pytest.raises(PydanticUndefinedAnnotation, match="name 'Foo' is not defined"):
         rebuild_dataclass(MyDataClass1, _parent_namespace_depth=0)
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class MyDataClass2:
         x: 'Foo'  # noqa F821
 
@@ -2658,10 +2658,10 @@ def test_rebuild_dataclass():
 @pytest.mark.parametrize(
     'dataclass_decorator',
     [
-        pboot_validator.dataclasses.dataclass,
+        validator.dataclasses.dataclass,
         dataclasses.dataclass,
     ],
-    ids=['pboot_validator', 'stdlib'],
+    ids=['validator', 'stdlib'],
 )
 def test_model_config(dataclass_decorator: Any) -> None:
     @dataclass_decorator
@@ -2678,7 +2678,7 @@ def test_model_config_override_in_decorator() -> None:
         UserWarning, match='`config` is set via both the `dataclass` decorator and `__pydantic_config__`'
     ):
 
-        @pboot_validator.dataclasses.dataclass(config=ConfigDict(str_to_lower=False, str_strip_whitespace=True))
+        @validator.dataclasses.dataclass(config=ConfigDict(str_to_lower=False, str_strip_whitespace=True))
         class Model:
             x: str
             __pydantic_config__ = ConfigDict(str_to_lower=True)
@@ -2692,7 +2692,7 @@ def test_model_config_override_in_decorator_empty_config() -> None:
         UserWarning, match='`config` is set via both the `dataclass` decorator and `__pydantic_config__`'
     ):
 
-        @pboot_validator.dataclasses.dataclass(config=ConfigDict())
+        @validator.dataclasses.dataclass(config=ConfigDict())
         class Model:
             x: str
             __pydantic_config__ = ConfigDict(str_to_lower=True)
@@ -2720,7 +2720,7 @@ def test_dataclasses_with_config_decorator():
 
 
 def test_pydantic_field_annotation():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class Model:
         x: Annotated[int, Field(gt=0)]
 
@@ -2745,11 +2745,11 @@ def test_combined_field_annotations():
     (E.g., `x: Annotated[int, Field(gt=1, validate_default=True)] = field(default=0)` doesn't cause an error)
 
     I would generally advise against doing this, and if we do change the behavior in the future to somehow merge
-    pboot_validator.FieldInfo and dataclasses.Field in a way that changes runtime behavior for existing code, I would probably
+    validator.FieldInfo and dataclasses.Field in a way that changes runtime behavior for existing code, I would probably
     consider it a bugfix rather than a breaking change.
     """
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class Model:
         x: Annotated[int, Field(gt=1)] = dataclasses.field(default=1)
 
@@ -2769,7 +2769,7 @@ def test_combined_field_annotations():
 
 
 def test_dataclass_field_default_factory_with_init():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class Model:
         x: int = dataclasses.field(default_factory=lambda: 3, init=False)
 
@@ -2780,7 +2780,7 @@ def test_dataclass_field_default_factory_with_init():
 
 
 def test_dataclass_field_default_with_init():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class Model:
         x: int = dataclasses.field(default=3, init=False)
 
@@ -2795,7 +2795,7 @@ def test_metadata():
     class Test:
         value: int = dataclasses.field(metadata={'info': 'Some int value', 'json_schema_extra': {'a': 'b'}})
 
-    PydanticTest = pboot_validator.dataclasses.dataclass(Test)
+    PydanticTest = validator.dataclasses.dataclass(Test)
 
     assert TypeAdapter(PydanticTest).json_schema() == {
         'properties': {'value': {'a': 'b', 'title': 'Value', 'type': 'integer'}},
@@ -2806,7 +2806,7 @@ def test_metadata():
 
 
 def test_signature():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class Model:
         x: int
         y: str = 'y'
@@ -2822,7 +2822,7 @@ def test_signature():
 
 
 def test_signature_validate_by_alias_false():
-    @pboot_validator.dataclasses.dataclass(config=ConfigDict(validate_by_alias=False, validate_by_name=True))
+    @validator.dataclasses.dataclass(config=ConfigDict(validate_by_alias=False, validate_by_name=True))
     class Model:
         x: int = Field(alias='xAlias')
         y: int = Field(default=1, alias='yAlias')
@@ -2839,11 +2839,11 @@ def test_signature_validate_by_alias_false():
 
 
 def test_inherited_dataclass_signature():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class A:
         a: int
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class B(A):
         b: int
 
@@ -2852,13 +2852,13 @@ def test_inherited_dataclass_signature():
 
 
 def test_dataclasses_with_slots_and_default():
-    @pboot_validator.dataclasses.dataclass(slots=True)
+    @validator.dataclasses.dataclass(slots=True)
     class A:
         a: int = 0
 
     assert A().a == 0
 
-    @pboot_validator.dataclasses.dataclass(slots=True)
+    @validator.dataclasses.dataclass(slots=True)
     class B:
         b: int = Field(1)
 
@@ -2886,7 +2886,7 @@ def test_annotated_before_validator_called_once(decorator1):
 
 
 def test_is_pydantic_dataclass():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class PydanticDataclass:
         a: int
 
@@ -2948,7 +2948,7 @@ def test_can_inherit_stdlib_dataclasses_with_dataclass_fields():
 def test_alias_with_dashes():
     """Test for fix issue #7226."""
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class Foo:
         some_var: str = Field(alias='some-var')
 
@@ -2957,7 +2957,7 @@ def test_alias_with_dashes():
 
 
 def test_validate_strings():
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class Nested:
         d: date
 
@@ -2967,13 +2967,13 @@ def test_validate_strings():
     assert Model.model_validate_strings({'n': {'d': '2017-01-01'}}).n.d == date(2017, 1, 1)
 
 
-@pytest.mark.parametrize('field_constructor', [dataclasses.field, pboot_validator.dataclasses.Field])
+@pytest.mark.parametrize('field_constructor', [dataclasses.field, validator.dataclasses.Field])
 @pytest.mark.parametrize('extra', ['ignore', 'forbid'])
 def test_init_false_not_in_signature(extra, field_constructor):
-    @pboot_validator.dataclasses.dataclass(config=ConfigDict(extra=extra))
+    @validator.dataclasses.dataclass(config=ConfigDict(extra=extra))
     class MyDataclass:
         a: int = field_constructor(init=False, default=-1)
-        b: int = pboot_validator.dataclasses.Field(default=2)
+        b: int = validator.dataclasses.Field(default=2)
 
     signature = inspect.signature(MyDataclass)
     # `a` should not be in the __init__
@@ -3000,13 +3000,13 @@ init_test_cases = [
 ]
 
 
-@pytest.mark.parametrize('field_constructor', [dataclasses.field, pboot_validator.dataclasses.Field])
+@pytest.mark.parametrize('field_constructor', [dataclasses.field, validator.dataclasses.Field])
 @pytest.mark.parametrize(
     'input_data,extra,expected',
     init_test_cases,
 )
 def test_init_false_with_post_init(input_data, extra, expected, field_constructor):
-    @pboot_validator.dataclasses.dataclass(config=ConfigDict(extra=extra))
+    @validator.dataclasses.dataclass(config=ConfigDict(extra=extra))
     class MyDataclass:
         a: int
         b: int = field_constructor(init=False)
@@ -3023,13 +3023,13 @@ def test_init_false_with_post_init(input_data, extra, expected, field_constructo
         assert dataclasses.asdict(MyDataclass(**input_data)) == expected
 
 
-@pytest.mark.parametrize('field_constructor', [dataclasses.field, pboot_validator.dataclasses.Field])
+@pytest.mark.parametrize('field_constructor', [dataclasses.field, validator.dataclasses.Field])
 @pytest.mark.parametrize(
     'input_data,extra,expected',
     init_test_cases,
 )
 def test_init_false_with_default(input_data, extra, expected, field_constructor):
-    @pboot_validator.dataclasses.dataclass(config=ConfigDict(extra=extra))
+    @validator.dataclasses.dataclass(config=ConfigDict(extra=extra))
     class MyDataclass:
         a: int
         b: int = field_constructor(init=False, default=1)
@@ -3043,11 +3043,11 @@ def test_init_false_with_default(input_data, extra, expected, field_constructor)
         assert dataclasses.asdict(MyDataclass(**input_data)) == expected
 
 
-@pytest.mark.parametrize('field_constructor', [dataclasses.field, pboot_validator.dataclasses.Field])
+@pytest.mark.parametrize('field_constructor', [dataclasses.field, validator.dataclasses.Field])
 def test_init_false_dataclass_field(field_constructor) -> None:
     """https://github.com/pydantic/pydantic/issues/13833"""
 
-    @pboot_validator.dataclasses.dataclass(config=ConfigDict(extra='forbid'))
+    @validator.dataclasses.dataclass(config=ConfigDict(extra='forbid'))
     class A:
         a: int = field_constructor(init=False, default=1)
         b: int = 0
@@ -3063,7 +3063,7 @@ def test_init_false_inheritance() -> None:
         a: int = Field(init=False, default=1)
         b: int = 0
 
-    @pboot_validator.dataclasses.dataclass(config=ConfigDict(extra='forbid'))
+    @validator.dataclasses.dataclass(config=ConfigDict(extra='forbid'))
     class B(A):
         c: int = 0
 
@@ -3077,7 +3077,7 @@ def test_init_false_inheritance() -> None:
 def test_disallow_extra_allow_and_init_false() -> None:
     with pytest.raises(PydanticUserError, match='This combination is not allowed.'):
 
-        @pboot_validator.dataclasses.dataclass(config=ConfigDict(extra='allow'))
+        @validator.dataclasses.dataclass(config=ConfigDict(extra='allow'))
         class A:
             a: int = Field(init=False, default=1)
 
@@ -3085,7 +3085,7 @@ def test_disallow_extra_allow_and_init_false() -> None:
 def test_disallow_init_false_and_init_var_true() -> None:
     with pytest.raises(PydanticUserError, match='mutually exclusive.'):
 
-        @pboot_validator.dataclasses.dataclass
+        @validator.dataclasses.dataclass
         class Foo:
             bar: str = Field(init=False, init_var=True)
 
@@ -3093,11 +3093,11 @@ def test_disallow_init_false_and_init_var_true() -> None:
 def test_annotations_valid_for_field_inheritance() -> None:
     # testing https://github.com/pydantic/pydantic/issues/8670
 
-    @pboot_validator.dataclasses.dataclass()
+    @validator.dataclasses.dataclass()
     class A:
-        a: int = pboot_validator.dataclasses.Field()
+        a: int = validator.dataclasses.Field()
 
-    @pboot_validator.dataclasses.dataclass()
+    @validator.dataclasses.dataclass()
     class B(A): ...
 
     assert B.__pydantic_fields__['a'].annotation is int
@@ -3108,13 +3108,13 @@ def test_annotations_valid_for_field_inheritance() -> None:
 def test_annotations_valid_for_field_inheritance_with_existing_field() -> None:
     # variation on testing https://github.com/pydantic/pydantic/issues/8670
 
-    @pboot_validator.dataclasses.dataclass()
+    @validator.dataclasses.dataclass()
     class A:
-        a: int = pboot_validator.dataclasses.Field()
+        a: int = validator.dataclasses.Field()
 
-    @pboot_validator.dataclasses.dataclass()
+    @validator.dataclasses.dataclass()
     class B(A):
-        b: str = pboot_validator.dataclasses.Field()
+        b: str = validator.dataclasses.Field()
 
     assert B.__pydantic_fields__['a'].annotation is int
     assert B.__pydantic_fields__['b'].annotation is str
@@ -3125,23 +3125,23 @@ def test_annotations_valid_for_field_inheritance_with_existing_field() -> None:
 
 
 def test_annotation_with_double_override() -> None:
-    @pboot_validator.dataclasses.dataclass()
+    @validator.dataclasses.dataclass()
     class A:
         a: int
         b: int
-        c: int = pboot_validator.dataclasses.Field()
-        d: int = pboot_validator.dataclasses.Field()
+        c: int = validator.dataclasses.Field()
+        d: int = validator.dataclasses.Field()
 
     # note, the order of fields is different here, as to test that the annotation
     # is correctly set on the field no matter the base's default / current class's default
-    @pboot_validator.dataclasses.dataclass()
+    @validator.dataclasses.dataclass()
     class B(A):
         a: str
         c: str
-        b: str = pboot_validator.dataclasses.Field()
-        d: str = pboot_validator.dataclasses.Field()
+        b: str = validator.dataclasses.Field()
+        d: str = validator.dataclasses.Field()
 
-    @pboot_validator.dataclasses.dataclass()
+    @validator.dataclasses.dataclass()
     class C(B): ...
 
     for class_ in [B, C]:
@@ -3154,11 +3154,11 @@ def test_annotation_with_double_override() -> None:
 def test_schema_valid_for_inner_generic() -> None:
     T = TypeVar('T')
 
-    @pboot_validator.dataclasses.dataclass()
+    @validator.dataclasses.dataclass()
     class Inner(Generic[T]):
         x: T
 
-    @pboot_validator.dataclasses.dataclass()
+    @validator.dataclasses.dataclass()
     class Outer:
         inner: Inner[int]
 
@@ -3172,11 +3172,11 @@ def test_schema_valid_for_inner_generic() -> None:
 
 
 def test_validation_works_for_cyclical_forward_refs() -> None:
-    @pboot_validator.dataclasses.dataclass()
+    @validator.dataclasses.dataclass()
     class X:
         y: Union['Y', None]
 
-    @pboot_validator.dataclasses.dataclass()
+    @validator.dataclasses.dataclass()
     class Y:
         x: X | None
 
@@ -3190,7 +3190,7 @@ def test_annotated_with_field_default_factory() -> None:
 
     field = dataclasses.field
 
-    @pboot_validator.dataclasses.dataclass()
+    @validator.dataclasses.dataclass()
     class A:
         a: Annotated[int, Field(default_factory=lambda: 1)]
         b: Annotated[int, Field(default_factory=lambda: 1)] = Field()
@@ -3200,7 +3200,7 @@ def test_annotated_with_field_default_factory() -> None:
         f: Annotated[int, Field(default_factory=lambda: 1)] = Field(default_factory=lambda: 2)
 
     # check the same tests for dataclasses.field
-    @pboot_validator.dataclasses.dataclass()
+    @validator.dataclasses.dataclass()
     class B:
         a: Annotated[int, Field(default_factory=lambda: 1)]
         b: Annotated[int, Field(default_factory=lambda: 1)] = field()
@@ -3218,7 +3218,7 @@ def test_annotated_with_field_default_factory() -> None:
 
 
 def test_simple_frozen() -> None:
-    @pboot_validator.dataclasses.dataclass(frozen=True)
+    @validator.dataclasses.dataclass(frozen=True)
     class MyDataclass:
         x: str
 
@@ -3227,7 +3227,7 @@ def test_simple_frozen() -> None:
     with pytest.raises(dataclasses.FrozenInstanceError, match="cannot assign to field 'x'"):
         inst.x = 'other'
 
-    @pboot_validator.dataclasses.dataclass(config=ConfigDict(frozen=True))
+    @validator.dataclasses.dataclass(config=ConfigDict(frozen=True))
     class MyDataclass2:
         x: str
 
@@ -3240,7 +3240,7 @@ def test_simple_frozen() -> None:
 def test_frozen_with_validate_assignment() -> None:
     """Test for https://github.com/pydantic/pydantic/issues/10041."""
 
-    @pboot_validator.dataclasses.dataclass(frozen=True, config=ConfigDict(validate_assignment=True))
+    @validator.dataclasses.dataclass(frozen=True, config=ConfigDict(validate_assignment=True))
     class MyDataclass:
         x: str
 
@@ -3249,7 +3249,7 @@ def test_frozen_with_validate_assignment() -> None:
     with pytest.raises(dataclasses.FrozenInstanceError, match="cannot assign to field 'x'"):
         inst.x = 'other'
 
-    @pboot_validator.dataclasses.dataclass(config=ConfigDict(frozen=True, validate_assignment=True))
+    @validator.dataclasses.dataclass(config=ConfigDict(frozen=True, validate_assignment=True))
     class MyDataclass2:
         x: str
 
@@ -3262,7 +3262,7 @@ def test_frozen_with_validate_assignment() -> None:
 def test_warns_on_double_frozen() -> None:
     with pytest.warns(UserWarning, match='`frozen` is set via both the `dataclass` decorator and `config`'):
 
-        @pboot_validator.dataclasses.dataclass(frozen=True, config=ConfigDict(frozen=True))
+        @validator.dataclasses.dataclass(frozen=True, config=ConfigDict(frozen=True))
         class DC:
             x: int
 
@@ -3272,7 +3272,7 @@ def test_warns_on_double_config() -> None:
         UserWarning, match='`config` is set via both the `dataclass` decorator and `__pydantic_config__`'
     ):
 
-        @pboot_validator.dataclasses.dataclass(config=ConfigDict(title='from decorator'))
+        @validator.dataclasses.dataclass(config=ConfigDict(title='from decorator'))
         class Foo:
             __pydantic_config__ = ConfigDict(title='from __pydantic_config__')
 
@@ -3293,7 +3293,7 @@ def test_config_pushdown_vanilla_dc() -> None:
 
 def test_deferred_dataclass_fields_available() -> None:
     # This aligns with deferred Pydantic models:
-    @pboot_validator.dataclasses.dataclass(config={'defer_build': True})
+    @validator.dataclasses.dataclass(config={'defer_build': True})
     class A:
         a: int
 
@@ -3306,7 +3306,7 @@ def test_dataclass_fields_rebuilt_before_schema_generation() -> None:
     def update_schema(schema: dict[str, Any]) -> None:
         schema['test'] = schema['title']
 
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class A:
         a: """Annotated[
             Forward,
@@ -3321,7 +3321,7 @@ def test_dataclass_fields_rebuilt_before_schema_generation() -> None:
 
 
 def test_dataclass_field_exclude() -> None:
-    @pboot_validator.dataclasses.dataclass
+    @validator.dataclasses.dataclass
     class Foo:
         foo: str = Field(exclude=True)
         bar: int = Field(exclude_if=lambda x: x > 1)
@@ -3340,7 +3340,7 @@ def test_dataclass_field_exclude() -> None:
 def test_dataclass_field_override_kw_only() -> None:
     """https://github.com/pydantic/pydantic/issues/12736"""
 
-    @pboot_validator.dataclasses.dataclass(kw_only=True)
+    @validator.dataclasses.dataclass(kw_only=True)
     class Foo:
         a: int = Field(kw_only=False)
 
@@ -3376,7 +3376,7 @@ def test_polymorphic_serialization(config: bool, runtime: bool, dataclass_decora
 
     polymorphism_enabled = runtime if runtime is not None else config
     # FIXME: stdlib dataclass does not serialize with polymorphism yet
-    if polymorphism_enabled and dataclass_decorator is pboot_validator.dataclasses.dataclass:
+    if polymorphism_enabled and dataclass_decorator is validator.dataclasses.dataclass:
         assert serializer.to_python(ClassB(a=123, b='test'), **kwargs) == {'a': 123, 'b': 'test'}
         assert serializer.to_json(ClassB(a=123, b='test'), **kwargs) == b'{"a":123,"b":"test"}'
     else:
@@ -3424,7 +3424,7 @@ def test_polymorphic_serialization_with_model_serializer(config: bool, runtime: 
 
     polymorphism_enabled = runtime if runtime is not None else config
     # FIXME: stdlib dataclass does not serialize with polymorphism yet
-    if polymorphism_enabled and dataclass_decorator is pboot_validator.dataclasses.dataclass:
+    if polymorphism_enabled and dataclass_decorator is validator.dataclasses.dataclass:
         assert serializer.to_python(ClassB(a=123, b='test'), **kwargs) == 'ClassB'
         assert serializer.to_json(ClassB(a=123, b='test'), **kwargs) == b'"ClassB"'
     else:

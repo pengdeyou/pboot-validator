@@ -30,7 +30,7 @@ from pydantic_core import (
 )
 from typing_extensions import Self, TypeAliasType, TypedDict, get_args  # noqa: UP035 (for `get_args`)
 
-from pboot_validator import (
+from validator import (
     AfterValidator,
     BaseModel,
     ConfigDict,
@@ -51,10 +51,10 @@ from pboot_validator import (
     root_validator,
     validator,
 )
-from pboot_validator._internal._model_construction import ModelMetaclass
-from pboot_validator._internal._typing_extra import safe_get_annotations
-from pboot_validator.fields import Field, computed_field
-from pboot_validator.functional_serializers import (
+from validator._internal._model_construction import ModelMetaclass
+from validator._internal._typing_extra import safe_get_annotations
+from validator.fields import Field, computed_field
+from validator.functional_serializers import (
     field_serializer,
     model_serializer,
 )
@@ -1842,9 +1842,9 @@ def test_exclude_none_with_extra():
 
 
 def test_str_method_inheritance():
-    import pboot_validator
+    import validator
 
-    class Foo(pboot_validator.BaseModel):
+    class Foo(validator.BaseModel):
         x: int = 3
         y: int = 4
 
@@ -1859,9 +1859,9 @@ def test_str_method_inheritance():
 
 
 def test_repr_method_inheritance():
-    import pboot_validator
+    import validator
 
-    class Foo(pboot_validator.BaseModel):
+    class Foo(validator.BaseModel):
         x: int = 3
         y: int = 4
 
@@ -2316,7 +2316,7 @@ def test_resolve_annotations_module_missing(tmp_path):
     # language=Python
     file_path.write_text(
         """
-from pboot_validator import BaseModel
+from validator import BaseModel
 class User(BaseModel):
     id: int
     name: str = 'Jane Doe'
@@ -2773,7 +2773,7 @@ def test_model_repr_before_validation():
 def test_custom_exception_handler():
     from traceback import TracebackException
 
-    from pboot_validator import BaseModel
+    from validator import BaseModel
 
     traceback_exceptions = []
 
@@ -2942,7 +2942,7 @@ def test_nested_type_statement():
     globs = {}
     exec(
         """
-from pboot_validator import BaseModel
+from validator import BaseModel
 class A(BaseModel):
     type Int = int
     a: Int
@@ -3151,7 +3151,7 @@ def test_model_fields_set_includes_extra_after_assignment():
 
     Extra fields set after initialization should be included in model_fields_set.
     """
-    from pboot_validator import BaseModel, ConfigDict
+    from validator import BaseModel, ConfigDict
 
     class Model(BaseModel):
         model_config = ConfigDict(extra='allow')

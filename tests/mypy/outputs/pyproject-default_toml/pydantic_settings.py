@@ -1,4 +1,4 @@
-from pboot_validator_settings import BaseSettings, SettingsConfigDict
+from validator_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):

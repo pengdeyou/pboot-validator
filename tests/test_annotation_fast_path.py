@@ -6,11 +6,11 @@ from typing import Any, Literal
 import pytest
 from pydantic_core import CoreSchema, SchemaSerializer, SchemaValidator, core_schema
 
-from pboot_validator import BaseModel, Field, GetCoreSchemaHandler, GetJsonSchemaHandler, TypeAdapter
-from pboot_validator._internal import _generate_schema
-from pboot_validator._internal._config import ConfigWrapper
-from pboot_validator._internal._generate_schema import GenerateSchema
-from pboot_validator.json_schema import JsonSchemaValue
+from validator import BaseModel, Field, GetCoreSchemaHandler, GetJsonSchemaHandler, TypeAdapter
+from validator._internal import _generate_schema
+from validator._internal._config import ConfigWrapper
+from validator._internal._generate_schema import GenerateSchema
+from validator.json_schema import JsonSchemaValue
 
 
 @pytest.mark.parametrize(

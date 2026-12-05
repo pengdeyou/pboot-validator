@@ -14,7 +14,7 @@ The Mypy output is merged with the source file and saved in the [`outputs/`](./o
 For instance, with the following file:
 
 ```python
-from pboot_validator import BaseModel
+from validator import BaseModel
 
 
 class Model(BaseModel):
@@ -27,7 +27,7 @@ model = Model(a=1, b=2)
 The output will look like:
 
 ```python
-from pboot_validator import BaseModel
+from validator import BaseModel
 
 
 class Model(BaseModel):

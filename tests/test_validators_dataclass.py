@@ -4,8 +4,8 @@ from typing import Any
 import pytest
 from dirty_equals import HasRepr
 
-from pboot_validator import ValidationError, field_validator, model_validator
-from pboot_validator.dataclasses import dataclass
+from validator import ValidationError, field_validator, model_validator
+from validator.dataclasses import dataclass
 
 
 def test_simple():

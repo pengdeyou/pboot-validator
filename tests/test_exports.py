@@ -7,17 +7,17 @@ from types import ModuleType
 
 import pytest 
 
-import pboot_validator 
+import validator 
 
 
 @pytest .mark .filterwarnings ('ignore::DeprecationWarning')
 def test_init_export ():
-    for name in dir (pboot_validator ):
-        getattr (pboot_validator ,name )
+    for name in dir (validator ):
+        getattr (validator ,name )
 
 
 @pytest .mark .filterwarnings ('ignore::DeprecationWarning')
-@pytest .mark .parametrize (('attr_name','value'),list (pboot_validator ._dynamic_imports .items ()))
+@pytest .mark .parametrize (('attr_name','value'),list (validator ._dynamic_imports .items ()))
 def test_public_api_dynamic_imports (attr_name ,value ):
     package ,module_name =value 
     if module_name =='__module__':
@@ -51,16 +51,16 @@ def test_public_internal ():
             for name ,attr in vars (module ).items ():
                 if not name .startswith ('_'):
                     attr_module =getattr (attr ,'__module__','')
-                    if attr_module .startswith ('pboot_validator._internal'):
+                    if attr_module .startswith ('validator._internal'):
                         public_internal_attributes .append (f'{module .__name__ }:{name } from {attr_module }')
 
-    pydantic_files =(Path (__file__ ).parent .parent /'pboot_validator').glob ('*.py')
-    experimental_files =(Path (__file__ ).parent .parent /'pboot_validator'/'experimental').glob ('*.py')
+    pydantic_files =(Path (__file__ ).parent .parent /'validator').glob ('*.py')
+    experimental_files =(Path (__file__ ).parent .parent /'validator'/'experimental').glob ('*.py')
 
     for file in pydantic_files :
-        _test_file (file ,f'pboot_validator.{file .stem }')
+        _test_file (file ,f'validator.{file .stem }')
     for file in experimental_files :
-        _test_file (file ,f'pboot_validator.experimental.{file .stem }')
+        _test_file (file ,f'validator.experimental.{file .stem }')
 
     if public_internal_attributes :
         pytest .fail ('The following should not be publicly accessible:\n  '+'\n  '.join (public_internal_attributes ))
@@ -69,7 +69,7 @@ def test_public_internal ():
         # language=Python
 IMPORTED_PYDANTIC_CODE ="""
 import sys
-import pboot_validator
+import validator
 
 modules = list(sys.modules.keys())
 
@@ -82,14 +82,14 @@ def test_import_pydantic (subprocess_run_code ):
     output =subprocess_run_code (IMPORTED_PYDANTIC_CODE )
     imported_modules =json .loads (output )
     # debug(imported_modules)
-    assert 'pboot_validator'in imported_modules 
-    assert 'pboot_validator.deprecated'not in imported_modules 
+    assert 'validator'in imported_modules 
+    assert 'validator.deprecated'not in imported_modules 
 
 
     # language=Python
 IMPORTED_BASEMODEL_CODE ="""
 import sys
-from pboot_validator import BaseModel
+from validator import BaseModel
 
 modules = list(sys.modules.keys())
 
@@ -102,20 +102,20 @@ def test_import_base_model (subprocess_run_code ):
     output =subprocess_run_code (IMPORTED_BASEMODEL_CODE )
     imported_modules =json .loads (output )
     # debug(sorted(imported_modules))
-    assert 'pboot_validator'in imported_modules 
-    assert 'pboot_validator.fields'not in imported_modules 
-    assert 'pboot_validator.types'not in imported_modules 
+    assert 'validator'in imported_modules 
+    assert 'validator.fields'not in imported_modules 
+    assert 'validator.types'not in imported_modules 
     assert 'annotated_types'not in imported_modules 
 
 
 def test_dataclass_import (subprocess_run_code ):
     @subprocess_run_code 
     def run_in_subprocess ():
-        import pboot_validator 
+        import validator 
 
-        assert pboot_validator .dataclasses .__name__ =='pboot_validator.dataclasses'
+        assert validator .dataclasses .__name__ =='validator.dataclasses'
 
-        @pboot_validator .dataclasses .dataclass 
+        @validator .dataclasses .dataclass 
         class Foo :
             a :int 
 
@@ -130,11 +130,11 @@ def test_dataclass_import (subprocess_run_code ):
 def test_dataclass_import2 (subprocess_run_code ):
     @subprocess_run_code 
     def run_in_subprocess ():
-        import pboot_validator .dataclasses 
+        import validator .dataclasses 
 
-        assert pboot_validator .dataclasses .__name__ =='pboot_validator.dataclasses'
+        assert validator .dataclasses .__name__ =='validator.dataclasses'
 
-        @pboot_validator .dataclasses .dataclass 
+        @validator .dataclasses .dataclass 
         class Foo :
             a :int 
 

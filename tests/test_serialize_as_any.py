@@ -3,7 +3,7 @@ import json
 import pytest
 from typing_extensions import TypedDict
 
-from pboot_validator import BaseModel, ConfigDict, RootModel, SecretStr, SerializeAsAny, TypeAdapter
+from validator import BaseModel, ConfigDict, RootModel, SecretStr, SerializeAsAny, TypeAdapter
 
 from .utils import dataclass_decorators
 
@@ -16,8 +16,8 @@ class UserLogin(User):
     password: SecretStr
 
 
-user = User(name='pboot_validator')
-user_login = UserLogin(name='pboot_validator', password='password')
+user = User(name='validator')
+user_login = UserLogin(name='validator', password='password')
 
 
 def test_serialize_as_any_annotation() -> None:
@@ -28,9 +28,9 @@ def test_serialize_as_any_annotation() -> None:
 
     # insert_assert(json.loads(OuterModel(as_any=user, without=user).model_dump_json()))
     assert json.loads(OuterModel(maybe_as_any=user_login, as_any=user_login, without=user_login).model_dump_json()) == {
-        'maybe_as_any': {'name': 'pboot_validator', 'password': '**********'},
-        'as_any': {'name': 'pboot_validator', 'password': '**********'},
-        'without': {'name': 'pboot_validator'},
+        'maybe_as_any': {'name': 'validator', 'password': '**********'},
+        'as_any': {'name': 'validator', 'password': '**********'},
+        'without': {'name': 'validator'},
     }
 
 
@@ -39,10 +39,10 @@ def test_serialize_as_any_runtime() -> None:
         user: User
 
     assert json.loads(OuterModel(user=user_login).model_dump_json(serialize_as_any=False)) == {
-        'user': {'name': 'pboot_validator'}
+        'user': {'name': 'validator'}
     }
     assert json.loads(OuterModel(user=user_login).model_dump_json(serialize_as_any=True)) == {
-        'user': {'name': 'pboot_validator', 'password': '**********'}
+        'user': {'name': 'validator', 'password': '**********'}
     }
 
 
@@ -58,37 +58,37 @@ def test_serialize_as_any_runtime_recursive() -> None:
         user: User
 
     user = UserLogin(
-        name='pboot_validator', password='password', friends=[UserLogin(name='pboot_validator', password='password', friends=[])]
+        name='validator', password='password', friends=[UserLogin(name='validator', password='password', friends=[])]
     )
 
     assert json.loads(OuterModel(user=user).model_dump_json(serialize_as_any=False)) == {
         'user': {
-            'name': 'pboot_validator',
-            'friends': [{'name': 'pboot_validator', 'friends': []}],
+            'name': 'validator',
+            'friends': [{'name': 'validator', 'friends': []}],
         },
     }
     assert json.loads(OuterModel(user=user).model_dump_json(serialize_as_any=True)) == {
         'user': {
-            'name': 'pboot_validator',
+            'name': 'validator',
             'password': '**********',
-            'friends': [{'name': 'pboot_validator', 'password': '**********', 'friends': []}],
+            'friends': [{'name': 'validator', 'password': '**********', 'friends': []}],
         },
     }
 
 
 def test_serialize_as_any_with_rootmodel() -> None:
     UserRoot = RootModel[User]
-    assert json.loads(UserRoot(root=user_login).model_dump_json(serialize_as_any=False)) == {'name': 'pboot_validator'}
+    assert json.loads(UserRoot(root=user_login).model_dump_json(serialize_as_any=False)) == {'name': 'validator'}
     assert json.loads(UserRoot(root=user_login).model_dump_json(serialize_as_any=True)) == {
-        'name': 'pboot_validator',
+        'name': 'validator',
         'password': '**********',
     }
 
 
 def test_serialize_as_any_type_adapter() -> None:
     ta = TypeAdapter(User)
-    assert json.loads(ta.dump_json(user_login, serialize_as_any=False)) == {'name': 'pboot_validator'}
-    assert json.loads(ta.dump_json(user_login, serialize_as_any=True)) == {'name': 'pboot_validator', 'password': '**********'}
+    assert json.loads(ta.dump_json(user_login, serialize_as_any=False)) == {'name': 'validator'}
+    assert json.loads(ta.dump_json(user_login, serialize_as_any=True)) == {'name': 'validator', 'password': '**********'}
 
 
 @pytest.mark.parametrize('dataclass_constructor', **dataclass_decorators(include_combined=False))
@@ -101,12 +101,12 @@ def test_serialize_as_any_with_dataclasses(dataclass_constructor) -> None:
     class UserLogin(User):
         password: str
 
-    user_login = UserLogin(name='pboot_validator', password='password')
+    user_login = UserLogin(name='validator', password='password')
 
     ta = TypeAdapter(User)
-    assert json.loads(ta.dump_json(user_login, serialize_as_any=False, warnings=False)) == {'name': 'pboot_validator'}
+    assert json.loads(ta.dump_json(user_login, serialize_as_any=False, warnings=False)) == {'name': 'validator'}
     assert json.loads(ta.dump_json(user_login, serialize_as_any=True, warnings=False)) == {
-        'name': 'pboot_validator',
+        'name': 'validator',
         'password': 'password',
     }
 
@@ -118,12 +118,12 @@ def test_serialize_as_any_with_typed_dict() -> None:
     class UserLogin(User):
         password: str
 
-    user_login = UserLogin(name='pboot_validator', password='password')
+    user_login = UserLogin(name='validator', password='password')
 
     ta = TypeAdapter(User)
-    assert json.loads(ta.dump_json(user_login, serialize_as_any=False, warnings=False)) == {'name': 'pboot_validator'}
+    assert json.loads(ta.dump_json(user_login, serialize_as_any=False, warnings=False)) == {'name': 'validator'}
     assert json.loads(ta.dump_json(user_login, serialize_as_any=True, warnings=False)) == {
-        'name': 'pboot_validator',
+        'name': 'validator',
         'password': 'password',
     }
 
