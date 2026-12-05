@@ -3,8 +3,8 @@ from typing import Annotated, ClassVar, ForwardRef, NamedTuple
 
 import pytest
 
-from pboot.validator import BaseModel, Field  # noqa: F401
-from pboot.validator._internal._typing_extra import (
+from pboot_web.validator import BaseModel, Field  # noqa: F401
+from pboot_web.validator._internal._typing_extra import (
     NoneType,
     get_function_type_hints,
     is_classvar_annotation,
@@ -18,7 +18,7 @@ except ImportError:
     typing_TypedDict = None
 
 try:
-    from pboot.typing import TypedDict as typing_extensions_TypedDict
+    from pboot_web.typing import TypedDict as typing_extensions_TypedDict
 except ImportError:
     typing_extensions_TypedDict = None
 
@@ -85,7 +85,7 @@ def test_parent_frame_namespace(create_module) -> None:
 
     @create_module
     def mod1() -> None:
-        from pboot.validator._internal._typing_extra import parent_frame_namespace
+        from pboot_web.validator._internal._typing_extra import parent_frame_namespace
 
         module_foo = 'global_foo'  # noqa: F841
         module_ns = parent_frame_namespace(parent_depth=1)  # noqa: F841

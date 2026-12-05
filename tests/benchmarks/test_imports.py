@@ -5,7 +5,7 @@ import pytest
 def test_import_basemodel(benchmark) -> None:
     @benchmark
     def run():
-        from pboot.validator import BaseModel
+        from pboot_web.validator import BaseModel
 
         assert BaseModel
 
@@ -14,6 +14,6 @@ def test_import_basemodel(benchmark) -> None:
 def test_import_field(benchmark) -> None:
     @benchmark
     def run():
-        from pboot.validator import Field
+        from pboot_web.validator import Field
 
         assert Field

@@ -1,6 +1,6 @@
 from typing import Annotated, Any
 
-from pboot.validator import Field, create_model
+from pboot_web.validator import Field, create_model
 
 from .shared import DeferredModel, rebuild_model
 

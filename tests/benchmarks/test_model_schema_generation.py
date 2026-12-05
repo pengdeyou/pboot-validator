@@ -11,9 +11,9 @@ from typing import (
 )
 
 import pytest
-from pboot.typing import Self, TypedDict, type_repr
+from pboot_web.typing import Self, TypedDict, type_repr
 
-from pboot.validator import (
+from pboot_web.validator import (
     AfterValidator,
     BaseModel,
     BeforeValidator,
@@ -29,7 +29,7 @@ from pboot.validator import (
     model_serializer,
     model_validator,
 )
-from pboot.validator.dataclasses import dataclass, rebuild_dataclass
+from pboot_web.validator.dataclasses import dataclass, rebuild_dataclass
 
 from .shared import DeferredModel, PydanticTypes, StdLibTypes, rebuild_model
 

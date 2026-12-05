@@ -1,8 +1,8 @@
 from typing import TypedDict
 
-from pboot.typing import assert_type
+from pboot_web.typing import assert_type
 
-from pboot.validator import ConfigDict, with_config
+from pboot_web.validator import ConfigDict, with_config
 
 
 @with_config(ConfigDict(str_to_lower=True))

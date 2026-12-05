@@ -10,10 +10,10 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-import pboot.validator as validator
-from pboot.validator import BaseModel, PositiveFloat, ValidationError
-from pboot.validator._internal._model_construction import _PydanticWeakRef
-from pboot.validator.config import ConfigDict
+import pboot_web.validator as validator
+from pboot_web.validator import BaseModel, PositiveFloat, ValidationError
+from pboot_web.validator._internal._model_construction import _PydanticWeakRef
+from pboot_web.validator.config import ConfigDict
 
 IS_PYPY = sys.implementation.name == 'pypy' and sys.version_info >= (3, 11)
 
@@ -360,7 +360,7 @@ def test_cloudpickle_model_with_defs(tmp_path) -> None:
 
         import cloudpickle
 
-        from pboot.validator import BaseModel
+        from pboot_web.validator import BaseModel
 
 
         class Foo(BaseModel):

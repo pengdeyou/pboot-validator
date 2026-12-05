@@ -4,11 +4,11 @@ from inspect import Parameter, Signature, signature
 from typing import Annotated, Any, Generic, TypeVar
 
 import pytest
-from pboot.typing.annotated_types import Gt
-from pboot.typing import get_origin  # noqa: UP035
-from pboot.typing.inspection import typing_objects
+from pboot_web.typing.annotated_types import Gt
+from pboot_web.typing import get_origin  # noqa: UP035
+from pboot_web.typing.inspection import typing_objects
 
-from pboot.validator import BaseModel, ConfigDict, Field, create_model
+from pboot_web.validator import BaseModel, ConfigDict, Field, create_model
 
 
 def _equals(a: str | Iterable[str], b: str | Iterable[str]) -> bool:

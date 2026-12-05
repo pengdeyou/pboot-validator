@@ -1,6 +1,6 @@
 from typing import Optional
 
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 
 class Foo(BaseModel):

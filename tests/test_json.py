@@ -16,7 +16,7 @@ from uuid import UUID
 import pytest
 from pydantic_core import CoreSchema, SchemaSerializer, core_schema
 
-from pboot.validator import (
+from pboot_web.validator import (
     AfterValidator,
     BaseModel,
     ConfigDict,
@@ -27,16 +27,16 @@ from pboot.validator import (
     RootModel,
     TypeAdapter,
 )
-from pboot.validator._internal._config import ConfigWrapper
-from pboot.validator._internal._generate_schema import GenerateSchema
-from pboot.validator.color import Color
-from pboot.validator.dataclasses import dataclass as pydantic_dataclass
-from pboot.validator.deprecated.json import pydantic_encoder, timedelta_isoformat
-from pboot.validator.functional_serializers import (
+from pboot_web.validator._internal._config import ConfigWrapper
+from pboot_web.validator._internal._generate_schema import GenerateSchema
+from pboot_web.validator.color import Color
+from pboot_web.validator.dataclasses import dataclass as pydantic_dataclass
+from pboot_web.validator.deprecated.json import pydantic_encoder, timedelta_isoformat
+from pboot_web.validator.functional_serializers import (
     field_serializer,
 )
-from pboot.validator.json_schema import JsonSchemaValue
-from pboot.validator.types import DirectoryPath, FilePath, SecretBytes, SecretStr, condecimal
+from pboot_web.validator.json_schema import JsonSchemaValue
+from pboot_web.validator.types import DirectoryPath, FilePath, SecretBytes, SecretStr, condecimal
 
 try:
     import email_validator
@@ -357,7 +357,7 @@ def test_recursive(create_module):
         """
 from __future__ import annotations
 from typing import Optional
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 class Model(BaseModel):
     value: int

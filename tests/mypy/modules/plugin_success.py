@@ -1,10 +1,10 @@
 from dataclasses import InitVar
 from typing import Any, ClassVar, Generic, Optional, TypeVar, Union
 
-from pboot.typing import Self
+from pboot_web.typing import Self
 
-from pboot.validator import BaseModel, ConfigDict, Field, RootModel, create_model, field_validator, model_validator, validator
-from pboot.validator.dataclasses import dataclass
+from pboot_web.validator import BaseModel, ConfigDict, Field, RootModel, create_model, field_validator, model_validator, validator
+from pboot_web.validator.dataclasses import dataclass
 
 
 class Model(BaseModel):

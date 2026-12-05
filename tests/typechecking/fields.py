@@ -1,4 +1,4 @@
-from pboot.validator import BaseModel, Field, PrivateAttr
+from pboot_web.validator import BaseModel, Field, PrivateAttr
 
 
 # private attributes should be excluded from

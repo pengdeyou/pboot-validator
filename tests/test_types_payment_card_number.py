@@ -4,8 +4,8 @@ from typing import Any
 import pytest
 from pydantic_core import PydanticCustomError
 
-from pboot.validator import BaseModel, ValidationError
-from pboot.validator.types import PaymentCardBrand, PaymentCardNumber
+from pboot_web.validator import BaseModel, ValidationError
+from pboot_web.validator.types import PaymentCardBrand, PaymentCardNumber
 
 pytestmark = pytest.mark.filterwarnings(
     'ignore:The `PaymentCardNumber` class is deprecated, use `pydantic_extra_types` instead.*:DeprecationWarning'

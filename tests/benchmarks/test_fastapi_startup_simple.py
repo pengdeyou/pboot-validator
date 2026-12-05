@@ -9,11 +9,11 @@ from typing import Annotated, Any
 from uuid import UUID
 
 import pytest
-from pboot.typing.annotated_types import Gt
+from pboot_web.typing.annotated_types import Gt
 
-from pboot.validator import AnyUrl, BaseModel, EmailStr, TypeAdapter
-from pboot.validator.functional_validators import AfterValidator
-from pboot.validator.types import StringConstraints
+from pboot_web.validator import AnyUrl, BaseModel, EmailStr, TypeAdapter
+from pboot_web.validator.functional_validators import AfterValidator
+from pboot_web.validator.types import StringConstraints
 
 try:
     import email_validator

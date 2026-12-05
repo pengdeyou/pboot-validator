@@ -5,11 +5,11 @@ from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
 import pytest
-from pboot.typing import TypedDict
+from pboot_web.typing import TypedDict
 
-import pboot.validator.dataclasses
-from pboot import validator
-from pboot.validator import BaseModel, TypeAdapter, field_validator
+import pboot_web.validator.dataclasses
+from pboot_web import validator
+from pboot_web.validator import BaseModel, TypeAdapter, field_validator
 
 from .conftest import is_free_threaded
 

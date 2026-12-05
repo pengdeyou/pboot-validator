@@ -9,7 +9,7 @@ from typing import Any, Literal
 import pytest
 from pydantic_core import CoreSchema, core_schema
 
-from pboot.validator import (
+from pboot_web.validator import (
     BaseModel,
     ConfigDict,
     Field,
@@ -23,14 +23,14 @@ from pboot.validator import (
     conlist,
     root_validator,
 )
-from pboot.validator.config import Extra
-from pboot.validator.deprecated.decorator import validate_arguments
-from pboot.validator.deprecated.json import custom_pydantic_encoder, pydantic_encoder, timedelta_isoformat
-from pboot.validator.deprecated.parse import load_file, load_str_bytes
-from pboot.validator.deprecated.tools import parse_obj_as, schema_json_of, schema_of
-from pboot.validator.functional_serializers import model_serializer
-from pboot.validator.json_schema import JsonSchemaValue
-from pboot.validator.type_adapter import TypeAdapter
+from pboot_web.validator.config import Extra
+from pboot_web.validator.deprecated.decorator import validate_arguments
+from pboot_web.validator.deprecated.json import custom_pydantic_encoder, pydantic_encoder, timedelta_isoformat
+from pboot_web.validator.deprecated.parse import load_file, load_str_bytes
+from pboot_web.validator.deprecated.tools import parse_obj_as, schema_json_of, schema_of
+from pboot_web.validator.functional_serializers import model_serializer
+from pboot_web.validator.json_schema import JsonSchemaValue
+from pboot_web.validator.type_adapter import TypeAdapter
 
 # `pytest.warns/raises()` is thread unsafe. As these tests are meant to be
 # removed in V3, we just mark all tests as thread unsafe
@@ -820,7 +820,7 @@ def test_deprecated_module(tmp_path: Path) -> None:
 
 
 def test_deprecated_color():
-    from pboot.validator.color import Color
+    from pboot_web.validator.color import Color
 
     with pytest.warns(
         PydanticDeprecatedSince20, match='The `Color` class is deprecated, use `pydantic_extra_types` instead.'
@@ -829,7 +829,7 @@ def test_deprecated_color():
 
 
 def test_deprecated_payment():
-    from pboot.validator import PaymentCardNumber
+    from pboot_web.validator import PaymentCardNumber
 
     with pytest.warns(
         PydanticDeprecatedSince20,

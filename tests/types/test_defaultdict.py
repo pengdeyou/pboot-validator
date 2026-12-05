@@ -4,9 +4,9 @@ from typing import Annotated, Any, TypeVar
 
 import pytest
 from pydantic_core import CoreSchema, core_schema
-from pboot.typing import get_args  # noqa: UP035 (for `get_args`)
+from pboot_web.typing import get_args  # noqa: UP035 (for `get_args`)
 
-from pboot.validator import (
+from pboot_web.validator import (
     Field,
     GetCoreSchemaHandler,
     PydanticSchemaGenerationError,

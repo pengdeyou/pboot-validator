@@ -1,9 +1,9 @@
 from typing import Annotated
 
 import pytest
-from pboot.typing import TypedDict
+from pboot_web.typing import TypedDict
 
-from pboot.validator import TypeAdapter, ValidationError, ValidationInfo, ValidatorFunctionWrapHandler, WrapValidator
+from pboot_web.validator import TypeAdapter, ValidationError, ValidationInfo, ValidatorFunctionWrapHandler, WrapValidator
 
 
 def test_context():

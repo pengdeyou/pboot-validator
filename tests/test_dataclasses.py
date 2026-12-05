@@ -21,12 +21,12 @@ from typing import (
 )
 
 import pytest
-from pboot.typing.annotated_types import Gt
+from pboot_web.typing.annotated_types import Gt
 from dirty_equals import HasRepr
 from pydantic_core import ArgsKwargs, SchemaValidator
 
-import pboot.validator as validator
-from pboot.validator import (
+import pboot_web.validator as validator
+from pboot_web.validator import (
     BaseModel,
     BeforeValidator,
     ConfigDict,
@@ -46,9 +46,9 @@ from pboot.validator import (
     model_validator,
     with_config,
 )
-from pboot.validator._internal._mock_val_ser import MockValSer
-from pboot.validator.dataclasses import is_pydantic_dataclass, rebuild_dataclass
-from pboot.validator.json_schema import model_json_schema
+from pboot_web.validator._internal._mock_val_ser import MockValSer
+from pboot_web.validator.dataclasses import is_pydantic_dataclass, rebuild_dataclass
+from pboot_web.validator.json_schema import model_json_schema
 
 from .utils import dataclass_decorators
 
@@ -1062,7 +1062,7 @@ def test_pickle_overridden_builtin_dataclass(create_module: Any):
         # language=Python
         """\
 import dataclasses
-import pboot.validator as validator
+import pboot_web.validator as validator
 
 
 @validator.dataclasses.dataclass(config=validator.config.ConfigDict(validate_assignment=True))
@@ -1656,7 +1656,7 @@ def test_cyclic_reference_dataclass(create_module):
     def module():
         from typing import Optional
 
-        import pboot.validator as validator
+        import pboot_web.validator as validator
 
         @validator.dataclasses.dataclass(config=validator.ConfigDict(extra='forbid'))
         class D2:
@@ -1713,7 +1713,7 @@ def test_cross_module_cyclic_reference_dataclass(create_module):
     def module():
         from typing import Optional
 
-        import pboot.validator as validator
+        import pboot_web.validator as validator
 
         @validator.dataclasses.dataclass(config=validator.ConfigDict(extra='forbid'))
         class D2:
@@ -2196,7 +2196,7 @@ def test_inheritance_replace(decorator1: Callable[[Any], Any], expected_parent: 
 @pytest.mark.parametrize(
     'default',
     [1, dataclasses.field(default=1), Field(default=1)],
-    ids=['1', 'dataclasses.field(default=1)', 'pboot.validator.Field(default=1)'],
+    ids=['1', 'dataclasses.field(default=1)', 'pboot_web.validator.Field(default=1)'],
 )
 def test_dataclasses_inheritance_default_value_is_not_deleted(
     decorator1: Callable[[Any], Any], default: Literal[1]
@@ -2394,7 +2394,7 @@ def test_recursive_dataclasses_gh_4509(create_module) -> None:
     def module():
         import dataclasses
 
-        import pboot.validator as validator
+        import pboot_web.validator as validator
 
         @dataclasses.dataclass
         class Recipe:

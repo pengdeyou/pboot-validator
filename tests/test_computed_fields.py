@@ -7,9 +7,9 @@ from typing import Annotated, Any, ClassVar, Generic, TypeVar
 
 import pytest
 from pydantic_core import ValidationError, core_schema
-from pboot.typing import TypedDict
+from pboot_web.typing import TypedDict
 
-from pboot.validator import (
+from pboot_web.validator import (
     BaseModel,
     Field,
     FieldSerializationInfo,
@@ -21,8 +21,8 @@ from pboot.validator import (
     field_serializer,
     field_validator,
 )
-from pboot.validator.alias_generators import to_camel
-from pboot.validator.errors import PydanticUserError
+from pboot_web.validator.alias_generators import to_camel
+from pboot_web.validator.errors import PydanticUserError
 
 
 def test_computed_fields_get():

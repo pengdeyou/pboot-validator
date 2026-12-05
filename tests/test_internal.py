@@ -13,16 +13,16 @@ from dirty_equals import Contains, IsPartialDict
 from pydantic_core import CoreSchema, PydanticUndefined
 from pydantic_core import core_schema as cs
 
-from pboot.validator import BaseModel, TypeAdapter
-from pboot.validator._internal._config import ConfigWrapper
-from pboot.validator._internal._core_metadata import update_core_metadata
-from pboot.validator._internal._core_utils import as_ser_schema
-from pboot.validator._internal._fields import resolve_default_value
-from pboot.validator._internal._generate_schema import GenerateSchema
-from pboot.validator._internal._repr import Representation
-from pboot.validator._internal._validators import _extract_decimal_digits_info
-from pboot.validator.config import JsonDict
-from pboot.validator.json_schema import GetJsonSchemaHandler, JsonSchemaValue, PydanticJsonSchemaWarning
+from pboot_web.validator import BaseModel, TypeAdapter
+from pboot_web.validator._internal._config import ConfigWrapper
+from pboot_web.validator._internal._core_metadata import update_core_metadata
+from pboot_web.validator._internal._core_utils import as_ser_schema
+from pboot_web.validator._internal._fields import resolve_default_value
+from pboot_web.validator._internal._generate_schema import GenerateSchema
+from pboot_web.validator._internal._repr import Representation
+from pboot_web.validator._internal._validators import _extract_decimal_digits_info
+from pboot_web.validator.config import JsonDict
+from pboot_web.validator.json_schema import GetJsonSchemaHandler, JsonSchemaValue, PydanticJsonSchemaWarning
 
 
 def init_schema_and_cleaned_schema(type_: Any) -> tuple[CoreSchema, CoreSchema]:

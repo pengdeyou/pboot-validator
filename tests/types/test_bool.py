@@ -2,7 +2,7 @@ from decimal import Decimal
 
 import pytest
 
-from pboot.validator import StrictBool, TypeAdapter, ValidationError
+from pboot_web.validator import StrictBool, TypeAdapter, ValidationError
 
 
 class BoolCastable:

@@ -27,14 +27,14 @@ from typing import (
 from uuid import UUID
 
 import pytest
-from pboot.typing.annotated_types import Interval
+from pboot_web.typing.annotated_types import Interval
 from dirty_equals import HasRepr
 from pydantic_core import CoreSchema, SchemaSerializer, SchemaValidator, core_schema, to_jsonable_python
 from pydantic_core.core_schema import ValidatorFunctionWrapHandler
-from pboot.typing import TypeAliasType, TypedDict, deprecated
+from pboot_web.typing import TypeAliasType, TypedDict, deprecated
 
-import pboot.validator as validator
-from pboot.validator import (
+import pboot_web.validator as validator
+from pboot_web.validator import (
     AfterValidator,
     AllowInfNan,
     BaseModel,
@@ -58,11 +58,11 @@ from pboot.validator import (
     field_validator,
     with_config,
 )
-from pboot.validator.color import Color
-from pboot.validator.config import ConfigDict, ExtraValues
-from pboot.validator.dataclasses import dataclass
-from pboot.validator.errors import PydanticInvalidForJsonSchema
-from pboot.validator.json_schema import (
+from pboot_web.validator.color import Color
+from pboot_web.validator.config import ConfigDict, ExtraValues
+from pboot_web.validator.dataclasses import dataclass
+from pboot_web.validator.errors import PydanticInvalidForJsonSchema
+from pboot_web.validator.json_schema import (
     DEFAULT_REF_TEMPLATE,
     Examples,
     GenerateJsonSchema,
@@ -74,7 +74,7 @@ from pboot.validator.json_schema import (
     model_json_schema,
     models_json_schema,
 )
-from pboot.validator.networks import (
+from pboot_web.validator.networks import (
     AnyUrl,
     EmailStr,
     IPvAnyAddress,
@@ -83,8 +83,8 @@ from pboot.validator.networks import (
     NameEmail,
     _CoreMultiHostUrl,
 )
-from pboot.validator.type_adapter import TypeAdapter
-from pboot.validator.types import (
+from pboot_web.validator.type_adapter import TypeAdapter
+from pboot_web.validator.types import (
     UUID1,
     UUID3,
     UUID4,
@@ -3396,7 +3396,7 @@ def test_multiple_models_with_same_input_output(create_module):
     module = create_module(
         # language=Python
         """
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 
 class ModelOne(BaseModel):
@@ -3460,7 +3460,7 @@ def test_multiple_models_with_same_name_different_input_output(create_module):
         """
 from decimal import Decimal
 
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 
 class ModelOne(BaseModel):
@@ -3529,7 +3529,7 @@ def test_multiple_enums_with_same_name(create_module):
         """
 from enum import Enum
 
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 
 class MyEnum(str, Enum):
@@ -3548,7 +3548,7 @@ class MyModel(BaseModel):
         """
 from enum import Enum
 
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 
 class MyEnum(str, Enum):
@@ -6337,7 +6337,7 @@ def test_field_json_schema_metadata(annotation: type[Any], expected: JsonSchemaV
 
 
 def test_multiple_models_with_same_qualname():
-    from pboot.validator import create_model
+    from pboot_web.validator import create_model
 
     model_a1 = create_model(
         'A',
@@ -6545,7 +6545,7 @@ def test_model_rebuild_happens_even_with_parent_classes(create_module):
         # language=Python
         """
 from __future__ import annotations
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 class MyBaseModel(BaseModel):
     pass
@@ -6699,7 +6699,7 @@ def test_module_with_colon_in_name(create_module):
     module = create_module(
         # language=Python
         """
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 class Foo(BaseModel):
     x: int
@@ -6759,7 +6759,7 @@ def test_recursive_json_schema_build() -> None:
 def test_json_schema_annotated_with_field() -> None:
     """Ensure field specified with Annotated in create_model call is still marked as required."""
 
-    from pboot.validator import create_model
+    from pboot_web.validator import create_model
 
     Model = create_model(
         'test_model',
@@ -6779,7 +6779,7 @@ def test_json_schema_annotated_with_field() -> None:
 def test_required_fields_in_annotated_with_create_model() -> None:
     """Ensure multiple field specified with Annotated in create_model call is still marked as required."""
 
-    from pboot.validator import create_model
+    from pboot_web.validator import create_model
 
     Model = create_model(
         'test_model',

@@ -11,20 +11,20 @@ from typing import TYPE_CHECKING
 import pytest
 from _pytest.mark import Mark, MarkDecorator
 from _pytest.mark.structures import ParameterSet
-from pboot.typing import TypeAlias
+from pboot_web.typing import TypeAlias
 
 # Pyright doesn't like try/expect blocks for imports:
 if TYPE_CHECKING:
     from mypy import api as mypy_api
     from mypy.version import __version__ as mypy_version
 
-    from pboot.validator.version import parse_mypy_version
+    from pboot_web.validator.version import parse_mypy_version
 else:
     try:
         from mypy import api as mypy_api
         from mypy.version import __version__ as mypy_version
 
-        from pboot.validator.version import parse_mypy_version
+        from pboot_web.validator.version import parse_mypy_version
 
     except ImportError:
         mypy_api = None

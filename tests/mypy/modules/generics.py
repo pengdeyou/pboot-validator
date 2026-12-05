@@ -1,8 +1,8 @@
 from typing import Any, Generic, Optional, TypeVar
 
-from pboot.typing import assert_type
+from pboot_web.typing import assert_type
 
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 Tbody = TypeVar('Tbody')
 

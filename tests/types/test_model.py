@@ -4,7 +4,7 @@ from typing import Annotated, Any
 import pytest
 from dirty_equals import AnyThing
 
-from pboot.validator import (
+from pboot_web.validator import (
     AliasChoices,
     AliasPath,
     BaseModel,

@@ -1,9 +1,9 @@
 from typing import Annotated, Union
 
 from pydantic_core import MISSING
-from pboot.typing import assert_type
+from pboot_web.typing import assert_type
 
-from pboot.validator import TypeAdapter
+from pboot_web.validator import TypeAdapter
 
 ta1 = TypeAdapter(int)
 assert_type(ta1, TypeAdapter[int])

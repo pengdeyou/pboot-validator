@@ -2,8 +2,8 @@ from datetime import datetime
 
 import pytest
 
-from pboot.validator import BaseModel
-from pboot.validator.color import Color
+from pboot_web.validator import BaseModel
+from pboot_web.validator.color import Color
 
 
 @pytest.fixture(scope='session', name='User')

@@ -1,8 +1,12 @@
+## 3.0.0
+
+- Import package renamed to ``pboot_web.validator``; the Rust core follows as ``pboot_web.validator._core`` (``pboot-validator-core`` 3.0.0).
+
 # Changelog
 
 ## 2.3.1 (2026-12-05)
 
--   ``pboot.validator.VERSION`` still said 2.2.0 after the 2.3.0 release; it is
+-   ``pboot_web.validator.VERSION`` still said 2.2.0 after the 2.3.0 release; it is
     the value ``version_info`` and the version report read, so it now follows
     the distribution version again.
 
@@ -11,8 +15,8 @@
 
 -   ``pydantic-core`` is no longer a dependency. The Rust core is now
     ``pboot-validator-core`` (fork of pydantic-core 2.50.5), and it is imported
-    as ``pboot.validator.core`` (the compiled module lives at
-    ``pboot.validator._core``). ``pydantic_core`` is no longer installed by
+    as ``pboot_web.validator.core`` (the compiled module lives at
+    ``pboot_web.validator._core``). ``pydantic_core`` is no longer installed by
     this package at all; import sites, the lazy ``__getattr__`` table, the
     doc links and the version check all moved to the new path. ``__path__`` is
     extended with ``pkgutil`` so a source checkout and an installed core can
@@ -21,9 +25,9 @@
 ## 2.2.0 (2026-12-05)
 
 -   ``annotated_types`` is no longer a dependency. It is vendored in
-    ``pboot-typing`` as ``pboot.typing.annotated_types`` (0.8.0, copied
+    ``pboot-typing`` as ``pboot_web.typing.annotated_types`` (0.8.0, copied
     verbatim) and the twelve names the validator used now come from there.
-    Together with ``pboot.typing`` and ``pboot.typing.inspection``, the
+    Together with ``pboot_web.typing`` and ``pboot_web.typing.inspection``, the
     validator's only remaining dependency is ``pydantic-core``.
 
 ## 2.1.0 (2026-12-05)
@@ -31,7 +35,7 @@
 -   ``typing_extensions`` and ``typing_inspection`` are no longer
     dependencies. Both now come from ``pboot-typing``, which vendors
     typing_extensions 4.16.0 and typing_inspection 0.4.5 and exposes them as
-    ``pboot.typing`` and ``pboot.typing.inspection``. The import sites changed
+    ``pboot_web.typing`` and ``pboot_web.typing.inspection``. The import sites changed
     their source module and nothing else, so behaviour is unchanged —
     ``typing_objects`` still discriminates ``typing`` from the backport, and
     ``repr()`` of the backported constructs still prints
@@ -39,13 +43,13 @@
 -   ``version_info()`` now reports ``pboot-typing`` among the related
     distributions instead of ``typing_extensions``.
 -   The source-checkout shim ``src/pboot/__init__.py`` extends ``__path__``, so
-    ``pboot.typing`` resolves next to an installed ``pboot``.
+    ``pboot_web.typing`` resolves next to an installed ``pboot-web``.
 
 ## 2.0.0 (2026-12-05)
 
--   Import package moved from ``validator`` to ``pboot.validator``, so the
+-   Import package moved from ``validator`` to ``pboot_web.validator``, so the
     distribution, the import and the framework it belongs to now share one
-    name space: ``from pboot.validator import BaseModel``. This is a breaking
+    name space: ``from pboot_web.validator import BaseModel``. This is a breaking
     change for application code — ``from validator import BaseModel`` stops
     working — and it is the reason for the major bump.
 
@@ -55,8 +59,8 @@
     ``version.py`` looks up the ``pboot-validator`` distribution. Those are
     names inside the package, not module paths.
 
--   The wheel ships ``pboot/validator/**`` only. ``pboot/__init__.py`` belongs
-    to the ``pboot`` distribution, so this package is a component of pboot
+-   The wheel ships ``pboot-web/validator/**`` only. ``pboot-web/__init__.py`` belongs
+    to the ``pboot-web`` distribution, so this package is a component of pboot-web
     rather than a standalone library.
 
 -   Upstream's suite still passes unchanged: 10,858 passed, 121 skipped,

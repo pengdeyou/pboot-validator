@@ -1,4 +1,4 @@
-from pboot.validator import BaseModel, computed_field, field_validator
+from pboot_web.validator import BaseModel, computed_field, field_validator
 
 
 def test_validators_build(benchmark) -> None:

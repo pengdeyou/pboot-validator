@@ -7,12 +7,12 @@ import typing
 from typing import Annotated, Any, Generic, Optional, TypeVar
 
 import pytest
-import pboot.typing as typing_extensions
-from pboot.typing.annotated_types import Lt
+import pboot_web.typing as typing_extensions
+from pboot_web.typing.annotated_types import Lt
 from pydantic_core import core_schema
-from pboot.typing import Never, NotRequired, ReadOnly, Required, TypedDict
+from pboot_web.typing import Never, NotRequired, ReadOnly, Required, TypedDict
 
-from pboot.validator import (
+from pboot_web.validator import (
     BaseModel,
     ConfigDict,
     Field,
@@ -22,12 +22,12 @@ from pboot.validator import (
     ValidationError,
     with_config,
 )
-from pboot.validator._internal._decorators import get_attribute_from_bases
-from pboot.validator.functional_serializers import field_serializer, model_serializer
-from pboot.validator.functional_validators import field_validator, model_validator
-from pboot.validator.json_schema import GenerateJsonSchema
-from pboot.validator.type_adapter import TypeAdapter
-from pboot.validator.warnings import TypedDictExtraConfigWarning
+from pboot_web.validator._internal._decorators import get_attribute_from_bases
+from pboot_web.validator.functional_serializers import field_serializer, model_serializer
+from pboot_web.validator.functional_validators import field_validator, model_validator
+from pboot_web.validator.json_schema import GenerateJsonSchema
+from pboot_web.validator.type_adapter import TypeAdapter
+from pboot_web.validator.warnings import TypedDictExtraConfigWarning
 
 from .conftest import Err
 
@@ -575,9 +575,9 @@ def test_recursive_generic_typeddict_in_module(create_module):
     def module():
         from typing import Generic, Optional, TypeVar
 
-        from pboot.typing import TypedDict
+        from pboot_web.typing import TypedDict
 
-        from pboot.validator import BaseModel
+        from pboot_web.validator import BaseModel
 
         T = TypeVar('T')
 

@@ -5,10 +5,10 @@ from typing import Final
 
 import pytest
 from pydantic_core import PydanticCustomError
-from pboot.typing import NotRequired, Required
+from pboot_web.typing import NotRequired, Required
 
-from pboot.validator import BaseModel, PydanticForbiddenQualifier, PydanticUserError, ValidationError, field_validator
-from pboot.validator.version import version_short
+from pboot_web.validator import BaseModel, PydanticForbiddenQualifier, PydanticUserError, ValidationError, field_validator
+from pboot_web.validator.version import version_short
 
 
 def test_user_error_url():

@@ -11,9 +11,9 @@ from typing import Annotated, Any, ClassVar, Generic, Literal, TypeVar, Union
 import pytest
 from dirty_equals import HasRepr, IsStr
 from pydantic_core import SchemaValidator, core_schema
-from pboot.typing import TypeAliasType, TypedDict
+from pboot_web.typing import TypeAliasType, TypedDict
 
-from pboot.validator import (
+from pboot_web.validator import (
     AfterValidator,
     BaseModel,
     ConfigDict,
@@ -27,15 +27,15 @@ from pboot.validator import (
     field_serializer,
     field_validator,
 )
-from pboot.validator._internal._config import ConfigWrapper
-from pboot.validator._internal._discriminated_union import apply_discriminator
-from pboot.validator._internal._generate_schema import GenerateSchema
-from pboot.validator.dataclasses import dataclass as pydantic_dataclass
-from pboot.validator.errors import PydanticUserError
-from pboot.validator.fields import FieldInfo
-from pboot.validator.functional_validators import model_validator
-from pboot.validator.json_schema import GenerateJsonSchema
-from pboot.validator.types import Tag
+from pboot_web.validator._internal._config import ConfigWrapper
+from pboot_web.validator._internal._discriminated_union import apply_discriminator
+from pboot_web.validator._internal._generate_schema import GenerateSchema
+from pboot_web.validator.dataclasses import dataclass as pydantic_dataclass
+from pboot_web.validator.errors import PydanticUserError
+from pboot_web.validator.fields import FieldInfo
+from pboot_web.validator.functional_validators import model_validator
+from pboot_web.validator.json_schema import GenerateJsonSchema
+from pboot_web.validator.types import Tag
 
 
 def test_discriminated_union_type_invalid_single_variant():

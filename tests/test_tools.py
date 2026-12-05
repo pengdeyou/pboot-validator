@@ -2,9 +2,9 @@ from collections.abc import Mapping
 
 import pytest
 
-from pboot.validator import BaseModel, PydanticDeprecatedSince20, ValidationError
-from pboot.validator.dataclasses import dataclass
-from pboot.validator.deprecated.tools import parse_obj_as, schema_json_of, schema_of
+from pboot_web.validator import BaseModel, PydanticDeprecatedSince20, ValidationError
+from pboot_web.validator.dataclasses import dataclass
+from pboot_web.validator.deprecated.tools import parse_obj_as, schema_json_of, schema_of
 
 pytestmark = pytest.mark.filterwarnings('ignore::DeprecationWarning')
 

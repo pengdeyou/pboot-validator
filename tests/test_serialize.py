@@ -19,9 +19,9 @@ from pydantic_core import (
     core_schema,
     to_jsonable_python,
 )
-from pboot.typing import TypedDict
+from pboot_web.typing import TypedDict
 
-from pboot.validator import (
+from pboot_web.validator import (
     BaseModel,
     Field,
     FieldSerializationInfo,
@@ -34,8 +34,8 @@ from pboot.validator import (
     field_serializer,
     model_serializer,
 )
-from pboot.validator.config import ConfigDict
-from pboot.validator.functional_serializers import PlainSerializer, WrapSerializer
+from pboot_web.validator.config import ConfigDict
+from pboot_web.validator.functional_serializers import PlainSerializer, WrapSerializer
 
 
 def test_serialize_extra_allow() -> None:

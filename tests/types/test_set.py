@@ -1,10 +1,10 @@
 import typing
 from typing import Annotated
 
-import pboot.typing.annotated_types as annotated_types
+import pboot_web.typing.annotated_types as annotated_types
 import pytest
 
-from pboot.validator import BaseModel, Field, TypeAdapter, ValidationError
+from pboot_web.validator import BaseModel, Field, TypeAdapter, ValidationError
 
 
 @pytest.mark.parametrize(

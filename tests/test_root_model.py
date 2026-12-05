@@ -10,7 +10,7 @@ import pytest
 from pydantic_core import CoreSchema
 from pydantic_core.core_schema import SerializerFunctionWrapHandler
 
-from pboot.validator import (
+from pboot_web.validator import (
     Base64Str,
     BaseModel,
     ConfigDict,
@@ -562,7 +562,7 @@ def test_root_and_data_error():
 def test_pickle_root_model(create_module):
     @create_module
     def module():
-        from pboot.validator import RootModel
+        from pboot_web.validator import RootModel
 
         class MyRootModel(RootModel[str]):
             pass
@@ -609,7 +609,7 @@ def test_help(create_module):
         """
 import pydoc
 
-from pboot.validator import RootModel
+from pboot_web.validator import RootModel
 
 
 help_result_string = pydoc.render_doc(RootModel)
@@ -741,10 +741,10 @@ def test_model_with_both_docstring_and_field_description() -> None:
 
 def test_type_checking_model_dump_signature_in_sync_with_base_model() -> None:
 
-    import pboot.validator.root_model
-    from pboot import validator
+    import pboot_web.validator.root_model
+    from pboot_web import validator
 
-    spec = importlib.util.spec_from_file_location('pboot.validator._root_model_type_checking', validator.root_model.__file__)
+    spec = importlib.util.spec_from_file_location('pboot_web.validator._root_model_type_checking', validator.root_model.__file__)
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
 

@@ -1,4 +1,4 @@
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 
 class Sub(BaseModel):

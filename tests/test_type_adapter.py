@@ -5,15 +5,15 @@ from typing import Annotated, Any, ForwardRef, Generic, NamedTuple, TypeAlias, T
 
 import pytest
 from pydantic_core import ValidationError
-from pboot.typing import TypedDict
+from pboot_web.typing import TypedDict
 
-from pboot.validator import BaseModel, Field, TypeAdapter, ValidationInfo, create_model, field_validator
-from pboot.validator._internal import _mock_val_ser
-from pboot.validator._internal._typing_extra import annotated_type
-from pboot.validator.config import ConfigDict
-from pboot.validator.dataclasses import dataclass as pydantic_dataclass
-from pboot.validator.errors import PydanticUndefinedAnnotation, PydanticUserError
-from pboot.validator.type_adapter import _type_has_config
+from pboot_web.validator import BaseModel, Field, TypeAdapter, ValidationInfo, create_model, field_validator
+from pboot_web.validator._internal import _mock_val_ser
+from pboot_web.validator._internal._typing_extra import annotated_type
+from pboot_web.validator.config import ConfigDict
+from pboot_web.validator.dataclasses import dataclass as pydantic_dataclass
+from pboot_web.validator.errors import PydanticUndefinedAnnotation, PydanticUserError
+from pboot_web.validator.type_adapter import _type_has_config
 
 ItemType = TypeVar('ItemType')
 
@@ -685,7 +685,7 @@ def test_correct_frame_used_parametrized(create_module) -> None:
 
     @create_module
     def module_1() -> None:
-        from pboot.validator import TypeAdapter
+        from pboot_web.validator import TypeAdapter
 
         Any = int  # noqa: F841
 

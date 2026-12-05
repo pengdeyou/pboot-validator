@@ -2,7 +2,7 @@ from typing import Literal, Optional
 
 import pytest
 
-from pboot.validator import BaseModel, Json, TypeAdapter, ValidationError
+from pboot_web.validator import BaseModel, Json, TypeAdapter, ValidationError
 
 
 def test_optional():

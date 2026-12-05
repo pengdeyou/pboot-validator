@@ -1,4 +1,4 @@
-from pboot.validator import BaseModel, Field
+from pboot_web.validator import BaseModel, Field
 
 
 class Model(BaseModel):

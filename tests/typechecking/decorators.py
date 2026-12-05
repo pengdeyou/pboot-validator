@@ -6,9 +6,9 @@ from functools import partial, partialmethod
 from typing import Any
 
 from pydantic_core.core_schema import ValidatorFunctionWrapHandler
-from pboot.typing import Self, assert_type
+from pboot_web.typing import Self, assert_type
 
-from pboot.validator import (
+from pboot_web.validator import (
     BaseModel,
     FieldSerializationInfo,
     SerializationInfo,
@@ -19,7 +19,7 @@ from pboot.validator import (
     model_serializer,
     model_validator,
 )
-from pboot.validator.functional_validators import ModelWrapValidatorHandler
+from pboot_web.validator.functional_validators import ModelWrapValidatorHandler
 
 
 def validate_before_func(value: Any) -> Any: ...

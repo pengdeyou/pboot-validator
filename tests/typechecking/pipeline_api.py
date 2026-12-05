@@ -2,8 +2,8 @@ import datetime
 from pathlib import Path
 from typing import Annotated
 
-from pboot.validator import FilePath, NewPath
-from pboot.validator.experimental.pipeline import validate_as
+from pboot_web.validator import FilePath, NewPath
+from pboot_web.validator.experimental.pipeline import validate_as
 
 # TODO: since Pyright 1.1.384, support for PEP 746 was disabled.
 # `a1` and `a2` should have a `pyright: ignore[reportInvalidTypeArguments]` comment.

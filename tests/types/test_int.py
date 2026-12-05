@@ -2,11 +2,11 @@ import json
 from decimal import Decimal
 from typing import Annotated
 
-import pboot.typing.annotated_types as annotated_types
+import pboot_web.typing.annotated_types as annotated_types
 import pytest
 from pydantic_core import SchemaError
 
-from pboot.validator import (
+from pboot_web.validator import (
     BaseModel,
     NegativeInt,
     NonNegativeInt,

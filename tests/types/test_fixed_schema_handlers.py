@@ -11,7 +11,7 @@ from uuid import UUID
 import pytest
 from pydantic_core import MISSING, MultiHostUrl, Url
 
-from pboot.validator import TypeAdapter
+from pboot_web.validator import TypeAdapter
 
 
 @pytest.mark.parametrize(

@@ -28,9 +28,9 @@ from pydantic_core import (
     PydanticUndefined,
     core_schema,
 )
-from pboot.typing import Self, TypeAliasType, TypedDict, get_args  # noqa: UP035 (for `get_args`)
+from pboot_web.typing import Self, TypeAliasType, TypedDict, get_args  # noqa: UP035 (for `get_args`)
 
-from pboot.validator import (
+from pboot_web.validator import (
     AfterValidator,
     BaseModel,
     ConfigDict,
@@ -51,10 +51,10 @@ from pboot.validator import (
     root_validator,
     validator,
 )
-from pboot.validator._internal._model_construction import ModelMetaclass
-from pboot.validator._internal._typing_extra import safe_get_annotations
-from pboot.validator.fields import Field, computed_field
-from pboot.validator.functional_serializers import (
+from pboot_web.validator._internal._model_construction import ModelMetaclass
+from pboot_web.validator._internal._typing_extra import safe_get_annotations
+from pboot_web.validator.fields import Field, computed_field
+from pboot_web.validator.functional_serializers import (
     field_serializer,
     model_serializer,
 )
@@ -1842,7 +1842,7 @@ def test_exclude_none_with_extra():
 
 
 def test_str_method_inheritance():
-    import pboot.validator as validator
+    import pboot_web.validator as validator
 
     class Foo(validator.BaseModel):
         x: int = 3
@@ -1859,7 +1859,7 @@ def test_str_method_inheritance():
 
 
 def test_repr_method_inheritance():
-    import pboot.validator as validator
+    import pboot_web.validator as validator
 
     class Foo(validator.BaseModel):
         x: int = 3
@@ -2316,7 +2316,7 @@ def test_resolve_annotations_module_missing(tmp_path):
     # language=Python
     file_path.write_text(
         """
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 class User(BaseModel):
     id: int
     name: str = 'Jane Doe'
@@ -2773,7 +2773,7 @@ def test_model_repr_before_validation():
 def test_custom_exception_handler():
     from traceback import TracebackException
 
-    from pboot.validator import BaseModel
+    from pboot_web.validator import BaseModel
 
     traceback_exceptions = []
 
@@ -2942,7 +2942,7 @@ def test_nested_type_statement():
     globs = {}
     exec(
         """
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 class A(BaseModel):
     type Int = int
     a: Int
@@ -3151,7 +3151,7 @@ def test_model_fields_set_includes_extra_after_assignment():
 
     Extra fields set after initialization should be included in model_fields_set.
     """
-    from pboot.validator import BaseModel, ConfigDict
+    from pboot_web.validator import BaseModel, ConfigDict
 
     class Model(BaseModel):
         model_config = ConfigDict(extra='allow')

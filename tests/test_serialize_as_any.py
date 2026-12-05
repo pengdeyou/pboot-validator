@@ -1,9 +1,9 @@
 import json
 
 import pytest
-from pboot.typing import TypedDict
+from pboot_web.typing import TypedDict
 
-from pboot.validator import BaseModel, ConfigDict, RootModel, SecretStr, SerializeAsAny, TypeAdapter
+from pboot_web.validator import BaseModel, ConfigDict, RootModel, SecretStr, SerializeAsAny, TypeAdapter
 
 from .utils import dataclass_decorators
 

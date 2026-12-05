@@ -5,7 +5,7 @@ import pytest
 from dirty_equals import IsStr
 from pydantic_core import CoreSchema, core_schema
 
-from pboot.validator import (
+from pboot_web.validator import (
     BaseModel,
     ConfigDict,
     Field,

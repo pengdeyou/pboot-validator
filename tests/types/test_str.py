@@ -4,10 +4,10 @@ from enum import Enum
 from numbers import Number
 from typing import Annotated
 
-import pboot.typing.annotated_types as annotated_types
+import pboot_web.typing.annotated_types as annotated_types
 import pytest
 
-from pboot.validator import (
+from pboot_web.validator import (
     AfterValidator,
     BaseModel,
     ConfigDict,
@@ -17,7 +17,7 @@ from pboot.validator import (
     TypeAdapter,
     ValidationError,
 )
-from pboot.validator.dataclasses import dataclass as pydantic_dataclass
+from pboot_web.validator.dataclasses import dataclass as pydantic_dataclass
 
 
 @pytest.mark.parametrize(

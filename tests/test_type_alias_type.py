@@ -4,11 +4,11 @@ from dataclasses import dataclass
 from typing import Annotated, Generic, Literal, TypeVar, Union
 
 import pytest
-import pboot.typing as typing_extensions
-from pboot.typing.annotated_types import MaxLen
-from pboot.typing import TypeAliasType
+import pboot_web.typing as typing_extensions
+from pboot_web.typing.annotated_types import MaxLen
+from pboot_web.typing import TypeAliasType
 
-from pboot.validator import BaseModel, PlainSerializer, PydanticUserError, TypeAdapter, ValidationError, WithJsonSchema
+from pboot_web.validator import BaseModel, PlainSerializer, PydanticUserError, TypeAdapter, ValidationError, WithJsonSchema
 
 T = TypeVar('T')
 

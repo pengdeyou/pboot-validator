@@ -1,4 +1,4 @@
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 
 def test_match_kwargs():

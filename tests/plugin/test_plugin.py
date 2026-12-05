@@ -6,7 +6,7 @@ pytestmark = pytest.mark.skipif(not os.getenv('TEST_PLUGIN'), reason='Test only 
 
 
 def test_plugin_usage():
-    from pboot.validator import BaseModel
+    from pboot_web.validator import BaseModel
 
     class MyModel(BaseModel):
         x: int

@@ -10,9 +10,9 @@ from typing import Annotated, Any, Generic, Literal, TypeVar
 
 import pytest
 from pydantic_core import ArgsKwargs
-from pboot.typing import Required, TypedDict, Unpack
+from pboot_web.typing import Required, TypedDict, Unpack
 
-from pboot.validator import (
+from pboot_web.validator import (
     AfterValidator,
     AliasChoices,
     BaseModel,
@@ -443,7 +443,7 @@ def test_positional_only(create_module):
     module = create_module(
         # language=Python
         """
-from pboot.validator import validate_call
+from pboot_web.validator import validate_call
 
 @validate_call
 def foo(a, b, /, c=None):
@@ -962,7 +962,7 @@ def test_validate_all_positional(create_module):
         """
 from datetime import datetime
 
-from pboot.validator import Field, validate_call
+from pboot_web.validator import Field, validate_call
 
 @validate_call(config=dict(validate_default=True))
 def foo(dt: datetime = Field(default_factory=lambda: 946684800), /):
@@ -998,7 +998,7 @@ def test_positional_and_keyword_with_same_name(create_module):
     module = create_module(
         # language=Python
         """
-from pboot.validator import validate_call
+from pboot_web.validator import validate_call
 
 @validate_call
 def f(a: int, /, **kwargs):
@@ -1140,7 +1140,7 @@ def test_eval_namespace_basic(create_module):
         """
 from __future__ import annotations
 from typing import TypeVar
-from pboot.validator import validate_call
+from pboot_web.validator import validate_call
 
 T = TypeVar('T', bound=int)
 
@@ -1185,7 +1185,7 @@ def test_validate_call_with_pep_695_syntax(create_module) -> None:
     module = create_module(
         """
 from typing import Iterable
-from pboot.validator import validate_call
+from pboot_web.validator import validate_call
 
 @validate_call
 def find_max_no_validate_return[T](args: 'Iterable[T]') -> T:
@@ -1215,7 +1215,7 @@ def test_pep695_with_class(create_module):
         module = create_module(
             f"""
 {import_annotations}
-from pboot.validator import validate_call
+from pboot_web.validator import validate_call
 
 class A[T]:
     @validate_call(validate_return=True)
@@ -1239,7 +1239,7 @@ def test_pep695_with_nested_scopes(create_module):
     module = create_module(
         """
 from __future__ import annotations
-from pboot.validator import validate_call
+from pboot_web.validator import validate_call
 
 class A[T]:
     def g(self):
@@ -1263,7 +1263,7 @@ class A[T]:
         create_module(
             """
 from __future__ import annotations
-from pboot.validator import validate_call
+from pboot_web.validator import validate_call
 
 class A[T]:
     class B:

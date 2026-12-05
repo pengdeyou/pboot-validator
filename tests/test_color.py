@@ -3,8 +3,8 @@ from datetime import datetime
 import pytest
 from pydantic_core import PydanticCustomError
 
-from pboot.validator import BaseModel, ValidationError
-from pboot.validator.color import Color
+from pboot_web.validator import BaseModel, ValidationError
+from pboot_web.validator.color import Color
 
 pytestmark = pytest.mark.filterwarnings(
     'ignore:The `Color` class is deprecated, use `pydantic_extra_types` instead.*:DeprecationWarning'

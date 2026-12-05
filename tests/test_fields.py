@@ -2,13 +2,13 @@ import copy
 from typing import Annotated, Any, Final, Generic, TypeVar
 
 import pytest
-from pboot.typing.annotated_types import Gt
+from pboot_web.typing.annotated_types import Gt
 from pydantic_core import PydanticUndefined
-from pboot.typing import TypeAliasType
+from pboot_web.typing import TypeAliasType
 
-import pboot.validator.dataclasses
-from pboot import validator
-from pboot.validator import (
+import pboot_web.validator.dataclasses
+from pboot_web import validator
+from pboot_web.validator import (
     AfterValidator,
     BaseModel,
     ConfigDict,
@@ -22,8 +22,8 @@ from pboot.validator import (
     create_model,
     validate_call,
 )
-from pboot.validator.fields import FieldInfo, ModelPrivateAttr
-from pboot.validator.warnings import UnsupportedFieldAttributeWarning
+from pboot_web.validator.fields import FieldInfo, ModelPrivateAttr
+from pboot_web.validator.warnings import UnsupportedFieldAttributeWarning
 
 
 def test_field_info_annotation_keyword_argument():

@@ -1,8 +1,8 @@
 from typing import Any
 
-from pboot.typing import Self
+from pboot_web.typing import Self
 
-from pboot.validator import BaseModel, create_model
+from pboot_web.validator import BaseModel, create_model
 
 
 class Model(BaseModel):

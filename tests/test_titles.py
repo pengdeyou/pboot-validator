@@ -3,13 +3,13 @@ import typing
 from typing import Any
 
 import pytest
-import pboot.typing as typing_extensions
+import pboot_web.typing as typing_extensions
 from _pytest.mark.structures import ParameterSet
 
-import pboot.validator as validator
-from pboot.validator import BaseModel, ConfigDict, Field, TypeAdapter, computed_field
-from pboot.validator.fields import FieldInfo
-from pboot.validator.json_schema import model_json_schema
+import pboot_web.validator as validator
+from pboot_web.validator import BaseModel, ConfigDict, Field, TypeAdapter, computed_field
+from pboot_web.validator.fields import FieldInfo
+from pboot_web.validator.json_schema import model_json_schema
 
 from .test_types_typeddict import fixture_typed_dict, fixture_typed_dict_all  # noqa
 

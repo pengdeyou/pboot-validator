@@ -5,10 +5,10 @@ import typing
 from typing import Generic, TypeVar
 
 import pytest
-import pboot.typing as typing_extensions
-from pboot.typing import NamedTuple, TypedDict, TypeForm
+import pboot_web.typing as typing_extensions
+from pboot_web.typing import NamedTuple, TypedDict, TypeForm
 
-from pboot.validator import BaseModel, Field, PydanticUserError, TypeAdapter, ValidationError, computed_field, validate_call
+from pboot_web.validator import BaseModel, Field, PydanticUserError, TypeAdapter, ValidationError, computed_field, validate_call
 
 from .utils import dataclass_decorators
 

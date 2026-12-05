@@ -19,9 +19,9 @@ from unittest.mock import MagicMock
 import pytest
 from dirty_equals import HasRepr, IsInstance
 from pydantic_core import core_schema
-from pboot.typing import TypeAliasType, TypedDict
+from pboot_web.typing import TypeAliasType, TypedDict
 
-from pboot.validator import (
+from pboot_web.validator import (
     BaseModel,
     ConfigDict,
     Field,
@@ -40,9 +40,9 @@ from pboot.validator import (
     validate_call,
     validator,
 )
-from pboot.validator.dataclasses import dataclass as pydantic_dataclass
-from pboot.validator.functional_validators import AfterValidator, BeforeValidator, PlainValidator, WrapValidator
-from pboot.validator.version import version_short
+from pboot_web.validator.dataclasses import dataclass as pydantic_dataclass
+from pboot_web.validator.functional_validators import AfterValidator, BeforeValidator, PlainValidator, WrapValidator
+from pboot_web.validator.version import version_short
 
 V1_VALIDATOR_DEPRECATION_MATCH = r'Pydantic V1 style `@validator` validators are deprecated'
 
@@ -2585,7 +2585,7 @@ def test_validator_allow_reuse_different_field_4():
 
 
 @pytest.mark.filterwarnings(
-    'ignore:Pydantic V1 style `@root_validator` validators are deprecated.*:pboot.validator.warnings.PydanticDeprecatedSince20'
+    'ignore:Pydantic V1 style `@root_validator` validators are deprecated.*:pboot_web.validator.warnings.PydanticDeprecatedSince20'
 )
 def test_root_validator_allow_reuse_same_field():
     with pytest.warns(UserWarning, match='`root_val` overrides an existing Pydantic `@root_validator` decorator'):

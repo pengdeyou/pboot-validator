@@ -4,10 +4,10 @@ from dataclasses import dataclass, field
 from typing import Annotated, Generic, TypeVar
 
 import pytest
-from pboot.typing import TypedDict
+from pboot_web.typing import TypedDict
 
-from pboot.validator import BaseModel, ConfigDict, Field, TypeAdapter, create_model, with_config
-from pboot.validator.dataclasses import dataclass as pydantic_dataclass
+from pboot_web.validator import BaseModel, ConfigDict, Field, TypeAdapter, create_model, with_config
+from pboot_web.validator.dataclasses import dataclass as pydantic_dataclass
 
 T = TypeVar('T')
 

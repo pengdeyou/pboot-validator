@@ -4,7 +4,7 @@ from typing import Any
 
 import pytest
 
-from pboot.validator import ConfigDict, PydanticSchemaGenerationError, TypeAdapter, ValidationError
+from pboot_web.validator import ConfigDict, PydanticSchemaGenerationError, TypeAdapter, ValidationError
 
 
 def test_mapping_subclass_without_core_schema() -> None:

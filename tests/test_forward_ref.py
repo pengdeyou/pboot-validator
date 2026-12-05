@@ -6,12 +6,12 @@ import typing
 from typing import Annotated, Any, Generic, Optional, TypeVar, Union
 
 import pytest
-from pboot.typing.annotated_types import Gt
-from pboot.typing import get_args, get_origin  # noqa: UP035
-from pboot.typing.inspection import typing_objects
+from pboot_web.typing.annotated_types import Gt
+from pboot_web.typing import get_args, get_origin  # noqa: UP035
+from pboot_web.typing.inspection import typing_objects
 
-from pboot.validator import BaseModel, ConfigDict, Field, PydanticUserError, TypeAdapter, ValidationError
-from pboot.validator._internal._namespace_utils import LazyLocalNamespace
+from pboot_web.validator import BaseModel, ConfigDict, Field, PydanticUserError, TypeAdapter, ValidationError
+from pboot_web.validator._internal._namespace_utils import LazyLocalNamespace
 
 
 def test_postponed_annotations(create_module):
@@ -19,7 +19,7 @@ def test_postponed_annotations(create_module):
         # language=Python
         """
 from __future__ import annotations
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 class Model(BaseModel):
     a: int
@@ -34,7 +34,7 @@ def test_postponed_annotations_auto_model_rebuild(create_module):
         # language=Python
         """
 from __future__ import annotations
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 class Model(BaseModel):
     a: Model
@@ -50,7 +50,7 @@ def test_forward_ref_auto_update_no_model(create_module):
 
         import pytest
 
-        from pboot.validator import BaseModel, PydanticUserError
+        from pboot_web.validator import BaseModel, PydanticUserError
 
         class Foo(BaseModel):
             a: Optional['Bar'] = None
@@ -84,7 +84,7 @@ def test_basic_forward_ref(create_module):
     def module():
         from typing import ForwardRef
 
-        from pboot.validator import BaseModel
+        from pboot_web.validator import BaseModel
 
         class Foo(BaseModel):
             a: int
@@ -104,7 +104,7 @@ def test_self_forward_ref_module(create_module):
     def module():
         from typing import ForwardRef
 
-        from pboot.validator import BaseModel
+        from pboot_web.validator import BaseModel
 
         FooRef = ForwardRef('Foo')
 
@@ -119,7 +119,7 @@ def test_self_forward_ref_module(create_module):
 def test_self_forward_ref_collection(create_module):
     @create_module
     def module():
-        from pboot.validator import BaseModel
+        from pboot_web.validator import BaseModel
 
         class Foo(BaseModel):
             a: int = 123
@@ -159,7 +159,7 @@ def test_self_forward_ref_local(create_module):
     def module():
         from typing import ForwardRef
 
-        from pboot.validator import BaseModel
+        from pboot_web.validator import BaseModel
 
         def main():
             Foo = ForwardRef('Foo')
@@ -180,7 +180,7 @@ def test_forward_ref_dataclass(create_module):
     def module():
         from typing import Optional
 
-        from pboot.validator.dataclasses import dataclass
+        from pboot_web.validator.dataclasses import dataclass
 
         @dataclass
         class MyDataclass:
@@ -197,7 +197,7 @@ def test_forward_ref_sub_types(create_module):
     def module():
         from typing import ForwardRef
 
-        from pboot.validator import BaseModel
+        from pboot_web.validator import BaseModel
 
         class Leaf(BaseModel):
             a: str
@@ -223,7 +223,7 @@ def test_forward_ref_nested_sub_types(create_module):
     def module():
         from typing import ForwardRef
 
-        from pboot.validator import BaseModel
+        from pboot_web.validator import BaseModel
 
         class Leaf(BaseModel):
             a: str
@@ -251,7 +251,7 @@ def test_forward_ref_nested_sub_types(create_module):
 def test_self_reference_json_schema(create_module):
     @create_module
     def module():
-        from pboot.validator import BaseModel
+        from pboot_web.validator import BaseModel
 
         class Account(BaseModel):
             name: str
@@ -284,7 +284,7 @@ def test_self_reference_json_schema_with_future_annotations(create_module):
         # language=Python
         """
 from __future__ import annotations
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 class Account(BaseModel):
   name: str
@@ -316,7 +316,7 @@ class Account(BaseModel):
 def test_circular_reference_json_schema(create_module):
     @create_module
     def module():
-        from pboot.validator import BaseModel
+        from pboot_web.validator import BaseModel
 
         class Owner(BaseModel):
             account: 'Account'
@@ -360,7 +360,7 @@ def test_circular_reference_json_schema_with_future_annotations(create_module):
         # language=Python
         """
 from __future__ import annotations
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 class Owner(BaseModel):
   account: Account
@@ -409,7 +409,7 @@ def test_forward_ref_with_field(create_module):
 
         import pytest
 
-        from pboot.validator import BaseModel, Field
+        from pboot_web.validator import BaseModel, Field
 
         Foo = ForwardRef('Foo')
 
@@ -425,7 +425,7 @@ def test_forward_ref_optional(create_module):
         # language=Python
         """
 from __future__ import annotations
-from pboot.validator import BaseModel, Field
+from pboot_web.validator import BaseModel, Field
 
 
 class Spec(BaseModel):
@@ -455,7 +455,7 @@ class Filter(BaseModel):
 def test_forward_ref_with_create_model(create_module):
     @create_module
     def module():
-        import pboot.validator as validator
+        import pboot_web.validator as validator
 
         Sub = validator.create_model('Sub', foo=(str, 'bar'), __module__=__name__)
         assert Sub  # get rid of "local variable 'Sub' is assigned to but never used"
@@ -472,7 +472,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 from typing import Literal
 
 @dataclass
@@ -501,7 +501,7 @@ def test_discriminated_union_forward_ref(create_module):
     def module():
         from typing import Literal, Union
 
-        from pboot.validator import BaseModel, Field
+        from pboot_web.validator import BaseModel, Field
 
         class Pet(BaseModel):
             pet: Union['Cat', 'Dog'] = Field(discriminator='type')
@@ -558,7 +558,7 @@ def test_class_var_as_string(create_module):
         """
 from __future__ import annotations
 from typing import Annotated, ClassVar, ClassVar as CV
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 class Model(BaseModel):
     a: ClassVar[int]
@@ -589,7 +589,7 @@ def test_json_encoder_str(create_module):
     module = create_module(
         # language=Python
         """
-from pboot.validator import BaseModel, ConfigDict, field_serializer
+from pboot_web.validator import BaseModel, ConfigDict, field_serializer
 
 
 class User(BaseModel):
@@ -624,7 +624,7 @@ def test_pep585_self_referencing_generics(create_module):
         # language=Python
         """
 from __future__ import annotations
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 class SelfReferencing(BaseModel):
     names: list[SelfReferencing]  # noqa: F821
@@ -644,7 +644,7 @@ def test_pep585_recursive_generics(create_module):
     def module():
         from typing import ForwardRef
 
-        from pboot.validator import BaseModel
+        from pboot_web.validator import BaseModel
 
         HeroRef = ForwardRef('Hero')
 
@@ -673,7 +673,7 @@ def test_class_var_forward_ref(create_module):
         """
 from __future__ import annotations
 from typing import ClassVar
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 class WithClassVar(BaseModel):
     Instances: ClassVar[dict[str, WithClassVar]] = {}
@@ -687,7 +687,7 @@ def test_recursive_model(create_module):
         """
 from __future__ import annotations
 from typing import Optional
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 class Foobar(BaseModel):
     x: int
@@ -748,7 +748,7 @@ def test_nested_annotation(create_module):
         # language=Python
         """
 from __future__ import annotations
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 def nested():
     class Foo(BaseModel):
@@ -769,7 +769,7 @@ def nested():
 def test_nested_more_annotation(create_module):
     @create_module
     def module():
-        from pboot.validator import BaseModel
+        from pboot_web.validator import BaseModel
 
         def nested():
             class Foo(BaseModel):
@@ -793,9 +793,9 @@ def test_nested_annotation_priority(create_module):
     def module():
         from typing import Annotated
 
-        from pboot.typing.annotated_types import Gt
+        from pboot_web.typing.annotated_types import Gt
 
-        from pboot.validator import BaseModel
+        from pboot_web.validator import BaseModel
 
         Foobar = Annotated[int, Gt(0)]  # noqa: F841
 
@@ -817,7 +817,7 @@ def test_nested_annotation_priority(create_module):
 def test_nested_model_rebuild(create_module):
     @create_module
     def module():
-        from pboot.validator import BaseModel
+        from pboot_web.validator import BaseModel
 
         def nested():
             class Bar(BaseModel):
@@ -869,7 +869,7 @@ def test_undefined_types_warning_1a_raised_by_default_2a_future_annotations(crea
             # language=Python
             """
 from __future__ import annotations
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 class Foobar(BaseModel):
     a: UndefinedType
@@ -887,7 +887,7 @@ def test_undefined_types_warning_1a_raised_by_default_2b_forward_ref(create_modu
         def module():
             from typing import ForwardRef
 
-            from pboot.validator import BaseModel
+            from pboot_web.validator import BaseModel
 
             UndefinedType = ForwardRef('UndefinedType')
 
@@ -903,7 +903,7 @@ def test_undefined_types_warning_1b_suppressed_via_config_2a_future_annotations(
         # language=Python
         """
 from __future__ import annotations
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 # Because we don't instantiate the type, no error for an undefined type is raised
 class Foobar(BaseModel):
@@ -920,7 +920,7 @@ def test_undefined_types_warning_1b_suppressed_via_config_2b_forward_ref(create_
     def module():
         from typing import ForwardRef
 
-        from pboot.validator import BaseModel
+        from pboot_web.validator import BaseModel
 
         UndefinedType = ForwardRef('UndefinedType')
 
@@ -940,7 +940,7 @@ def test_undefined_types_warning_raised_by_usage(create_module):
         def module():
             from typing import ForwardRef
 
-            from pboot.validator import BaseModel
+            from pboot_web.validator import BaseModel
 
             UndefinedType = ForwardRef('UndefinedType')
 
@@ -989,7 +989,7 @@ def test_forward_ref_in_generic(create_module: Any) -> None:
 
     @create_module
     def module():
-        from pboot.validator import BaseModel
+        from pboot_web.validator import BaseModel
 
         class Foo(BaseModel):
             x: dict['type[Bar]', type['Bar']]
@@ -1008,14 +1008,14 @@ def test_forward_ref_in_generic_separate_modules(create_module: Any) -> None:
 
     @create_module
     def module_1():
-        from pboot.validator import BaseModel
+        from pboot_web.validator import BaseModel
 
         class Foo(BaseModel):
             x: dict['type[Bar]', type['Bar']]
 
     @create_module
     def module_2():
-        from pboot.validator import BaseModel
+        from pboot_web.validator import BaseModel
 
         class Bar(BaseModel):
             pass
@@ -1066,7 +1066,7 @@ def test_pydantic_extra_forward_ref_separate_module(create_module: Any) -> None:
 
     @create_module
     def module_1():
-        from pboot.validator import BaseModel, ConfigDict
+        from pboot_web.validator import BaseModel, ConfigDict
 
         MyDict = dict
 
@@ -1077,7 +1077,7 @@ def test_pydantic_extra_forward_ref_separate_module(create_module: Any) -> None:
 
     module_2 = create_module(
         f"""
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 from {module_1.__name__} import Bar
 
@@ -1118,7 +1118,7 @@ def test_pydantic_extra_generic_forward_ref() -> None:
 def test_pydantic_extra_forward_ref_separate_module_subclass(create_module: Any) -> None:
     @create_module
     def module_1():
-        from pboot.validator import BaseModel
+        from pboot_web.validator import BaseModel
 
         MyDict = dict
 
@@ -1127,7 +1127,7 @@ def test_pydantic_extra_forward_ref_separate_module_subclass(create_module: Any)
 
     module_2 = create_module(
         f"""
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 from {module_1.__name__} import Bar
 
@@ -1166,7 +1166,7 @@ def test_lazy_local_namespace_len() -> None:
 def test_uses_the_correct_globals_to_resolve_model_forward_refs(create_module):
     @create_module
     def module_1():
-        from pboot.validator import BaseModel
+        from pboot_web.validator import BaseModel
 
         class Bar(BaseModel):
             f: 'A'
@@ -1192,7 +1192,7 @@ def test_uses_the_correct_globals_to_resolve_parametrized_generic_model_forward_
     def module_1():
         from typing import Generic, TypeVar
 
-        from pboot.validator import BaseModel
+        from pboot_web.validator import BaseModel
 
         T = TypeVar('T')
 
@@ -1225,7 +1225,7 @@ def test_resolve_forward_ref_type_argument_in_parametrizing_module(create_module
     def module_1():
         from typing import Generic, TypeVar
 
-        from pboot.validator import BaseModel
+        from pboot_web.validator import BaseModel
 
         T = TypeVar('T')
 
@@ -1274,7 +1274,7 @@ def test_can_resolve_forward_refs_in_parent_frame_after_class_definition():
 def test_does_not_pollute_other_module_model_name(create_module) -> None:
     @create_module
     def module_1():
-        from pboot.validator import BaseModel
+        from pboot_web.validator import BaseModel
 
         class Sub(BaseModel):
             m: 'Main | None' = None
@@ -1286,7 +1286,7 @@ def test_does_not_pollute_other_module_model_name(create_module) -> None:
 
     module_2 = create_module(
         f"""
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 
 from {module_1.__name__} import Sub
@@ -1329,7 +1329,7 @@ def test_uses_correct_global_ns_for_type_defined_in_separate_module(create_modul
 
     module_2 = create_module(
         f"""
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 from {module_1.__name__} import Bar
 
 A = str
@@ -1347,7 +1347,7 @@ def test_preserve_evaluated_attribute_of_parent_fields(create_module):
 
     @create_module
     def module_1():
-        from pboot.validator import BaseModel
+        from pboot_web.validator import BaseModel
 
         class Child(BaseModel):
             parent: 'Parent | None' = None
@@ -1429,7 +1429,7 @@ def test_uses_the_correct_globals_to_resolve_dataclass_forward_refs(create_modul
     module_2 = create_module(f"""
 from dataclasses import dataclass
 
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 from {module_1.__name__} import DC1
 
@@ -1452,7 +1452,7 @@ class Model(BaseModel):
 def test_class_locals_are_kept_during_schema_generation(create_module):
     create_module(
         """
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 class Model(BaseModel):
     type Test = int
@@ -1466,7 +1466,7 @@ Model.model_rebuild()
 
 
 def test_validate_call_does_not_override_the_global_ns_with_the_local_ns_where_it_is_used(create_module):
-    from pboot.validator import validate_call
+    from pboot_web.validator import validate_call
 
     @create_module
     def module_1():
@@ -1492,7 +1492,7 @@ def test_uses_the_correct_globals_to_resolve_forward_refs_on_serializers(create_
     def module_1():
         from typing import Annotated
 
-        from pboot.validator import (
+        from pboot_web.validator import (
             BaseModel,
             PlainSerializer,  # or WrapSerializer
             field_serializer,  # or model_serializer, computed_field
@@ -1531,7 +1531,7 @@ def test_type_adapter_uses_function_module_namespace_and_parent_namespace(create
         f"""
 from {module_1.__name__} import func
 
-from pboot.validator import TypeAdapter
+from pboot_web.validator import TypeAdapter
 
 MyInt = int
 
@@ -1558,7 +1558,7 @@ def func[T](a: 'Int', b: 'T'):
         f"""
 from {module_1.__name__} import func
 
-from pboot.validator import TypeAdapter
+from pboot_web.validator import TypeAdapter
 
 MyInt = int
 
@@ -1575,7 +1575,7 @@ def test_do_not_use_parent_ns_when_outside_the_function(create_module):
     def module_1():
         import dataclasses
 
-        from pboot.validator import BaseModel
+        from pboot_web.validator import BaseModel
 
         @dataclasses.dataclass
         class A:
@@ -1602,7 +1602,7 @@ def test_do_not_use_parent_ns_when_outside_the_function(create_module):
 def test_pep695_generics_syntax_base_model(create_module) -> None:
     mod_1 = create_module(
         """
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 class Model[T](BaseModel):
     t: 'T'
@@ -1632,7 +1632,7 @@ def test_pep695_generics_class_locals_take_priority(create_module) -> None:
     # As per https://github.com/python/cpython/pull/120272
     mod_1 = create_module(
         """
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 class Model[T](BaseModel):
     type T = int
@@ -1653,7 +1653,7 @@ def test_annotation_scope_skipped(create_module) -> None:
     # we still properly fetch the namespace of `func` containing `Alias`.
     mod_1 = create_module(
         """
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 def func() -> None:
     Alias = int
@@ -1699,7 +1699,7 @@ def test_typeddict_parent_from_other_module(create_module) -> None:
 
     @create_module
     def mod_1():
-        from pboot.typing import TypedDict
+        from pboot_web.typing import TypedDict
 
         Int = int
 
@@ -1755,7 +1755,7 @@ def test_parameterized_pep695_generic_with_annotated_forward_refs(create_module)
         """
 from typing import Annotated
 
-from pboot.validator import BaseModel, Field
+from pboot_web.validator import BaseModel, Field
 
 class Parent[T](BaseModel):
     a: T
@@ -1790,7 +1790,7 @@ def test_pep695_mutually_recursive_generic_models(create_module) -> None:
 
     mod = create_module(
         """
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 class Node[T1](BaseModel):
     val: T1
@@ -1813,7 +1813,7 @@ class Parent[T2](BaseModel):
 def test_parametrized_generic_model_uses_origin_namespace(create_module) -> None:
     mod = create_module(
         """
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 class Model[T](BaseModel):
     class Inner(BaseModel):
@@ -1861,7 +1861,7 @@ def test_parametrized_generic_model_rebuilt_during_schema_generation() -> None:
 def test_parametrized_generic_model_forward_type_arg_named_like_type_param(create_module) -> None:
     mod = create_module(
         """
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 class Page[Item](BaseModel):
     items: list[Item]
@@ -1886,7 +1886,7 @@ PageItem.model_rebuild()
 def test_parametrized_generic_model_forward_type_arg_named_like_nested_class(create_module) -> None:
     mod = create_module(
         """
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 class Wrapper[T](BaseModel):
     class Meta(BaseModel):
@@ -1913,7 +1913,7 @@ def test_parametrized_generic_model_forward_type_arg_named_like_class_var(create
         """
 from typing import ClassVar
 
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 class Wrapper[T](BaseModel):
     Alias: ClassVar[str] = 'some value'
@@ -1976,7 +1976,7 @@ def test_serialization_inference_rebuilds_incomplete_model(create_module) -> Non
     def module():
         from typing import Optional
 
-        from pboot.validator import BaseModel
+        from pboot_web.validator import BaseModel
 
         class B(BaseModel):
             a: Optional['A'] = None

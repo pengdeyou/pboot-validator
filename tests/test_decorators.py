@@ -1,7 +1,7 @@
 import pytest
 
-from pboot.validator import BaseModel, PydanticUserError, computed_field
-from pboot.validator._internal._decorators import inspect_annotated_serializer, inspect_field_serializer, inspect_validator
+from pboot_web.validator import BaseModel, PydanticUserError, computed_field
+from pboot_web.validator._internal._decorators import inspect_annotated_serializer, inspect_field_serializer, inspect_validator
 
 
 def _two_pos_required_args(a, b):

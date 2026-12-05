@@ -4,9 +4,9 @@ from collections import Counter
 from typing import Annotated, Any
 
 import pytest
-import pboot.typing as typing_extensions
+import pboot_web.typing as typing_extensions
 
-from pboot.validator import BaseModel, Field, TypeAdapter, ValidationError
+from pboot_web.validator import BaseModel, Field, TypeAdapter, ValidationError
 
 
 @pytest.mark.parametrize(

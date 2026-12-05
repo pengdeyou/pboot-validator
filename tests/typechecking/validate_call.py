@@ -1,6 +1,6 @@
-from pboot.typing import assert_type
+from pboot_web.typing import assert_type
 
-from pboot.validator import validate_call
+from pboot_web.validator import validate_call
 
 
 @validate_call

@@ -5,9 +5,9 @@ from dataclasses import field
 from typing import Annotated
 
 import pytest
-from pboot.typing.annotated_types import MaxLen
+from pboot_web.typing.annotated_types import MaxLen
 
-from pboot.validator import (
+from pboot_web.validator import (
     BaseModel,
     Field,
     TypeAdapter,
@@ -17,7 +17,7 @@ from pboot.validator import (
     model_serializer,
     model_validator,
 )
-from pboot.validator.dataclasses import dataclass
+from pboot_web.validator.dataclasses import dataclass
 
 pytestmark = pytest.mark.skipif(
     sys.version_info < (3, 14), reason='Requires deferred evaluation of annotations introduced in Python 3.14'

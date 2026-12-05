@@ -5,8 +5,8 @@ from typing import Annotated, ClassVar, Generic, TypeVar
 import pytest
 from pydantic_core import PydanticUndefined
 
-from pboot.validator import BaseModel, ConfigDict, PrivateAttr, PydanticUserError, computed_field
-from pboot.validator.fields import ModelPrivateAttr
+from pboot_web.validator import BaseModel, ConfigDict, PrivateAttr, PydanticUserError, computed_field
+from pboot_web.validator.fields import ModelPrivateAttr
 
 
 def test_private_attribute():
@@ -373,7 +373,7 @@ def test_ignored_types_are_ignored_cached_property():
 
 
 def test_none_as_private_attr():
-    from pboot.validator import BaseModel
+    from pboot_web.validator import BaseModel
 
     class A(BaseModel):
         _x: None
@@ -385,7 +385,7 @@ def test_none_as_private_attr():
 
 def test_layout_compatible_multiple_private_parents():
 
-    import pboot.validator as validator
+    import pboot_web.validator as validator
 
     class ModelMixin(validator.BaseModel):
         _mixin_private: str | None = validator.PrivateAttr(None)
@@ -408,7 +408,7 @@ def test_layout_compatible_multiple_private_parents():
 
 
 def test_unannotated_private_attr():
-    from pboot.validator import BaseModel, PrivateAttr
+    from pboot_web.validator import BaseModel, PrivateAttr
 
     class A(BaseModel):
         _x = PrivateAttr()
@@ -427,7 +427,7 @@ def test_classvar_collision_prevention(create_module):
         """
 from __future__ import annotations
 
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 import typing as t
 
 class BaseConfig(BaseModel):

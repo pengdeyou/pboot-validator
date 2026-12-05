@@ -4,7 +4,7 @@ from typing import Annotated, Literal, Union
 
 import pytest
 
-from pboot.validator import BaseModel, Field, TypeAdapter
+from pboot_web.validator import BaseModel, Field, TypeAdapter
 
 
 class NestedState(BaseModel):

@@ -17,8 +17,8 @@ import pytest
 
 @pytest.fixture(scope='module')
 def pydantic_type_adapter():
-    from pboot.validator import BaseModel, Field, TypeAdapter
-    from pboot.validator.networks import AnyHttpUrl
+    from pboot_web.validator import BaseModel, Field, TypeAdapter
+    from pboot_web.validator.networks import AnyHttpUrl
 
     class Blog(BaseModel):
         type: Literal['blog']

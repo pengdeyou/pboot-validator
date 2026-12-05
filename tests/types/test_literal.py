@@ -2,9 +2,9 @@ import typing
 from typing import Literal
 
 import pytest
-import pboot.typing as typing_extensions
+import pboot_web.typing as typing_extensions
 
-from pboot.validator import TypeAdapter, ValidationError
+from pboot_web.validator import TypeAdapter, ValidationError
 
 
 def test_literal_single():

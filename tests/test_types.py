@@ -19,7 +19,7 @@ from typing import (
     Union,
 )
 
-import pboot.typing.annotated_types as annotated_types
+import pboot_web.typing.annotated_types as annotated_types
 import pytest
 from pydantic_core import (
     CoreSchema,
@@ -29,9 +29,9 @@ from pydantic_core import (
     SchemaError,
     core_schema,
 )
-from pboot.typing import NotRequired, TypedDict, get_args  # noqa: UP035 (for `get_args`)
+from pboot_web.typing import NotRequired, TypedDict, get_args  # noqa: UP035 (for `get_args`)
 
-from pboot.validator import (
+from pboot_web.validator import (
     UUID1,
     UUID3,
     UUID4,

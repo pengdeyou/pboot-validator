@@ -1,13 +1,13 @@
 from __future__ import annotations
 
-# pboot: the Rust core was renamed to pboot.validator.core. Keep the upstream
+# pboot: the Rust core was renamed to pboot_web.validator.core. Keep the upstream
 # test suite on the ``pydantic_core`` import path by aliasing it here, so the
 # tests stay a verbatim copy and can still be diffed against upstream pydantic.
 import sys as _sys
 
-import pboot.validator._core as _pboot_core
-import pboot.validator.core as _pboot_core_pkg
-import pboot.validator.core.core_schema as _pboot_core_schema
+import pboot_web.validator._core as _pboot_core
+import pboot_web.validator.core as _pboot_core_pkg
+import pboot_web.validator.core.core_schema as _pboot_core_schema
 
 _sys.modules.setdefault('pydantic_core', _pboot_core_pkg)
 _sys.modules.setdefault('pydantic_core.core_schema', _pboot_core_schema)
@@ -32,11 +32,11 @@ from typing import Any, Final, Generic, Literal, TypeVar
 import pytest
 from _pytest.assertion.rewrite import AssertionRewritingHook
 from _pytest.nodes import Item
-from pboot.typing import TypedDict
+from pboot_web.typing import TypedDict
 
-from pboot.validator import BaseModel, TypeAdapter
-from pboot.validator._internal._generate_schema import GenerateSchema
-from pboot.validator.json_schema import GenerateJsonSchema
+from pboot_web.validator import BaseModel, TypeAdapter
+from pboot_web.validator._internal._generate_schema import GenerateSchema
+from pboot_web.validator.json_schema import GenerateJsonSchema
 
 try:
     is_free_threaded = not sys._is_gil_enabled()

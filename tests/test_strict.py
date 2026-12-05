@@ -2,7 +2,7 @@ from typing import Annotated, Any
 
 import pytest
 
-from pboot.validator import BaseModel, ConfigDict, Field, ValidationError
+from pboot_web.validator import BaseModel, ConfigDict, Field, ValidationError
 
 
 @pytest.fixture(scope='session', name='ModelWithStrictField')

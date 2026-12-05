@@ -5,8 +5,8 @@ from typing import Annotated
 
 import pytest
 
-from pboot.validator import TypeAdapter
-from pboot.validator.json_schema import WithJsonSchema
+from pboot_web.validator import TypeAdapter
+from pboot_web.validator.json_schema import WithJsonSchema
 
 
 @pytest.mark.xfail(

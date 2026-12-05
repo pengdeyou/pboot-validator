@@ -9,3 +9,7 @@ build/
 .ruff_cache/
 .coverage
 htmlcov/
+
+# maturin 构建产物
+*.so
+_core/

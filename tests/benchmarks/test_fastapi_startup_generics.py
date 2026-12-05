@@ -5,8 +5,8 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Annotated, Any, Generic, TypeVar
 
-from pboot.validator import BaseModel, TypeAdapter, create_model
-from pboot.validator.fields import FieldInfo
+from pboot_web.validator import BaseModel, TypeAdapter, create_model
+from pboot_web.validator.fields import FieldInfo
 
 TYPES_DEFAULTS = {int: 0, str: '', bool: False}  # some dummy basic types with defaults for some fields
 TYPES = [*TYPES_DEFAULTS.keys()]

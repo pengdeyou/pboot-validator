@@ -3,10 +3,10 @@ from collections.abc import Mapping
 from typing import Annotated, Generic, NamedTuple, Optional, TypeVar
 
 import pytest
-from pboot.typing import NamedTuple as TypingExtensionsNamedTuple
+from pboot_web.typing import NamedTuple as TypingExtensionsNamedTuple
 
-from pboot.validator import BaseModel, ConfigDict, Field, PlainSerializer, PositiveInt, TypeAdapter, ValidationError
-from pboot.validator.errors import PydanticSchemaGenerationError
+from pboot_web.validator import BaseModel, ConfigDict, Field, PlainSerializer, PositiveInt, TypeAdapter, ValidationError
+from pboot_web.validator.errors import PydanticSchemaGenerationError
 
 
 def test_namedtuple_simple():
@@ -276,7 +276,7 @@ def test_namedtuple_smart_union_preserves_class():
 def test_namedtuple_field_serializers():
     """https://github.com/pydantic/pydantic/issues/8155"""
 
-    from pboot.validator import PlainSerializer
+    from pboot_web.validator import PlainSerializer
 
     HexInt = Annotated[int, PlainSerializer(hex, return_type=str)]
 

@@ -1,7 +1,7 @@
 from typing import Any, Generic, Optional, Set, TypeVar, Union
 
-from pboot.validator import BaseModel, Extra, Field, field_validator
-from pboot.validator.dataclasses import dataclass
+from pboot_web.validator import BaseModel, Extra, Field, field_validator
+from pboot_web.validator.dataclasses import dataclass
 
 
 class Model(BaseModel):

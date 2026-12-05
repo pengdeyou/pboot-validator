@@ -4,11 +4,11 @@ from decimal import Decimal
 from fractions import Fraction
 from typing import Annotated
 
-import pboot.typing.annotated_types as annotated_types
+import pboot_web.typing.annotated_types as annotated_types
 import pytest
 from pydantic_core import SchemaError
 
-from pboot.validator import Field, TypeAdapter, ValidationError
+from pboot_web.validator import Field, TypeAdapter, ValidationError
 
 
 class FractionSubclass(Fraction):

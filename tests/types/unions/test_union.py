@@ -4,10 +4,10 @@ from typing import Annotated, Any, ClassVar, Literal
 from uuid import UUID
 
 import pytest
-from pboot.typing import TypedDict
+from pboot_web.typing import TypedDict
 
-import pboot.validator as validator
-from pboot.validator import (
+import pboot_web.validator as validator
+from pboot_web.validator import (
     BaseModel,
     ConfigDict,
     Field,

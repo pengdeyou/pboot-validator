@@ -3,7 +3,7 @@ from collections.abc import Callable as CollectionsCallable
 
 import pytest
 
-from pboot.validator import BaseModel, ValidationError
+from pboot_web.validator import BaseModel, ValidationError
 
 collection_callable_types = [
     pytest.param(typing.Callable, id='typing_Callable'),

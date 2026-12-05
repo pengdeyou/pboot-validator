@@ -4,7 +4,7 @@ from typing import Annotated
 import pytest
 from pydantic_core import SchemaError
 
-from pboot.validator import AfterValidator, AllowInfNan, BaseModel, Field, TypeAdapter, ValidationError
+from pboot_web.validator import AfterValidator, AllowInfNan, BaseModel, Field, TypeAdapter, ValidationError
 
 pos_int_values = 'Inf', '+Inf', 'Infinity', '+Infinity'
 neg_int_values = '-Inf', '-Infinity'

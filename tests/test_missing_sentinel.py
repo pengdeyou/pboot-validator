@@ -2,11 +2,11 @@ import pickle
 from typing import Annotated, Literal, Union
 
 import pytest
-import pboot.typing as typing_extensions
-from pboot.typing.annotated_types import Ge
+import pboot_web.typing as typing_extensions
+from pboot_web.typing.annotated_types import Ge
 from pydantic_core import PydanticSerializationUnexpectedValue
 
-from pboot.validator import MISSING, BaseModel, Field, PydanticDeprecatedSince214, TypeAdapter, ValidationError
+from pboot_web.validator import MISSING, BaseModel, Field, PydanticDeprecatedSince214, TypeAdapter, ValidationError
 
 
 def test_missing_sentinel_model() -> None:
@@ -283,7 +283,7 @@ def test_missing_sentinel_nested_type() -> None:
 
 
 def test_missing_sentinel_experimental_import_deprecated() -> None:
-    import pboot.validator.experimental.missing_sentinel as experimental_module
+    import pboot_web.validator.experimental.missing_sentinel as experimental_module
 
     with pytest.warns(PydanticDeprecatedSince214, match='The `MISSING` sentinel is no longer experimental'):
         assert experimental_module.MISSING is MISSING

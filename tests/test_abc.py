@@ -3,7 +3,7 @@ import sys
 
 import pytest
 
-from pboot.validator import BaseModel
+from pboot_web.validator import BaseModel
 
 
 def test_model_subclassing_abstract_base_classes():

@@ -1,6 +1,6 @@
 from typing import Optional, Union
 
-from pboot.validator import BaseModel, ConfigDict
+from pboot_web.validator import BaseModel, ConfigDict
 
 
 class MongoSettings(BaseModel):
