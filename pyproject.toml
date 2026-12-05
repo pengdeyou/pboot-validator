@@ -1,0 +1,55 @@
+[project]
+name = "pboot-validator"
+version = "1.0.0"
+description = "The validation layer that ships with pboot — a Pydantic 2.14.4 fork."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+maintainers = [{name = "pboot-org"}]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+requires-python = ">=3.9"
+dependencies = [
+    "annotated-types>=0.6.0",
+    # Rust 核不 fork，版本锁死到上游对应版本
+    "pydantic-core==2.50.5",
+    "typing-extensions>=4.16.0",
+    "typing-inspection>=0.4.4",
+]
+
+[project.optional-dependencies]
+email = ["email-validator>=2.0.0"]
+timezone = ["tzdata; platform_system == 'Windows'"]
+
+[project.urls]
+Source = "https://gitee.com/pboot-org/pboot-validator"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pboot_validator"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = [
+    "error",
+    "ignore:path is deprecated.*:DeprecationWarning:",
+]
+markers = [
+    "skip_json_schema_validation: Disable JSON Schema validation.",
+    "timeout: pytest-timeout marker (no-op when plugin not installed)",
+    "thread_unsafe: no-op when pytest-run-parallel is absent",
+]
+asyncio_default_fixture_loop_scope = "function"
