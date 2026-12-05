@@ -16,7 +16,7 @@ from pydantic_core import (
     SchemaValidator,
     core_schema,
 )
-from typing_extensions import TypeIs
+from pboot.typing import TypeIs
 
 from ..errors import PydanticUndefinedAnnotation
 from ..fields import FieldInfo

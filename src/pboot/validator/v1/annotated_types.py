@@ -6,7 +6,7 @@ from pboot.validator.v1.main import BaseModel, create_model
 from pboot.validator.v1.typing import is_typeddict, is_typeddict_special
 
 if TYPE_CHECKING:
-    from typing_extensions import TypedDict
+    from pboot.typing import TypedDict
 
 if sys.version_info < (3, 11):
 

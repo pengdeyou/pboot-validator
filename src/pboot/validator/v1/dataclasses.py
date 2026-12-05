@@ -45,7 +45,7 @@ except ImportError:
 
 from typing import TYPE_CHECKING, Any, Callable, ClassVar, Dict, Generator, Optional, Type, TypeVar, Union, overload
 
-from typing_extensions import dataclass_transform
+from pboot.typing import dataclass_transform
 
 from pboot.validator.v1.class_validators import gather_all_validators
 from pboot.validator.v1.config import BaseConfig, ConfigDict, Extra, get_config

@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
 import pytest
-from typing_extensions import TypedDict
+from pboot.typing import TypedDict
 
 import pboot.validator.dataclasses
 from pboot import validator

@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 from typing import Annotated, Generic, TypeVar
 
 import pytest
-from typing_extensions import TypedDict
+from pboot.typing import TypedDict
 
 from pboot.validator import BaseModel, ConfigDict, Field, TypeAdapter, create_model, with_config
 from pboot.validator.dataclasses import dataclass as pydantic_dataclass

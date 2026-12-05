@@ -18,7 +18,7 @@ except ImportError:
     typing_TypedDict = None
 
 try:
-    from typing_extensions import TypedDict as typing_extensions_TypedDict
+    from pboot.typing import TypedDict as typing_extensions_TypedDict
 except ImportError:
     typing_extensions_TypedDict = None
 

@@ -11,7 +11,7 @@ from typing import (
 )
 
 from pydantic_core import core_schema
-from typing_extensions import Self
+from pboot.typing import Self
 
 from ..aliases import AliasGenerator
 from ..config import ConfigDict, ExtraValues, JsonDict, JsonEncoder, JsonSchemaExtraCallable

@@ -29,7 +29,7 @@ from pydantic_core import (
     SchemaError,
     core_schema,
 )
-from typing_extensions import NotRequired, TypedDict, get_args  # noqa: UP035 (for `get_args`)
+from pboot.typing import NotRequired, TypedDict, get_args  # noqa: UP035 (for `get_args`)
 
 from pboot.validator import (
     UUID1,

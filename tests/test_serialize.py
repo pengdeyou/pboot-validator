@@ -19,7 +19,7 @@ from pydantic_core import (
     core_schema,
     to_jsonable_python,
 )
-from typing_extensions import TypedDict
+from pboot.typing import TypedDict
 
 from pboot.validator import (
     BaseModel,

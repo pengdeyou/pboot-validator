@@ -1,6 +1,6 @@
 [project]
 name = "pboot-validator"
-version = "2.0.0"
+version = "2.1.0"
 description = "The validation layer that ships with pboot — a Pydantic 2.14.4 fork."
 readme = "README.md"
 license = "MIT"
@@ -23,8 +23,7 @@ dependencies = [
     "annotated-types>=0.6.0",
     # Rust 核不 fork，版本锁死到上游对应版本
     "pydantic-core==2.50.5",
-    "typing-extensions>=4.16.0",
-    "typing-inspection>=0.4.4",
+    "pboot-typing>=1.0.0",
 ]
 
 [project.optional-dependencies]

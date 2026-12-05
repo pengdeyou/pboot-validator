@@ -1,6 +1,6 @@
 from typing import Any
 
-from typing_extensions import Self
+from pboot.typing import Self
 
 from pboot.validator import BaseModel, create_model
 

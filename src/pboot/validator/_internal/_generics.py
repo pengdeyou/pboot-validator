@@ -13,9 +13,9 @@ from types import prepare_class
 from typing import TYPE_CHECKING, Annotated, Any, TypedDict, TypeVar, cast
 from weakref import WeakValueDictionary
 
-import typing_extensions
-from typing_inspection import typing_objects
-from typing_inspection.introspection import is_union_origin
+import pboot.typing as typing_extensions
+from pboot.typing.inspection import typing_objects
+from pboot.typing.inspection.introspection import is_union_origin
 
 from . import _type_refs, _typing_extra
 from ._contextlib import contextmanager

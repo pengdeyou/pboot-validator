@@ -5,8 +5,8 @@ from typing import Annotated, Any, Generic, TypeVar
 
 import pytest
 from annotated_types import Gt
-from typing_extensions import get_origin  # noqa: UP035
-from typing_inspection import typing_objects
+from pboot.typing import get_origin  # noqa: UP035
+from pboot.typing.inspection import typing_objects
 
 from pboot.validator import BaseModel, ConfigDict, Field, create_model
 

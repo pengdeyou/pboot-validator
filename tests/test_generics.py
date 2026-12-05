@@ -27,7 +27,7 @@ import pytest
 from dirty_equals import HasRepr, IsStr
 from pydantic_core import CoreSchema, core_schema
 from pytest_mock import MockerFixture
-from typing_extensions import (  # noqa: UP035 (for `get_args`)
+from pboot.typing import (  # noqa: UP035 (for `get_args`)
     Never,
     NotRequired,
     ParamSpec,
@@ -37,7 +37,7 @@ from typing_extensions import (  # noqa: UP035 (for `get_args`)
     Unpack,
     get_args,
 )
-from typing_extensions import (
+from pboot.typing import (
     TypeVar as TypingExtensionsTypeVar,
 )
 

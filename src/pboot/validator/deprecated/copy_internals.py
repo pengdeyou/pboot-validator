@@ -5,7 +5,7 @@ from copy import deepcopy
 from enum import Enum
 from typing import Any
 
-import typing_extensions
+import pboot.typing as typing_extensions
 
 from .._internal import (
     _model_construction,

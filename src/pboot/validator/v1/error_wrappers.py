@@ -5,7 +5,7 @@ from pboot.validator.v1.json import pydantic_encoder
 from pboot.validator.v1.utils import Representation
 
 if TYPE_CHECKING:
-    from typing_extensions import TypedDict
+    from pboot.typing import TypedDict
 
     from pboot.validator.v1.config import BaseConfig
     from pboot.validator.v1.types import ModelOrDc

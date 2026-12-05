@@ -4,7 +4,7 @@ from typing import Annotated, Any, TypeVar
 
 import pytest
 from pydantic_core import CoreSchema, core_schema
-from typing_extensions import get_args  # noqa: UP035 (for `get_args`)
+from pboot.typing import get_args  # noqa: UP035 (for `get_args`)
 
 from pboot.validator import (
     Field,

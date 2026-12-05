@@ -3,7 +3,7 @@ from collections.abc import Callable, Mapping
 from functools import wraps
 from typing import TYPE_CHECKING, Any, Optional, TypeVar, Union, get_type_hints, overload
 
-from typing_extensions import deprecated
+from pboot.typing import deprecated
 
 from .._internal import _config
 from ..alias_generators import to_pascal

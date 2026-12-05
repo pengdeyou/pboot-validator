@@ -10,7 +10,7 @@ from functools import partialmethod
 from typing import TYPE_CHECKING, Annotated, Any, Literal, TypeAlias, TypeVar, cast, overload
 
 from pydantic_core import PydanticUndefined, core_schema
-from typing_extensions import Self, TypeForm
+from pboot.typing import Self, TypeForm
 
 from ._internal import _decorators, _generics
 from .annotated_handlers import GetCoreSchemaHandler
@@ -19,7 +19,7 @@ from .version import version_short
 from .warnings import ArbitraryTypeWarning, PydanticDeprecatedSince212
 
 if sys.version_info < (3, 11):
-    from typing_extensions import Protocol
+    from pboot.typing import Protocol
 else:
     from typing import Protocol
 
@@ -685,7 +685,7 @@ def model_validator(
 
     Example usage:
     ```python
-    from typing_extensions import Self
+    from pboot.typing import Self
 
     from pboot.validator import BaseModel, ValidationError, model_validator
 

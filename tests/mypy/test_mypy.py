@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 import pytest
 from _pytest.mark import Mark, MarkDecorator
 from _pytest.mark.structures import ParameterSet
-from typing_extensions import TypeAlias
+from pboot.typing import TypeAlias
 
 # Pyright doesn't like try/expect blocks for imports:
 if TYPE_CHECKING:

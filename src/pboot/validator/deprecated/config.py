@@ -3,7 +3,7 @@ from __future__ import annotations as _annotations
 import warnings
 from typing import TYPE_CHECKING, Any, Literal
 
-from typing_extensions import deprecated
+from pboot.typing import deprecated
 
 from .._internal import _config
 from ..warnings import PydanticDeprecatedSince20

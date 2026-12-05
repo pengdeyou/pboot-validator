@@ -8,7 +8,7 @@ from pydantic_core import __version__ as __pydantic_core_version__
 
 __all__ = 'VERSION', 'UPSTREAM_VERSION', 'version_info'
 
-VERSION = '2.0.0'
+VERSION = '2.1.0'
 """The version of Pydantic.
 
 This version specifier is guaranteed to be compliant with the [specification],
@@ -57,7 +57,7 @@ def version_info() -> str:
         'pydantic-extra-types',
         'pydantic-settings',
         'pyright',
-        'typing_extensions',
+        'pboot-typing',
     }
     related_packages = []
 

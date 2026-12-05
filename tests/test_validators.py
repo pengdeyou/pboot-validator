@@ -19,7 +19,7 @@ from unittest.mock import MagicMock
 import pytest
 from dirty_equals import HasRepr, IsInstance
 from pydantic_core import core_schema
-from typing_extensions import TypeAliasType, TypedDict
+from pboot.typing import TypeAliasType, TypedDict
 
 from pboot.validator import (
     BaseModel,

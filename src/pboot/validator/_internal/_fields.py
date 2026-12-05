@@ -11,9 +11,9 @@ from re import Pattern
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from pydantic_core import PydanticUndefined
-from typing_extensions import TypeForm, TypeIs, get_args, get_origin  # noqa: UP035 (for `get_args` and `get_origin`)
-from typing_inspection import typing_objects
-from typing_inspection.introspection import AnnotationSource
+from pboot.typing import TypeForm, TypeIs, get_args, get_origin  # noqa: UP035 (for `get_args` and `get_origin`)
+from pboot.typing.inspection import typing_objects
+from pboot.typing.inspection.introspection import AnnotationSource
 
 from pboot.validator import PydanticDeprecatedSince211
 from pboot.validator.errors import PydanticUserError

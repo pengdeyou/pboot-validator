@@ -4,7 +4,7 @@ from collections import Counter
 from typing import Annotated, Any
 
 import pytest
-import typing_extensions
+import pboot.typing as typing_extensions
 
 from pboot.validator import BaseModel, Field, TypeAdapter, ValidationError
 

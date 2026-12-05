@@ -31,7 +31,7 @@ from annotated_types import Interval
 from dirty_equals import HasRepr
 from pydantic_core import CoreSchema, SchemaSerializer, SchemaValidator, core_schema, to_jsonable_python
 from pydantic_core.core_schema import ValidatorFunctionWrapHandler
-from typing_extensions import TypeAliasType, TypedDict, deprecated
+from pboot.typing import TypeAliasType, TypedDict, deprecated
 
 import pboot.validator as validator
 from pboot.validator import (

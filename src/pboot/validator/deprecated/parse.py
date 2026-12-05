@@ -8,7 +8,7 @@ from enum import Enum
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from typing_extensions import deprecated
+from pboot.typing import deprecated
 
 from ..warnings import PydanticDeprecatedSince20
 

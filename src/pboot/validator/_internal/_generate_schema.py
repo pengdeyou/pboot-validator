@@ -37,7 +37,7 @@ from typing import (
 from uuid import UUID
 from zoneinfo import ZoneInfo
 
-import typing_extensions
+import pboot.typing as typing_extensions
 from pydantic_core import (
     MISSING,
     CoreSchema,
@@ -49,14 +49,14 @@ from pydantic_core import (
     core_schema,
     to_jsonable_python,
 )
-from typing_extensions import (  # noqa: UP035 (for `get_args` and `get_origin`)
+from pboot.typing import (  # noqa: UP035 (for `get_args` and `get_origin`)
     TypeAliasType,
     get_args,
     get_origin,
     is_typeddict,
 )
-from typing_inspection import typing_objects
-from typing_inspection.introspection import AnnotationSource, get_literal_values, is_union_origin
+from pboot.typing.inspection import typing_objects
+from pboot.typing.inspection.introspection import AnnotationSource, get_literal_values, is_union_origin
 
 from ..aliases import AliasChoices, AliasPath
 from ..annotated_handlers import GetCoreSchemaHandler, GetJsonSchemaHandler

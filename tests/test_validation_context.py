@@ -1,7 +1,7 @@
 from typing import Annotated
 
 import pytest
-from typing_extensions import TypedDict
+from pboot.typing import TypedDict
 
 from pboot.validator import TypeAdapter, ValidationError, ValidationInfo, ValidatorFunctionWrapHandler, WrapValidator
 

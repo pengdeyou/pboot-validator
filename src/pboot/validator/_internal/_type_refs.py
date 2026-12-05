@@ -6,7 +6,7 @@ import sys
 from enum import Enum
 from typing import TYPE_CHECKING, Any, cast, get_args, get_origin
 
-from typing_extensions import Sentinel, TypeAliasType
+from pboot.typing import Sentinel, TypeAliasType
 
 from . import _repr
 from ._import_utils import import_cached_base_model

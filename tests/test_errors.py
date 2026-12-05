@@ -5,7 +5,7 @@ from typing import Final
 
 import pytest
 from pydantic_core import PydanticCustomError
-from typing_extensions import NotRequired, Required
+from pboot.typing import NotRequired, Required
 
 from pboot.validator import BaseModel, PydanticForbiddenQualifier, PydanticUserError, ValidationError, field_validator
 from pboot.validator.version import version_short

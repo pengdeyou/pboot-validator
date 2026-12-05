@@ -13,7 +13,7 @@ from itertools import islice
 from typing import TYPE_CHECKING, Any, ClassVar, Generic, Literal, TypeAlias, TypeVar
 
 from pydantic_core import PydanticUndefined, PydanticUndefinedType, core_schema
-from typing_extensions import Self, TypeForm, is_typeddict
+from pboot.typing import Self, TypeForm, is_typeddict
 
 from ..errors import PydanticUserError
 from . import _type_refs

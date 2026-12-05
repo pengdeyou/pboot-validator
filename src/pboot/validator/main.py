@@ -29,9 +29,9 @@ from typing import (
 )
 
 import pydantic_core
-import typing_extensions
+import pboot.typing as typing_extensions
 from pydantic_core import PydanticUndefined, ValidationError
-from typing_extensions import Self, Sentinel, TypeAlias, TypeForm, Unpack
+from pboot.typing import Self, Sentinel, TypeAlias, TypeForm, Unpack
 
 from . import PydanticDeprecatedSince20, PydanticDeprecatedSince211
 from ._internal import (

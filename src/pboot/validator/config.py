@@ -7,7 +7,7 @@ from collections.abc import Callable
 from re import Pattern
 from typing import TYPE_CHECKING, Any, Literal, TypeAlias, TypeVar, Union, cast, overload
 
-from typing_extensions import TypedDict, Unpack, deprecated
+from pboot.typing import TypedDict, Unpack, deprecated
 
 from ._migration import getattr_migration
 from .aliases import AliasGenerator
@@ -1240,7 +1240,7 @@ def with_config(config: ConfigDict | None = None, /, **kwargs: Any) -> Callable[
     !!! example "Usage"
 
         ```python
-        from typing_extensions import TypedDict
+        from pboot.typing import TypedDict
 
         from pboot.validator import ConfigDict, TypeAdapter, with_config
 

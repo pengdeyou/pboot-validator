@@ -3,7 +3,7 @@ from collections.abc import Mapping
 from typing import Annotated, Generic, NamedTuple, Optional, TypeVar
 
 import pytest
-from typing_extensions import NamedTuple as TypingExtensionsNamedTuple
+from pboot.typing import NamedTuple as TypingExtensionsNamedTuple
 
 from pboot.validator import BaseModel, ConfigDict, Field, PlainSerializer, PositiveInt, TypeAdapter, ValidationError
 from pboot.validator.errors import PydanticSchemaGenerationError

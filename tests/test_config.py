@@ -12,7 +12,7 @@ from typing import Annotated, Any, NamedTuple, get_type_hints
 import pytest
 from dirty_equals import HasRepr, IsPartialDict
 from pydantic_core import SchemaError, SchemaSerializer, SchemaValidator
-from typing_extensions import TypedDict
+from pboot.typing import TypedDict
 
 from pboot.validator import (
     BaseConfig,

@@ -7,7 +7,7 @@ from copy import copy, deepcopy
 from typing import TYPE_CHECKING, Any, Generic, Literal, TypeVar
 
 from pydantic_core import PydanticUndefined
-from typing_extensions import Self, dataclass_transform
+from pboot.typing import Self, dataclass_transform
 
 from . import PydanticUserError
 from ._internal import _model_construction, _repr

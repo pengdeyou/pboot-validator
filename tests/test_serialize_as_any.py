@@ -1,7 +1,7 @@
 import json
 
 import pytest
-from typing_extensions import TypedDict
+from pboot.typing import TypedDict
 
 from pboot.validator import BaseModel, ConfigDict, RootModel, SecretStr, SerializeAsAny, TypeAdapter
 

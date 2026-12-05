@@ -4,9 +4,9 @@ from dataclasses import dataclass
 from typing import Annotated, Generic, Literal, TypeVar, Union
 
 import pytest
-import typing_extensions
+import pboot.typing as typing_extensions
 from annotated_types import MaxLen
-from typing_extensions import TypeAliasType
+from pboot.typing import TypeAliasType
 
 from pboot.validator import BaseModel, PlainSerializer, PydanticUserError, TypeAdapter, ValidationError, WithJsonSchema
 

@@ -29,7 +29,7 @@ from typing import (  # type: ignore
     get_type_hints,
 )
 
-from typing_extensions import (
+from pboot.typing import (
     Annotated,
     Final,
     Literal,

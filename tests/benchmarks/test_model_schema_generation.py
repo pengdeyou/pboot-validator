@@ -11,7 +11,7 @@ from typing import (
 )
 
 import pytest
-from typing_extensions import Self, TypedDict, type_repr
+from pboot.typing import Self, TypedDict, type_repr
 
 from pboot.validator import (
     AfterValidator,

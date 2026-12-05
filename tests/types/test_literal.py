@@ -2,7 +2,7 @@ import typing
 from typing import Literal
 
 import pytest
-import typing_extensions
+import pboot.typing as typing_extensions
 
 from pboot.validator import TypeAdapter, ValidationError
 

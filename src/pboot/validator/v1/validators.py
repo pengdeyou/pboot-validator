@@ -45,7 +45,7 @@ from pboot.validator.v1.typing import (
 from pboot.validator.v1.utils import almost_equal_floats, lenient_issubclass, sequence_like
 
 if TYPE_CHECKING:
-    from typing_extensions import Literal, TypedDict
+    from pboot.typing import Literal, TypedDict
 
     from pboot.validator.v1.config import BaseConfig
     from pboot.validator.v1.fields import ModelField

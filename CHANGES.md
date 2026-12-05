@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.1.0 (2026-12-05)
+
+-   ``typing_extensions`` and ``typing_inspection`` are no longer
+    dependencies. Both now come from ``pboot-typing``, which vendors
+    typing_extensions 4.16.0 and typing_inspection 0.4.5 and exposes them as
+    ``pboot.typing`` and ``pboot.typing.inspection``. The import sites changed
+    their source module and nothing else, so behaviour is unchanged —
+    ``typing_objects`` still discriminates ``typing`` from the backport, and
+    ``repr()`` of the backported constructs still prints
+    ``typing_extensions.`` because that module was copied verbatim.
+-   ``version_info()`` now reports ``pboot-typing`` among the related
+    distributions instead of ``typing_extensions``.
+-   The source-checkout shim ``src/pboot/__init__.py`` extends ``__path__``, so
+    ``pboot.typing`` resolves next to an installed ``pboot``.
+
 ## 2.0.0 (2026-12-05)
 
 -   Import package moved from ``validator`` to ``pboot.validator``, so the

@@ -26,7 +26,7 @@ from typing import (
     Union,
 )
 
-from typing_extensions import Annotated, Final
+from pboot.typing import Annotated, Final
 
 from pboot.validator.v1 import errors as errors_
 from pboot.validator.v1.class_validators import Validator, make_generic_validator, prep_validators

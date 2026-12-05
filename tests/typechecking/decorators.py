@@ -6,7 +6,7 @@ from functools import partial, partialmethod
 from typing import Any
 
 from pydantic_core.core_schema import ValidatorFunctionWrapHandler
-from typing_extensions import Self, assert_type
+from pboot.typing import Self, assert_type
 
 from pboot.validator import (
     BaseModel,

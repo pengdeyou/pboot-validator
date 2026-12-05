@@ -4,8 +4,8 @@ from __future__ import annotations as _annotations
 
 from typing import Any, ClassVar, Literal
 
-from typing_extensions import Self
-from typing_inspection.introspection import Qualifier
+from pboot.typing import Self
+from pboot.typing.inspection.introspection import Qualifier
 
 from pboot.validator._internal import _repr
 

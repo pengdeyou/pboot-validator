@@ -17,8 +17,8 @@ from typing import Any, TypeAlias, TypeVar, cast
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from pydantic_core import PydanticCustomError, PydanticKnownError, core_schema
-from typing_extensions import get_args, get_origin  # noqa: UP035
-from typing_inspection import typing_objects
+from pboot.typing import get_args, get_origin  # noqa: UP035
+from pboot.typing.inspection import typing_objects
 
 from pboot.validator._internal._import_utils import import_cached_field_info
 from pboot.validator._internal._typing_extra import is_namedtuple

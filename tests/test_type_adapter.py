@@ -5,7 +5,7 @@ from typing import Annotated, Any, ForwardRef, Generic, NamedTuple, TypeAlias, T
 
 import pytest
 from pydantic_core import ValidationError
-from typing_extensions import TypedDict
+from pboot.typing import TypedDict
 
 from pboot.validator import BaseModel, Field, TypeAdapter, ValidationInfo, create_model, field_validator
 from pboot.validator._internal import _mock_val_ser

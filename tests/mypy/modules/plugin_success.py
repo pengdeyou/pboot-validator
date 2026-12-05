@@ -1,7 +1,7 @@
 from dataclasses import InitVar
 from typing import Any, ClassVar, Generic, Optional, TypeVar, Union
 
-from typing_extensions import Self
+from pboot.typing import Self
 
 from pboot.validator import BaseModel, ConfigDict, Field, RootModel, create_model, field_validator, model_validator, validator
 from pboot.validator.dataclasses import dataclass

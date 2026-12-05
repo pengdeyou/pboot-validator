@@ -7,7 +7,7 @@ from typing import Annotated, Any, ClassVar, Generic, TypeVar
 
 import pytest
 from pydantic_core import ValidationError, core_schema
-from typing_extensions import TypedDict
+from pboot.typing import TypedDict
 
 from pboot.validator import (
     BaseModel,

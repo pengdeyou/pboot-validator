@@ -19,7 +19,7 @@ from typing import Any, Final, Generic, Literal, TypeVar
 import pytest
 from _pytest.assertion.rewrite import AssertionRewritingHook
 from _pytest.nodes import Item
-from typing_extensions import TypedDict
+from pboot.typing import TypedDict
 
 from pboot.validator import BaseModel, TypeAdapter
 from pboot.validator._internal._generate_schema import GenerateSchema

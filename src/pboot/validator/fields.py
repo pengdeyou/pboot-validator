@@ -15,11 +15,11 @@ from typing import TYPE_CHECKING, Annotated, Any, ClassVar, Literal, TypeAlias, 
 from warnings import warn
 
 import annotated_types
-import typing_extensions
+import pboot.typing as typing_extensions
 from pydantic_core import MISSING, PydanticUndefined
-from typing_extensions import Self, TypedDict, TypeForm, Unpack, deprecated
-from typing_inspection import typing_objects
-from typing_inspection.introspection import UNKNOWN, AnnotationSource, ForbiddenQualifier, Qualifier, inspect_annotation
+from pboot.typing import Self, TypedDict, TypeForm, Unpack, deprecated
+from pboot.typing.inspection import typing_objects
+from pboot.typing.inspection.introspection import UNKNOWN, AnnotationSource, ForbiddenQualifier, Qualifier, inspect_annotation
 
 from . import types
 from ._internal import _decorators, _fields, _generics, _repr, _typing_extra, _utils

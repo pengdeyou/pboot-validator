@@ -14,7 +14,7 @@ from types import EllipsisType
 from typing import TYPE_CHECKING, Annotated, Any, Generic, Protocol, TypeAlias, TypeVar, overload
 
 import annotated_types
-from typing_extensions import TypeForm
+from pboot.typing import TypeForm
 
 if TYPE_CHECKING:
     from pboot.validator import GetCoreSchemaHandler

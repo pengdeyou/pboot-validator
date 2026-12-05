@@ -5,8 +5,8 @@ import typing
 from typing import Generic, TypeVar
 
 import pytest
-import typing_extensions
-from typing_extensions import NamedTuple, TypedDict, TypeForm
+import pboot.typing as typing_extensions
+from pboot.typing import NamedTuple, TypedDict, TypeForm
 
 from pboot.validator import BaseModel, Field, PydanticUserError, TypeAdapter, ValidationError, computed_field, validate_call
 

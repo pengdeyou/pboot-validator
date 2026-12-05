@@ -4,7 +4,7 @@ from typing import Annotated, Any, ClassVar, Literal
 from uuid import UUID
 
 import pytest
-from typing_extensions import TypedDict
+from pboot.typing import TypedDict
 
 import pboot.validator as validator
 from pboot.validator import (

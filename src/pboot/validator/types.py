@@ -30,7 +30,7 @@ from uuid import UUID
 import annotated_types
 from annotated_types import BaseMetadata, MaxLen, MinLen
 from pydantic_core import CoreSchema, PydanticCustomError, SchemaSerializer, core_schema
-from typing_extensions import (  # noqa: UP035 (for `get_args` and `get_origin`)
+from pboot.typing import (  # noqa: UP035 (for `get_args` and `get_origin`)
     Protocol,
     TypeAliasType,
     deprecated,
@@ -3333,7 +3333,7 @@ It can be applied to:
   Using it on a required key is not allowed, as it would make the key effectively optional.
 
 ```python
-from typing_extensions import NotRequired, TypedDict
+from pboot.typing import NotRequired, TypedDict
 
 from pboot.validator import BaseModel, OnErrorOmit
 

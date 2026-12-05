@@ -28,7 +28,7 @@ from pydantic_core import (
     PydanticUndefined,
     core_schema,
 )
-from typing_extensions import Self, TypeAliasType, TypedDict, get_args  # noqa: UP035 (for `get_args`)
+from pboot.typing import Self, TypeAliasType, TypedDict, get_args  # noqa: UP035 (for `get_args`)
 
 from pboot.validator import (
     AfterValidator,

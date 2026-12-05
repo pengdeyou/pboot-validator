@@ -17,7 +17,7 @@ from typing import (
 )
 
 from pydantic_core import CoreSchema, SchemaSerializer, SchemaValidator, Some
-from typing_extensions import ParamSpec, TypeForm, is_typeddict
+from pboot.typing import ParamSpec, TypeForm, is_typeddict
 
 from pboot.validator.errors import PydanticUserError
 from pboot.validator.main import BaseModel, IncEx

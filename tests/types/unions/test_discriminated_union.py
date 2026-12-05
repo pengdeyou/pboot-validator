@@ -11,7 +11,7 @@ from typing import Annotated, Any, ClassVar, Generic, Literal, TypeVar, Union
 import pytest
 from dirty_equals import HasRepr, IsStr
 from pydantic_core import SchemaValidator, core_schema
-from typing_extensions import TypeAliasType, TypedDict
+from pboot.typing import TypeAliasType, TypedDict
 
 from pboot.validator import (
     AfterValidator,

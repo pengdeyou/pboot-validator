@@ -121,7 +121,7 @@ OptionalDate = Optional[date]
 StrIntFloat = Union[str, int, float]
 
 if TYPE_CHECKING:
-    from typing_extensions import Annotated
+    from pboot.typing import Annotated
 
     from pboot.validator.v1.dataclasses import Dataclass
     from pboot.validator.v1.main import BaseModel

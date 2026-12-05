@@ -6,9 +6,9 @@ import types
 from collections.abc import Callable, Collection, Generator, Iterable
 from typing import TYPE_CHECKING, Any, ForwardRef, TypeAlias, cast
 
-import typing_extensions
-from typing_inspection import typing_objects
-from typing_inspection.introspection import is_union_origin
+import pboot.typing as typing_extensions
+from pboot.typing.inspection import typing_objects
+from pboot.typing.inspection.introspection import is_union_origin
 
 from . import _typing_extra
 

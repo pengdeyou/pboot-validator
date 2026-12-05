@@ -38,8 +38,8 @@ from typing import (
 import pydantic_core
 from pydantic_core import MISSING, CoreSchema, PydanticOmit, core_schema, to_jsonable_python
 from pydantic_core.core_schema import ComputedField
-from typing_extensions import assert_never, deprecated, final
-from typing_inspection.introspection import get_literal_values
+from pboot.typing import assert_never, deprecated, final
+from pboot.typing.inspection.introspection import get_literal_values
 
 from pboot.validator.warnings import PydanticDeprecatedSince26, PydanticDeprecatedSince29
 

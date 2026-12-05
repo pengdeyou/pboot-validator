@@ -6,7 +6,7 @@ from functools import cached_property
 from types import MappingProxyType
 from typing import Any, NamedTuple, TypeAlias, TypeVar
 
-from typing_extensions import ParamSpec, TypeAliasType, TypeVarTuple
+from pboot.typing import ParamSpec, TypeAliasType, TypeVarTuple
 
 from ._contextlib import contextmanager
 

@@ -8,7 +8,7 @@ import pytest
 import pytz
 from annotated_types import BaseMetadata, GroupedMetadata, Gt, Lt, Not, Predicate
 from pydantic_core import CoreSchema, PydanticUndefined, core_schema
-from typing_extensions import Sentinel
+from pboot.typing import Sentinel
 
 from pboot.validator import (
     BaseModel,

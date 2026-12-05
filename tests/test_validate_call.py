@@ -10,7 +10,7 @@ from typing import Annotated, Any, Generic, Literal, TypeVar
 
 import pytest
 from pydantic_core import ArgsKwargs
-from typing_extensions import Required, TypedDict, Unpack
+from pboot.typing import Required, TypedDict, Unpack
 
 from pboot.validator import (
     AfterValidator,

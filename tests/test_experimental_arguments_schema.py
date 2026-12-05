@@ -2,7 +2,7 @@ from typing import Annotated, Any, Generic, Literal, TypeVar
 
 import pytest
 from pydantic_core import ArgsKwargs, SchemaValidator
-from typing_extensions import TypedDict, Unpack
+from pboot.typing import TypedDict, Unpack
 
 from pboot.validator import AliasGenerator, Field, PydanticUserError, ValidationError
 from pboot.validator.experimental.arguments_schema import generate_arguments_schema

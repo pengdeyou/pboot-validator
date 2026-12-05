@@ -33,7 +33,7 @@ from pboot.validator.v1.validators import constr_length_validator, str_validator
 
 if TYPE_CHECKING:
     import email_validator
-    from typing_extensions import TypedDict
+    from pboot.typing import TypedDict
 
     from pboot.validator.v1.config import BaseConfig
     from pboot.validator.v1.fields import ModelField

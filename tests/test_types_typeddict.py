@@ -7,10 +7,10 @@ import typing
 from typing import Annotated, Any, Generic, Optional, TypeVar
 
 import pytest
-import typing_extensions
+import pboot.typing as typing_extensions
 from annotated_types import Lt
 from pydantic_core import core_schema
-from typing_extensions import Never, NotRequired, ReadOnly, Required, TypedDict
+from pboot.typing import Never, NotRequired, ReadOnly, Required, TypedDict
 
 from pboot.validator import (
     BaseModel,
@@ -575,7 +575,7 @@ def test_recursive_generic_typeddict_in_module(create_module):
     def module():
         from typing import Generic, Optional, TypeVar
 
-        from typing_extensions import TypedDict
+        from pboot.typing import TypedDict
 
         from pboot.validator import BaseModel
 

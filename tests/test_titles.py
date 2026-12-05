@@ -3,7 +3,7 @@ import typing
 from typing import Any
 
 import pytest
-import typing_extensions
+import pboot.typing as typing_extensions
 from _pytest.mark.structures import ParameterSet
 
 import pboot.validator as validator

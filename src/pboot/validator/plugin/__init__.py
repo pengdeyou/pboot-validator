@@ -6,7 +6,7 @@ from collections.abc import Callable
 from typing import Any, Literal, NamedTuple, TypeAlias
 
 from pydantic_core import CoreConfig, CoreSchema, ValidationError
-from typing_extensions import Protocol
+from pboot.typing import Protocol
 
 from pboot.validator.config import ExtraValues
 

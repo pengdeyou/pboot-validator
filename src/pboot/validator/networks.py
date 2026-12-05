@@ -51,7 +51,7 @@ from pydantic_core import (
 )
 from pydantic_core import MultiHostUrl as _CoreMultiHostUrl
 from pydantic_core import Url as _CoreUrl
-from typing_extensions import Self
+from pboot.typing import Self
 
 from pboot.validator.errors import PydanticUserError
 

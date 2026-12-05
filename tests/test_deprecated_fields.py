@@ -1,7 +1,7 @@
 from typing import Annotated
 
 import pytest
-from typing_extensions import Self, deprecated
+from pboot.typing import Self, deprecated
 
 from pboot.validator import BaseModel, Field, computed_field, field_validator, model_validator
 

@@ -12,10 +12,10 @@ from inspect import Signature, signature
 from types import NoneType
 from typing import TYPE_CHECKING, Any, ForwardRef, cast
 
-import typing_extensions
-from typing_extensions import deprecated, get_args, get_origin  # noqa: UP035 (for `get_args` and `get_origin`)
-from typing_inspection import typing_objects
-from typing_inspection.introspection import is_union_origin
+import pboot.typing as typing_extensions
+from pboot.typing import deprecated, get_args, get_origin  # noqa: UP035 (for `get_args` and `get_origin`)
+from pboot.typing.inspection import typing_objects
+from pboot.typing.inspection.introspection import is_union_origin
 
 from pboot.validator.version import version_short
 

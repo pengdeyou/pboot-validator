@@ -26,7 +26,7 @@ from typing import (
     Union,
 )
 
-from typing_extensions import Annotated
+from pboot.typing import Annotated
 
 from pboot.validator.v1.errors import ConfigError
 from pboot.validator.v1.typing import (

@@ -20,7 +20,7 @@ from types import BuiltinFunctionType, CodeType, FunctionType, GeneratorType, La
 from typing import TYPE_CHECKING, Any, Generic, TypeAlias, TypeGuard, TypeVar, overload
 
 from pydantic_core import MISSING, PydanticUndefined
-from typing_extensions import deprecated
+from pboot.typing import deprecated
 
 from pboot.validator import PydanticDeprecatedSince211
 

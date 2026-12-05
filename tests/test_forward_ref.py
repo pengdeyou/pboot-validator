@@ -7,8 +7,8 @@ from typing import Annotated, Any, Generic, Optional, TypeVar, Union
 
 import pytest
 from annotated_types import Gt
-from typing_extensions import get_args, get_origin  # noqa: UP035
-from typing_inspection import typing_objects
+from pboot.typing import get_args, get_origin  # noqa: UP035
+from pboot.typing.inspection import typing_objects
 
 from pboot.validator import BaseModel, ConfigDict, Field, PydanticUserError, TypeAdapter, ValidationError
 from pboot.validator._internal._namespace_utils import LazyLocalNamespace
@@ -1699,7 +1699,7 @@ def test_typeddict_parent_from_other_module(create_module) -> None:
 
     @create_module
     def mod_1():
-        from typing_extensions import TypedDict
+        from pboot.typing import TypedDict
 
         Int = int
 

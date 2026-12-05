@@ -12,7 +12,7 @@ from typing import (
 )
 
 import pytest
-import typing_extensions
+import pboot.typing as typing_extensions
 
 from pboot.validator import (
     BaseModel,
