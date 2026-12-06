@@ -8,7 +8,7 @@ from pboot.validator.core import __version__ as __core_version__
 
 __all__ = 'VERSION', 'API_LEVEL', 'version_info'
 
-VERSION = '3.0.0'
+VERSION = '3.0.2'
 """The version of pboot.validator.
 
 This version specifier is guaranteed to be compliant with the [specification],
@@ -27,7 +27,7 @@ versioning — so a patch release can move without changing gating decisions.
 """
 
 # Keep this in sync with the version constraint in the `pyproject.toml` dependencies:
-_COMPATIBLE_CORE_VERSION = '3.0.0'
+_COMPATIBLE_CORE_VERSION = '3.0.1'
 
 
 def version_short() -> str:
