@@ -577,7 +577,7 @@ def import_email_validator() -> None:
     try:
         import email_validator
     except ImportError as e:
-        raise ImportError('email-validator is not installed, run `pip install pydantic[email]`') from e
+        raise ImportError('email-validator is not installed, run `pip install pboot-validator[email]`') from e
 
 
 class EmailStr(str):

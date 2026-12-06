@@ -329,7 +329,7 @@ def read_env_file(
     try:
         from dotenv import dotenv_values
     except ImportError as e:
-        raise ImportError('python-dotenv is not installed, run `pip install pydantic[dotenv]`') from e
+        raise ImportError('python-dotenv is not installed, run `pip install pboot-validator[dotenv]`') from e
 
     file_vars: Dict[str, Optional[str]] = dotenv_values(file_path, encoding=encoding or 'utf8')
     if not case_sensitive:
