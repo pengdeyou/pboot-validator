@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-# pboot: the Rust core was renamed to pboot.validator.core. Keep the upstream
-# test suite on the ``pboot_core`` import path by aliasing it here, so the
-# tests stay a verbatim copy and can still be diffed against upstream pydantic.
+# pboot: the Rust core lives at pboot.validator.core. The suite imports the
+# compiled module as ``pboot_core``, so alias it here and keep every test file
+# reading the same, uniform import name.
 import sys as _sys
 
 import pboot.validator._core as _pboot_core
